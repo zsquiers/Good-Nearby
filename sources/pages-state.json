@@ -1,23 +1,23 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "2b10aaadf52f",
-   "lastmod": "2026-11-28",
+   "hash": "7e3e43ac988b",
+   "lastmod": "2026-11-29",
    "index": true
   },
   "/franklin-area/": {
-   "hash": "6a862183baba",
-   "lastmod": "2026-11-27",
+   "hash": "0e483b2fedde",
+   "lastmod": "2026-11-29",
    "index": true
   },
   "/boston-area/": {
-   "hash": "c84e8e05387d",
-   "lastmod": "2026-11-28",
+   "hash": "a62ca067dd68",
+   "lastmod": "2026-11-29",
    "index": true
   },
   "/south-shore/": {
-   "hash": "543f6781d106",
-   "lastmod": "2026-11-28",
+   "hash": "81f5d94df0d8",
+   "lastmod": "2026-11-29",
    "index": true
   },
   "/towns/franklin-ma/": {
@@ -41,8 +41,8 @@
    "index": true
   },
   "/towns/natick-ma/": {
-   "hash": "6fbc378042d3",
-   "lastmod": "2026-11-28",
+   "hash": "fea89d46064d",
+   "lastmod": "2026-11-29",
    "index": true
   },
   "/towns/jamaica-plain-ma/": {
@@ -56,8 +56,8 @@
    "index": true
   },
   "/towns/cambridge-ma/": {
-   "hash": "680c0bd555ad",
-   "lastmod": "2026-11-27",
+   "hash": "d94e3641ee71",
+   "lastmod": "2026-11-29",
    "index": true
   },
   "/towns/marshfield-ma/": {
@@ -91,23 +91,23 @@
    "index": true
   },
   "/towns/scituate-ma/": {
-   "hash": "f437eb0a18c5",
-   "lastmod": "2026-11-23",
+   "hash": "30680c29fe84",
+   "lastmod": "2026-11-29",
    "index": true
   },
   "/sound-baths/": {
-   "hash": "07a61de43faa",
-   "lastmod": "2026-11-23",
+   "hash": "0cbe6b4d8b51",
+   "lastmod": "2026-11-29",
    "index": true
   },
   "/yoga/": {
-   "hash": "d1a2448361e7",
-   "lastmod": "2026-11-28",
+   "hash": "03703a3d1ab5",
+   "lastmod": "2026-11-29",
    "index": true
   },
   "/meditation/": {
-   "hash": "96de10747413",
-   "lastmod": "2026-11-28",
+   "hash": "dcf4ae953812",
+   "lastmod": "2026-11-29",
    "index": true
   },
   "/reiki-massage-acupuncture/": {
@@ -171,5 +171,5 @@
   "hash": "100",
   "lastmod": "2026-11-04"
  },
- "built": "2026-11-28"
+ "built": "2026-11-29"
 }
