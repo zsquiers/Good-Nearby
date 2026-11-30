@@ -207,6 +207,25 @@ const TOWN_NOTES = {
 // ---------- which pages exist ----------
 
 
+// Seasonal guides: built only while in season (month-day window), then removed again.
+// Every place named in an intro must be a current listing (checked by tools/check_pages.js).
+const SEASONS = [
+  { slug: "calm-holidays", name: "Calm holidays", from: "11-15", to: "01-06", named: ["La Salette"],
+    title: "Calm Holiday Things to Do near Boston & the South Shore",
+    h1: "A calm holiday season, nearby",
+    intro: "The holidays can be lovely and a lot at the same time. This page gathers the quieter side of the season near you: a free evening walk through a million lights at La Salette in Attleboro, solstice yoga and candlelit sound sessions, holiday craft nights at local libraries, and calm rooms to rest in when it all feels like too much. Every listing has a date and links to the host's own page.",
+    groups: [
+      { h: "Lights & winter walks", test: (e) => /\blights?\b|lantern|luminar/i.test(e.title) || ["walk", "trail", "hike"].includes(e.category) },
+      { h: "Solstice & the longest night", test: (e) => /solstice|yule|longest night/i.test(e.title) },
+      { h: "Cozy holiday crafts", test: (e) => /holiday|wreath|ornament|winter|greens|gift|terrarium|gratitude|tablescape|festive|book nook/i.test(e.title) && ["craft", "workshop", "herbal"].includes(e.category) },
+      { h: "For when it all feels like too much", test: (e) => ["sound", "meditation", "reiki", "salt", "breathwork"].includes(e.category) || (e.category === "yoga" && /restor|yin|nidra|gentle|candle|still|calm/i.test(e.title)) },
+    ] },
+];
+const md = (d) => `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const inSeason = (x) => { const t = md(NOW); return x.from <= x.to ? t >= x.from && t <= x.to : t >= x.from || t <= x.to; };
+const seasonEnd = (x) => { const [m, d] = x.to.split("-").map(Number); const y = NOW.getFullYear() + (x.from > x.to && md(NOW) >= x.from ? 1 : 0); return new Date(y, m - 1, d, 23, 59); };
+const seasonPages = SEASONS.filter(inSeason);
+
 const slugify = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70).replace(/-$/, "");
 const townSlug = (t) => `${slugify(t)}-ma`;
 const townPath = (t) => `/towns/${townSlug(t)}/`;
@@ -256,7 +275,8 @@ function ongoing(e) {
 // One listing in a list. Dated rows carry their end time so the page can hide them once they're over.
 function row(e, showTown = true) {
   const meta = [e.venue && e.venue !== e.title && !e.title.startsWith(e.venue) ? e.venue.split(" · ")[0] : "", showTown ? e.town : "", priceText(e)].filter(Boolean).map(esc).join(" · ");
-  const time = e.next && !e.repeat ? `${shortDay(e.next.start)}<span class="sub">${e.allDay ? "All day" : timeText(e.next.start)}</span>`
+  const time = e.next && !e.repeat && e.allDay && e.next.end - e.next.start > 2 * DAY_MS ? `Through<span class="sub">${shortDay(addDays(e.next.end, -1))}</span>`
+    : e.next && !e.repeat ? `${shortDay(e.next.start)}<span class="sub">${e.allDay ? "All day" : timeText(e.next.start)}</span>`
     : e.weekly ? `Weekly<span class="sub">${esc(e.weekly.day.slice(0, 3))}s</span>`
     : e.monthly ? `Monthly<span class="sub">${["1st", "2nd", "3rd", "4th", "5th"][e.monthly.week - 1]} ${esc(e.monthly.day.slice(0, 3))}</span>` : ongoing(e);
   const end = e.next && !e.repeat ? e.next.end : e.series ? e.seriesEnd : null;
@@ -344,7 +364,8 @@ function page({ path: p, title, description, h1, eyebrow, crumbs, body, jsonld =
 function exploreNav() {
   const regions = Object.keys(REGIONS).map((id) => `<a href="${regionPath(id)}">${esc(REGIONS[id].name)}</a>`);
   const topics = topicPages.map((t) => `<a href="/${t.slug}/">${esc(t.name)}</a>`);
-  return `<details class="explore"><summary>Explore by area &amp; topic</summary><nav aria-label="Explore Good Nearby">${[...regions, ...topics].join(' <span class="sep" aria-hidden="true">·</span> ')}</nav></details>`;
+  const seasons = seasonPages.map((x) => `<a href="/${x.slug}/">${esc(x.name)}</a>`);
+  return `<details class="explore"><summary>Explore by area &amp; topic</summary><nav aria-label="Explore Good Nearby">${[...seasons, ...regions, ...topics].join(' <span class="sep" aria-hidden="true">·</span> ')}</nav></details>`;
 }
 
 const home = { name: "Home", path: "/" };
@@ -533,12 +554,31 @@ function updateHome() {
   if (h !== INDEX_HTML) fs.writeFileSync(path.join(ROOT, "index.html"), h);
 }
 
+// ---------- seasonal guides ----------
+function seasonPage(x) {
+  const end = seasonEnd(x), used = new Set();
+  const pool = listings.filter((e) => e.next && !e.repeat && e.next.end > NOW && e.next.start <= end).sort((a, b) => a.next.start - b.next.start);
+  const groups = x.groups.map((g) => ({ h: g.h, list: pool.filter((e) => !used.has(e.id) && g.test(e) && used.add(e.id)) })).filter((g) => g.list.length);
+  const all = groups.flatMap((g) => g.list), free = all.filter((e) => e.price === 0).length, tw = byTown(all).map(([t]) => t);
+  const body = `
+      <p class="lede">${esc(x.intro)}</p>
+      <p class="seo-facts">${plural(all.length, "calm thing", "calm things")} this season in ${listJoin(tw.slice(0, 5))}${tw.length > 5 ? ` and ${tw.length - 5} more towns` : ""}${free ? `, ${free} of them free` : ""}. Details can change, so check with the host before you go.</p>
+      ${groups.map((g) => `<h2 class="seo-h2">${esc(g.h)}</h2><section class="slot"><ul class="rows">${g.list.slice(0, 24).map((e) => row(e)).join("")}</ul></section>`).join("")}
+      <h2 class="seo-h2">More good things nearby</h2>${linkList(Object.keys(REGIONS).map((k) => ({ name: REGIONS[k].name, path: regionPath(k) })))}`;
+  return page({
+    path: `/${x.slug}/`, title: brand(x.title),
+    description: fit(`Calm things to do this holiday season near Boston, MetroWest and the South Shore: holiday lights, solstice yoga, craft nights and quiet rest.`, "Dates, prices and links."),
+    h1: x.h1, eyebrow: "Massachusetts · this season", crumbs: [home, { name: x.name, path: `/${x.slug}/` }], body,
+  });
+}
+
 // ---------- build ----------
 function main() {
   const out = new Map();            // path → { html, index }
   for (const id of Object.keys(REGIONS)) out.set(regionPath(id), { html: regionPage(id), index: true });
   for (const t of townPages) out.set(townPath(t), { html: townPage(t), index: true });
   for (const t of topicPages) out.set(`/${t.slug}/`, { html: topicPage(t), index: true });
+  for (const x of seasonPages) out.set(`/${x.slug}/`, { html: seasonPage(x), index: true });
   const today = ymd(NOW);
   if (BUILD.listingPages) {
     for (const e of listings) {
@@ -595,4 +635,4 @@ if (require.main === module) {
     console.log(`Topics with pages (${topicPages.length}): ${topicPages.map((t) => `${t.slug} ${listings.filter(t.test).length}`).join(", ")}`);
   } else main();
 }
-module.exports = { listings, REGIONS, TOWN_NOTES, TOPICS, townPages, topicPages, BUILD, urls };
+module.exports = { listings, REGIONS, TOWN_NOTES, TOPICS, SEASONS, seasonPages, townPages, topicPages, BUILD, urls };

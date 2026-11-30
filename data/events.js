@@ -653,5 +653,14 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     price: 0, host: "Somerset Public Library",
     description: "A book club for fans of mysteries and thrillers.",
     url: "https://somerset-ma.whofi.com/calendar", source: "Library", tags: ["free", "come-alone"]
+  },
+  {
+    id: "la-salette-festival-of-lights-2026", title: "Christmas Festival of Lights at La Salette",
+    category: "walk", start: "2026-11-21", end: "2027-01-03",
+    venue: "National Shrine of Our Lady of La Salette", address: "947 Park St", city: "Attleboro, MA", lat: 41.966, lng: -71.274,
+    price: 0, priceNote: "free (donations welcome) · lights on nightly 5–9 PM; weekends get busy, so weekdays are calmer",
+    host: "National Shrine of Our Lady of La Salette",
+    description: "A free evening stroll through more than a million holiday lights on the shrine grounds, nightly from 5 to 9 PM.",
+    url: "https://lasaletteattleboroshrine.org/", tags: ["free", "outdoors"]
   }
 ]);
