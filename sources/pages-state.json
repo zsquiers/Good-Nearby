@@ -1,8 +1,8 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "7e3e43ac988b",
-   "lastmod": "2026-11-29",
+   "hash": "5f3574436ad7",
+   "lastmod": "2026-11-30",
    "index": true
   },
   "/franklin-area/": {
@@ -16,8 +16,8 @@
    "index": true
   },
   "/south-shore/": {
-   "hash": "81f5d94df0d8",
-   "lastmod": "2026-11-29",
+   "hash": "333e717d1e76",
+   "lastmod": "2026-11-30",
    "index": true
   },
   "/towns/franklin-ma/": {
@@ -41,8 +41,8 @@
    "index": true
   },
   "/towns/natick-ma/": {
-   "hash": "fea89d46064d",
-   "lastmod": "2026-11-29",
+   "hash": "a306ad1c95e8",
+   "lastmod": "2026-11-30",
    "index": true
   },
   "/towns/jamaica-plain-ma/": {
@@ -91,8 +91,8 @@
    "index": true
   },
   "/towns/scituate-ma/": {
-   "hash": "30680c29fe84",
-   "lastmod": "2026-11-29",
+   "hash": "f437eb0a18c5",
+   "lastmod": "2026-11-30",
    "index": true
   },
   "/sound-baths/": {
@@ -101,8 +101,8 @@
    "index": true
   },
   "/yoga/": {
-   "hash": "03703a3d1ab5",
-   "lastmod": "2026-11-29",
+   "hash": "992be34c9775",
+   "lastmod": "2026-11-30",
    "index": true
   },
   "/meditation/": {
@@ -171,5 +171,5 @@
   "hash": "100",
   "lastmod": "2026-11-04"
  },
- "built": "2026-11-29"
+ "built": "2026-11-30"
 }
