@@ -80,6 +80,8 @@ for (const [id, r] of Object.entries(m.REGIONS)) for (const n of r.named)
 for (const [t, r] of Object.entries(m.TOWN_NOTES)) for (const n of r.named)
   if (m.townPages.has(t) && !m.listings.some((e) => e.town === t && `${e.title} ${e.venue || ""} ${e.host || ""}`.includes(n))) err(`town ${t}`, `intro names "${n}", which is no longer listed`);
 
+for (const x of m.seasonPages) for (const n of x.named)
+  if (!m.listings.some((e) => `${e.title} ${e.venue || ""} ${e.host || ""}`.includes(n))) err(`season ${x.slug}`, `intro names "${n}", which is no longer listed`);
 const n = Object.keys(pages).length;
 console.log(`Checked ${n} pages and sitemap.xml (${inMap.size} URLs).`);
 warnings.forEach((w) => console.log(`  note: ${w}`));
