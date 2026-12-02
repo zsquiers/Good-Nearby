@@ -83,7 +83,7 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     price: 0,
     host: "Mass. DCR",
     description: "A quiet little state park on the Taunton River: a knoll overlooking the water, meadows down to the shoreline, picnic spots and a canoe and kayak launch. Lovely for an easy walk and a picnic.",
-    url: "https://www.mass.gov/locations/sweets-knoll-state-park",
+    url: "https://www.google.com/maps/search/?api=1&query=Sweets+Knoll+State+Park+1387+Somerset+Ave+Dighton+MA",
     tags: ["free", "come-alone", "outdoors"]
   },
   {
@@ -161,7 +161,7 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     price: 0,
     host: "North Attleborough Parks & Recreation",
     description: "A free town park with walking trails, picnic areas and a small zoo of horses, donkeys, llamas, goats and deer, plus peacocks wandering the grounds and the peaceful Julia's Garden.",
-    url: "https://nattleboro.com/463/World-War-I-Memorial-Park-Zoo",
+    url: "https://www.northattleborough.gov/463/World-War-I-Memorial-Park-Zoo",
     tags: ["free", "come-alone", "outdoors"]
   },
   {

@@ -485,7 +485,7 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     price: null,
     host: "Identity Coffee Co.",
     description: "A coffee bar right on the Taunton Green, a short walk from the library and the yoga studio.",
-    url: "https://identitycoffee.com/taunton-ma",
+    url: "https://www.identitycoffee.com/",
     tags: ["come-alone"]
   }
 ]);

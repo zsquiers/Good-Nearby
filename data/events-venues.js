@@ -256,7 +256,7 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
  },
  {
   "id": "ssc-first-friday-15-minute-tarot-readings-wi-2026-12-04",
-  "title": "First Friday - 15-minute Tarot Readings with Lindsay",
+  "title": "First Friday: 15-minute Tarot Readings",
   "category": "workshop",
   "start": "2026-12-04T16:00",
   "venue": "Scituate Salt Cave",
@@ -267,8 +267,8 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "price": null,
   "priceNote": "Book on their website",
   "host": "Scituate Salt Cave",
-  "description": "Book a healing tarot card reading to tap into your higher self for guidance at the Scituate Salt Cave on First Friday! If you're looking for support in your life, tarot is a great tool to tap into your inner wisdom and receive affirmation and validation of your experience. The fifteen-minute…",
-  "url": "https://scituatesaltcave.com/events/first-friday-15-minute-tarot-readings-with-lindsay-8ykaa-xn7cx-8tjpj-9984r-dx4jf-3p3px-sxx83",
+  "description": "Short tarot card readings at the salt cave on the first Friday of the month; book a time slot.",
+  "url": "https://scituatesaltcave.com/events/first-friday-15-minute-tarot-readings-with-lindsay-8ykaa-xn7cx-8tjpj-9984r-dx4jf-3p3px-tnbdw",
   "phone": "(781) 545-7258"
  },
  {
@@ -386,11 +386,11 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "url": "https://www.houseofstellium.com/"
  },
  {
-  "id": "ssc-salt-stars-2026-12-02",
+  "id": "ssc-salt-stars-2027-01-06",
   "title": "Salt & Stars",
   "category": "reiki",
-  "start": "2026-12-02T19:00",
-  "end": "2026-12-02T20:15",
+  "start": "2027-01-06T19:00",
+  "end": "2027-01-06T20:15",
   "venue": "Scituate Salt Cave",
   "address": "164 Front St",
   "city": "Scituate, MA",
@@ -400,7 +400,7 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "price": null,
   "priceNote": "Book on their website",
   "description": "A relaxing group reiki session in the salt cave with a little astrology.",
-  "url": "https://scituatesaltcave.com/events/salt-amp-stars-1-2razr-8yjlb-ygmfy-lmdxd-7f7l7-5n37j-zf8l2-897kg-c798g-bnhga"
+  "url": "https://scituatesaltcave.com/events/salt-amp-stars-1-2razr-8yjlb-ygmfy-lmdxd-7f7l7-5n37j-zf8l2-897kg-c798g-bnhga-cpye2"
  },
  {
   "id": "ssc-halo-yoga-2026-12-07",
