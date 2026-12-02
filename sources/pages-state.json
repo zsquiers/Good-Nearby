@@ -1,12 +1,12 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "bc2520a1fcd5",
+   "hash": "8a8976d19f6f",
    "lastmod": "2026-12-01",
    "index": true
   },
   "/franklin-area/": {
-   "hash": "92c6975eb1ad",
+   "hash": "9b85864fc14e",
    "lastmod": "2026-12-01",
    "index": true
   },
@@ -16,7 +16,7 @@
    "index": true
   },
   "/south-shore/": {
-   "hash": "faa0259ce144",
+   "hash": "d7652f8b5283",
    "lastmod": "2026-12-01",
    "index": true
   },
@@ -26,7 +26,7 @@
    "index": true
   },
   "/towns/norfolk-ma/": {
-   "hash": "b2bb5b1f3a52",
+   "hash": "16dbb32e25c2",
    "lastmod": "2026-12-01",
    "index": true
   },
@@ -36,12 +36,12 @@
    "index": true
   },
   "/towns/framingham-ma/": {
-   "hash": "48dc2f637a98",
+   "hash": "49677c8a2ecd",
    "lastmod": "2026-12-01",
    "index": true
   },
   "/towns/natick-ma/": {
-   "hash": "598a98819aca",
+   "hash": "cf8e46d98020",
    "lastmod": "2026-12-01",
    "index": true
   },
@@ -86,12 +86,12 @@
    "index": true
   },
   "/towns/medfield-ma/": {
-   "hash": "cedb16521a28",
+   "hash": "598eaf5805f3",
    "lastmod": "2026-12-01",
    "index": true
   },
   "/towns/scituate-ma/": {
-   "hash": "7a0ccd56c6da",
+   "hash": "a7afe8d58d20",
    "lastmod": "2026-12-01",
    "index": true
   },
@@ -101,7 +101,7 @@
    "index": true
   },
   "/yoga/": {
-   "hash": "45fe20e159e9",
+   "hash": "0bdf98834081",
    "lastmod": "2026-12-01",
    "index": true
   },
@@ -111,7 +111,7 @@
    "index": true
   },
   "/reiki-massage-acupuncture/": {
-   "hash": "6d51b1858861",
+   "hash": "42ef1a0e5b46",
    "lastmod": "2026-12-01",
    "index": true
   },
@@ -121,12 +121,12 @@
    "index": true
   },
   "/creative-classes/": {
-   "hash": "ad67a55a87ea",
+   "hash": "59f1a2abebe9",
    "lastmod": "2026-12-01",
    "index": true
   },
   "/book-groups/": {
-   "hash": "29ef486505cd",
+   "hash": "952d06ef1a20",
    "lastmod": "2026-12-01",
    "index": true
   },
@@ -141,7 +141,7 @@
    "index": true
   },
   "/towns/attleboro-ma/": {
-   "hash": "a6c37c00ada0",
+   "hash": "c2258766bd48",
    "lastmod": "2026-12-01",
    "index": true
   },
@@ -166,7 +166,7 @@
    "index": true
   },
   "/calm-holidays/": {
-   "hash": "97dc419b2151",
+   "hash": "0b66fc324dd7",
    "lastmod": "2026-12-01",
    "index": true
   }
