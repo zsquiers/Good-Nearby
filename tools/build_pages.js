@@ -211,6 +211,7 @@ const TOWN_NOTES = {
 // Every place named in an intro must be a current listing (checked by tools/check_pages.js).
 const SEASONS = [
   { slug: "calm-holidays", name: "Calm holidays", from: "11-15", to: "01-06", named: ["La Salette"],
+    home: { label: "Calm holidays guide", hint: "Light walks, solstice yoga & cozy crafts" },
     title: "Calm Holiday Things to Do near Boston & the South Shore",
     h1: "A calm holiday season, nearby",
     intro: "The holidays can be lovely and a lot at the same time. This page gathers the quieter side of the season near you: a free evening walk through a million lights at La Salette in Attleboro, solstice yoga and candlelit sound sessions, holiday craft nights at local libraries, and calm rooms to rest in when it all feels like too much. Every listing has a date and links to the host's own page.",
@@ -551,6 +552,15 @@ function updateHome() {
   const nav = `<!-- explore:start -->${exploreNav()}<!-- explore:end -->`;
   if (h.includes("<!-- explore:start")) h = h.replace(/<!-- explore:start -->[\s\S]*?<!-- explore:end -->/, nav);
   else h = h.replace(/(\n\s*<p class="fine">)/, `\n    ${nav}$1`);
+  // A quiet seasonal link under "Browse by area & day", only while a seasonal guide is in season.
+  const star = `<svg viewBox="0 0 32 32"><path d="M16 4l3 8.2 8.6.6-6.7 5.5 2.3 8.5L16 22l-7.2 4.8 2.3-8.5-6.7-5.5 8.6-.6Z"/></svg>`;
+  const sl = seasonPages.filter((x) => x.home).map((x) => `<a href="/${x.slug}/" class="browse-btn season-btn">
+          <span class="browse-icon" aria-hidden="true">${star}</span>
+          <span class="browse-text"><span class="browse-label">${esc(x.home.label)}</span><span class="browse-hint">${esc(x.home.hint)}</span></span>
+          <span class="mood-arrow" aria-hidden="true">→</span>
+        </a>`).join("");
+  const season = `<!-- season:start -->${sl}<!-- season:end -->`;
+  if (h.includes("<!-- season:start")) h = h.replace(/<!-- season:start -->[\s\S]*?<!-- season:end -->/, season);
   if (h !== INDEX_HTML) fs.writeFileSync(path.join(ROOT, "index.html"), h);
 }
 
