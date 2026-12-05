@@ -1492,8 +1492,9 @@
         note.textContent = "Thank you! Sign-ups open very soon — we haven't saved your email yet, so please check back.";
         return;
       }
-      // The form posts to Buttondown in a new tab, which asks the person to confirm by email.
-      // That tab is easy to miss on phones, so swap the form for a clear "check your inbox" box.
+      // The form posts to Buttondown in this same tab (it may ask a quick "are you human" question),
+      // and Buttondown sends people back to /?signup=thanks. If the page stays (e.g. the post is slow),
+      // the form is swapped for a clear "check your inbox" box.
       const email = signup.querySelector("input[type=email]").value.trim();
       setTimeout(() => {
         signup.reset();
