@@ -1183,9 +1183,16 @@
       fillAreaPicks();
       // Buttondown sends people back here: #/weekend/thanks after signing up, #/weekend/confirmed after confirming.
       const note = $("signupNote");
-      note.classList.toggle("saved-note", arg === "thanks" || arg === "confirmed");
-      if (arg === "thanks") note.textContent = "Almost there! Check your inbox and tap the link in our email to confirm. 🌻";
-      else if (arg === "confirmed") note.textContent = "You're in! 🌻 You'll be among the first to get Weekend Favorites when it starts.";
+      // On these two pages the sign-up is already done, so hide the form (no accidental second sign-up)
+      // and put the message right under the title.
+      const done = arg === "thanks" || arg === "confirmed";
+      note.classList.toggle("saved-note", done);
+      $("signupForm").hidden = done;
+      $("signupHelp").hidden = done;
+      if (done) $("weekendTitle").insertAdjacentElement("afterend", note);
+      if (arg === "thanks") note.innerHTML = "<strong>Almost done: check your email.</strong> We just sent you a message. Tap <strong>Confirm subscription</strong> in it and you're signed up. If it's not there in a minute, look in Spam or Promotions. You can close this tab.";
+      else if (arg === "confirmed") note.innerHTML = "<strong>You're signed up.</strong> You'll get the first Weekend Favorites email when it starts. You can close this tab.";
+      else { note.textContent = ""; $("signupForm").after(note); }
       showScreen("weekend");
       $("weekendTitle").focus({ preventScroll: true });
       updateSavedPill();
@@ -1472,7 +1479,10 @@
   }
   fillAreaPicks();
   document.querySelectorAll("form[data-signup]").forEach((signup) => {
-    const note = signup.nextElementSibling;
+    // The message area is the next [aria-live] paragraph after the form (a help line may sit between).
+    let note = signup.nextElementSibling;
+    while (note && !note.matches("[aria-live]")) note = note.nextElementSibling;
+    const help = signup.nextElementSibling !== note ? signup.nextElementSibling : null;
     if (NEWSLETTER.buttondownUsername) {
       signup.action = `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(NEWSLETTER.buttondownUsername)}`;
     }
@@ -1488,8 +1498,9 @@
       setTimeout(() => {
         signup.reset();
         signup.hidden = true;
+        if (help) help.hidden = true;
         note.classList.add("signup-done");
-        note.innerHTML = `<strong>🌻 You're almost in!</strong>
+        note.innerHTML = `<strong>You're almost in!</strong>
           We just emailed <strong>${escapeHtml(email)}</strong>. Tap <strong>Confirm subscription</strong> in that email and you're all set.
           <span class="signup-small">Don't see it in a minute? Check Spam or Promotions.
           <button type="button" class="inline-link signup-again">Use a different email</button></span>`;
@@ -1497,6 +1508,7 @@
           note.classList.remove("signup-done");
           note.textContent = "";
           signup.hidden = false;
+          if (help) help.hidden = false;
           signup.querySelector("input[type=email]").focus();
         });
       }, 300);
