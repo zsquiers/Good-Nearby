@@ -223,6 +223,12 @@ main { flex: 1; width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 
 .browse-text { display: flex; flex-direction: column; }
 .browse-label { font-size: 1.12rem; font-weight: 700; }
 .browse-hint { font-size: .88rem; opacity: .8; }
+/* Seasonal guide link (only shown while a guide is in season): a quieter twin of "Browse by area & day" */
+.season-btn { margin-top: 10px; min-height: 64px; background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+.season-btn:hover { background: #fbf6ec; border-color: var(--ink); }
+.season-btn .mood-arrow { color: var(--ink-soft); }
+.season-btn .browse-icon { background: #f6ead0; }
+.season-btn .browse-icon svg { stroke: #b07a1e; }
 
 .back-top { display: inline-block; margin: -6px 0 6px -4px; }
 .browse-title { font-size: clamp(2rem, 5vw, 2.7rem); }
