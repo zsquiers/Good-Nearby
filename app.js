@@ -93,7 +93,17 @@
 
   // ---------- dates ----------
   const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const now = new Date();
+  // Every listing is in Massachusetts, so "now", "today" and "starts in" are worked out on Boston time,
+  // whatever clock or time zone the visitor's device uses. Listing times are Boston wall-clock times
+  // (parseLocal), so "now" is made the same way: a Date whose fields read Boston's current time.
+  const TZ = "America/New_York";
+  function bostonNow() {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return new Date(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  }
+  const now = bostonNow();
   const DAY_MS = 86400000;
 
   function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
@@ -135,7 +145,7 @@
       // A course or series with only its first and last date (e.g. "6 Wednesdays, Oct 21 – Dec 2"):
       // we don't know each class date, so list it as ongoing until its last date instead of "every day".
       if (parseLocal(e.end) < now) return null;
-      out.schedule = `Several dates through ${new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(parseLocal(e.end))} — see the event page`;
+      out.schedule = `Several dates through ${new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(parseLocal(e.end))} — see the event page`;
       out.series = true;
     } else if (e.start) {
       out.allDay = !e.start.includes("T");
@@ -226,12 +236,12 @@
   const escapeHtml = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const timeFmt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
-  const dateFmt = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
-  const mdFmt = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
-  const longFmt = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" });
-  const monFmt = new Intl.DateTimeFormat(undefined, { month: "short" });
-  const hourFmt = new Intl.DateTimeFormat(undefined, { hour: "numeric" });
+  const timeFmt = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
+  const dateFmt = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const mdFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+  const longFmt = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const monFmt = new Intl.DateTimeFormat("en-US", { month: "short" });
+  const hourFmt = new Intl.DateTimeFormat("en-US", { hour: "numeric" });
   const shortTime = (d) => (d.getMinutes() ? timeFmt : hourFmt).format(d);   // "10 AM", "5:30 PM"
 
   // ---------- opening hours (cafés & shops) ----------
@@ -437,13 +447,13 @@
     if (e.allDay) {
       lines.push(`DTSTART;VALUE=DATE:${icsDay(s.start)}`, `DTEND;VALUE=DATE:${icsDay(s.end)}`);
     } else {
-      lines.push(`DTSTART:${icsLocal(s.start)}`, `DTEND:${icsLocal(s.end)}`);
+      lines.push(`DTSTART;TZID=${TZ}:${icsLocal(s.start)}`, `DTEND;TZID=${TZ}:${icsLocal(s.end)}`);   // Boston time, so it lands right on any calendar
     }
     if (!single && e.weekly && e.sessions.length > 1) {
       const last = e.sessions[e.sessions.length - 1].start;
       lines.push(`RRULE:FREQ=WEEKLY;UNTIL=${icsDay(last)}T235959`);
       const skips = (e.weekly.skip || []).filter((d) => parseLocal(d) > s.start);
-      if (skips.length) lines.push(`EXDATE:${skips.map((d) => icsLocal(parseLocal(`${d}T${e.weekly.time}`))).join(",")}`);
+      if (skips.length) lines.push(`EXDATE;TZID=${TZ}:${skips.map((d) => icsLocal(parseLocal(`${d}T${e.weekly.time}`))).join(",")}`);
     } else if (!single && e.monthly && e.sessions.length > 1) {
       const last = e.sessions[e.sessions.length - 1].start;
       lines.push(`RRULE:FREQ=MONTHLY;BYDAY=${e.monthly.week}${e.monthly.day.slice(0, 2).toUpperCase()};UNTIL=${icsDay(last)}T235959`);
