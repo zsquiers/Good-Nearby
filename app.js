@@ -1571,6 +1571,12 @@
     );
   });
 
+  // Newsletter services often drop everything after "#" when they redirect, so Buttondown points at
+  // findgoodnearby.com/?signup=thanks (or =confirmed); turn that into the thank-you screen.
+  const signupStep = new URLSearchParams(location.search).get("signup");
+  if (signupStep === "thanks" || signupStep === "confirmed") {
+    history.replaceState(null, "", `${location.pathname}#/weekend/${signupStep}`);
+  }
   window.addEventListener("hashchange", route);
   route();
 })();
