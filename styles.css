@@ -679,3 +679,7 @@ table.hours tr.today th, table.hours tr.today td { color: var(--ink); font-weigh
 .footer .explore summary::-webkit-details-marker { display: none; }
 .footer .explore nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px; margin-top: 6px; }
 .footer .explore a { color: var(--ink-soft); }
+
+/* Weekend Favorites sign-up: Buttondown's own box, placed in the page (handles its human check and "thanks" in place) */
+.signup-embed { display: block; width: 100%; height: 230px; margin-top: 14px; border: 1px solid rgba(48, 64, 34, 0.14); border-radius: 14px; background: #fff; }
+.signup-sent { margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; background: #eef1e2; border: 2px solid #4b5b2a; color: var(--ink); font-size: 1.02rem; line-height: 1.5; }

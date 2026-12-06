@@ -1478,6 +1478,24 @@
     });
   }
   fillAreaPicks();
+  // Weekend Favorites sign-up is Buttondown's own box (an iframe), so nobody leaves the page.
+  // The box can't tell us what happened inside it, but it reloads when someone taps Subscribe,
+  // so on that reload a clear message appears right above it and scrolls into view.
+  document.querySelectorAll("iframe.signup-embed").forEach((box) => {
+    let loads = 0;
+    const msg = document.createElement("p");
+    msg.className = "signup-sent";
+    msg.setAttribute("role", "status");
+    msg.hidden = true;
+    msg.innerHTML = "<strong>Thanks, you're almost signed up!</strong> Check your email for a message from Good Nearby and tap <strong>Confirm subscription</strong>. That's it. (If the box below asks you a quick question first, answer it.)";
+    box.before(msg);
+    box.addEventListener("load", () => {
+      loads += 1;
+      if (loads < 2) return;              // the first load is just the empty box
+      msg.hidden = false;
+      msg.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    });
+  });
   document.querySelectorAll("form[data-signup]").forEach((signup) => {
     // The message area is the next [aria-live] paragraph after the form (a help line may sit between).
     let note = signup.nextElementSibling;
