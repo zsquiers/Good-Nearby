@@ -527,3 +527,31 @@ h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .su
   body[data-screen="start"] .footer { margin-left: max(40px, calc((100vw - var(--wide)) / 2)); }
 }
 .brand { white-space: nowrap; }
+
+/* ---------- The feeling tiles: kept as rounded cards with colored circles (they're easy to scan) ---------- */
+.moods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; border-top: 0; }
+.mood {
+  grid-template-columns: auto 1fr; gap: 10px;
+  min-height: 98px; padding: 10px 12px 10px 10px;
+  border: 1px solid rgba(48, 64, 34, 0.14); border-radius: 22px;
+  background: rgba(255, 255, 255, .75);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.mood:hover { transform: translateY(-2px); background: #fff; box-shadow: 0 12px 30px rgba(57, 49, 31, .12); }
+.mood .mood-arrow { display: none; }
+.mood-icon { width: 40px; height: 40px; }
+.mood-icon svg { width: 24px; height: 24px; stroke-width: 1.6; }
+.mood-label { font-size: 1.02rem; font-weight: 700; }
+/* The little description appears when you hover (or tab to) a tile; phones show just the names. */
+.mood-hint { font-size: .8rem; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .25s ease, opacity .2s ease; }
+.mood:hover .mood-hint, .mood:focus-visible .mood-hint { max-height: 5em; opacity: 1; }
+@media (hover: none) { .mood-hint { display: none; } }
+@media (max-width: 640px) {
+  .mood { min-height: 68px; gap: 8px; padding: 8px 8px 8px 10px; }
+  .mood-icon { width: 32px; height: 32px; }
+  .mood-icon svg { width: 19px; height: 19px; }
+  .mood-label { font-size: .92rem; hyphens: auto; overflow-wrap: break-word; }
+}
+@media (max-width: 379px) {
+  .mood { grid-template-columns: 1fr; justify-items: start; align-content: start; gap: 6px; padding: 10px 12px; }
+}
