@@ -331,6 +331,7 @@ function page({ path: p, title, description, h1, eyebrow, crumbs, body, jsonld =
   <div class="backdrop" aria-hidden="true"></div>
   <header class="topbar">
     <a href="/" class="brand" aria-label="Good Nearby — home">${SUN}<span>Good Nearby</span></a>
+    ${siteNav(p)}
   </header>
   <main id="app">
     ${crumbs.length > 1 ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map((c, i) => i === crumbs.length - 1 ? `<li aria-current="page">${esc(c.name)}</li>` : `<li><a href="${c.path}">${esc(c.name)}</a></li>`).join("")}</ol></nav>` : ""}
@@ -360,6 +361,12 @@ function page({ path: p, title, description, h1, eyebrow, crumbs, body, jsonld =
 </body>
 </html>
 `;
+}
+// The site menu at the top of every page (computers and tablets). Seasonal guides join it while in season.
+function siteNav(current) {
+  const items = [["/#/", "Things to do"], ["/#/browse", "By day"], ["/#/weekend", "This weekend"], ["/#/outside", "Get outside"],
+    ...seasonPages.map((x) => [`/${x.slug}/`, x.name]), ["/#/submit", "Share something"]];
+  return `<nav class="sitenav" aria-label="Main">${items.map(([h, t]) => `<a href="${h}"${h === current ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}</nav>`;
 }
 // The quiet "Explore" line shared by the footer of every page (and the home page).
 function exploreNav() {
@@ -560,6 +567,8 @@ function updateHome() {
           <span class="mood-arrow" aria-hidden="true">→</span>
         </a>`).join("");
   const season = `<!-- season:start -->${sl}<!-- season:end -->`;
+  const snav = `<!-- seasonnav:start -->${seasonPages.map((x) => `<a href="/${x.slug}/">${esc(x.name)}</a>`).join("")}<!-- seasonnav:end -->`;
+  if (h.includes("<!-- seasonnav:start")) h = h.replace(/<!-- seasonnav:start -->[\s\S]*?<!-- seasonnav:end -->/, snav);
   if (h.includes("<!-- season:start")) h = h.replace(/<!-- season:start -->[\s\S]*?<!-- season:end -->/, season);
   if (h !== INDEX_HTML) fs.writeFileSync(path.join(ROOT, "index.html"), h);
 }

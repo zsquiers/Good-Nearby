@@ -500,6 +500,10 @@
   function showScreen(name) {
     Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
     document.body.dataset.screen = name;
+    // Mark where you are in the site menu.
+    document.querySelectorAll(".sitenav a[data-nav]").forEach((a) => {
+      if (a.dataset.nav.split(" ").includes(name)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
     window.scrollTo(0, 0);
   }
 
