@@ -1478,24 +1478,6 @@
     });
   }
   fillAreaPicks();
-  // Weekend Favorites sign-up is Buttondown's own box (an iframe), so nobody leaves the page.
-  // The box can't tell us what happened inside it, but it reloads when someone taps Subscribe,
-  // so on that reload a clear message appears right above it and scrolls into view.
-  document.querySelectorAll("iframe.signup-embed").forEach((box) => {
-    let loads = 0;
-    const msg = document.createElement("p");
-    msg.className = "signup-sent";
-    msg.setAttribute("role", "status");
-    msg.hidden = true;
-    msg.innerHTML = "<strong>Thanks, you're almost signed up!</strong> Check your email for a message from Good Nearby and tap <strong>Confirm subscription</strong>. That's it. (If the box below asks you a quick question first, answer it.)";
-    box.before(msg);
-    box.addEventListener("load", () => {
-      loads += 1;
-      if (loads < 2) return;              // the first load is just the empty box
-      msg.hidden = false;
-      msg.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-    });
-  });
   document.querySelectorAll("form[data-signup]").forEach((signup) => {
     // The message area is the next [aria-live] paragraph after the form (a help line may sit between).
     let note = signup.nextElementSibling;
@@ -1510,27 +1492,41 @@
         note.textContent = "Thank you! Sign-ups open very soon — we haven't saved your email yet, so please check back.";
         return;
       }
-      // The form posts to Buttondown in this same tab (it may ask a quick "are you human" question),
-      // and Buttondown sends people back to /?signup=thanks. If the page stays (e.g. the post is slow),
-      // the form is swapped for a clear "check your inbox" box.
+      // The form posts to Buttondown inside a small hidden frame next to it, so the page never moves and
+      // no tab opens. The form is swapped right away for a clear "check your email" message.
+      // Buttondown sends the frame back to /?signup=thanks (same site, so we can see it arrived).
+      // If it doesn't come back, Buttondown wants a quick extra step ("are you human?"). Buttondown's pages
+      // can't be shown inside another site, so a clearly labeled link to finish on Buttondown appears instead.
       const email = signup.querySelector("input[type=email]").value.trim();
+      const frame = signup.parentElement.querySelector(`iframe[name="${signup.target}"]`);
+      let settled = false;
+      const onLoad = () => {
+        let ours = false;
+        try { ours = frame.contentWindow.location.origin === location.origin; } catch (_) { /* Buttondown's page */ }
+        if (ours) { settled = true; frame.hidden = true; frame.removeEventListener("load", onLoad); return; }
+        setTimeout(() => { const step = note.querySelector(".signup-step"); if (!settled && step) step.hidden = false; }, 4000);
+      };
+      frame.addEventListener("load", onLoad);
       setTimeout(() => {
         signup.reset();
         signup.hidden = true;
         if (help) help.hidden = true;
         note.classList.add("signup-done");
-        note.innerHTML = `<strong>You're almost in!</strong>
-          We just emailed <strong>${escapeHtml(email)}</strong>. Tap <strong>Confirm subscription</strong> in that email and you're all set.
-          <span class="signup-small">Don't see it in a minute? Check Spam or Promotions.
+        note.innerHTML = `<strong>Thanks, you're almost signed up!</strong>
+          We're emailing <strong>${escapeHtml(email)}</strong>. Open that email and tap <strong>Confirm subscription</strong>, and you're all set.
+          <span class="signup-small signup-step" hidden><strong>One more step:</strong> our email service wants to check you're a person.
+            <a href="https://buttondown.com/${encodeURIComponent(NEWSLETTER.buttondownUsername)}" target="_blank" rel="noopener">Finish signing up on Buttondown</a> (opens in a new tab).</span>
+          <span class="signup-small">Don't see the email in a minute? Check Spam or Promotions.
           <button type="button" class="inline-link signup-again">Use a different email</button></span>`;
         note.querySelector(".signup-again").addEventListener("click", () => {
           note.classList.remove("signup-done");
           note.textContent = "";
+          frame.hidden = true;
           signup.hidden = false;
           if (help) help.hidden = false;
           signup.querySelector("input[type=email]").focus();
         });
-      }, 300);
+      }, 150);
     });
   });
 
