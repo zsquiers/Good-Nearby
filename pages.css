@@ -6,11 +6,11 @@
 .crumbs a { color: var(--ink); }
 
 .seo-card { max-width: 44rem; margin: 0 auto; }
-.seo-card h1 { font-size: clamp(2rem, 6vw, 2.9rem); }
+.seo-card h1 { font-size: clamp(2.8rem, 8vw, 4rem); }
 .seo-card .lede { max-width: 62ch; }
 .seo-facts { margin: 14px 0 0; color: var(--ink-soft); }
 .seo-facts a, .seo-card .lede a { color: var(--clay); font-weight: 600; }
-.seo-h2 { margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-family: var(--serif); font-size: 1.5rem; font-weight: 400; line-height: 1.2; }
+.seo-h2 { margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-family: var(--serif); font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
 
 .explore-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .explore-links a { color: var(--clay); font-weight: 600; }

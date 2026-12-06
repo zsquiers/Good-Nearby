@@ -18,7 +18,8 @@
   --wide: 1120px;
   --read: 44rem;         /* reading width for inner screens */
   --hero: url("assets/hero.jpg");
-  --serif: "DM Serif Display", Georgia, serif;
+  --serif: "Amatic SC", "Arial Narrow", sans-serif;   /* hand-drawn farmhouse headings */
+  --script: "Sacramento", cursive;                   /* one accent: "feel good" */
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: only light;
 }
@@ -482,3 +483,28 @@ table.hours tr.today th, table.hours tr.today td { color: var(--ink); font-weigh
 /* Weekend Favorites: the sign-up posts into a small hidden frame, so the page never moves. */
 .signup-frame { display: none; }
 .hint.signup-done .signup-step a { color: var(--clay); font-weight: 600; }
+
+/* ---------- Type: farmhouse headings, one script accent ---------- */
+h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .submit-form legend, .day-num, .step, .seo-h2 {
+  font-weight: 700; letter-spacing: .02em; line-height: 1;
+}
+.start h1 { font-size: clamp(3.4rem, 7vw, 5.2rem); }
+.start h1 em { font-family: var(--script); font-weight: 400; font-style: normal; font-size: 1.08em; letter-spacing: 0; color: var(--clay); }
+.ask { font-size: 2.2rem; }
+.slot h3, .preview-title, .seo-h2 { font-size: 1.9rem; }
+.browse-title, .wanderview h2, .weekend h2, .submit h2, .saved-card h2 { font-size: clamp(2.8rem, 6.5vw, 3.8rem); }
+.pick-body h2 { font-size: clamp(2.6rem, 7vw, 3.6rem); }
+.news-title { font-size: 2rem; }
+.go-title { font-size: 1.8rem; }
+.done-title { font-size: 2.8rem; }
+.submit-form legend { font-size: 2rem; }
+.day-num { font-size: 2rem; }
+.step { font-size: 1.2em; }
+
+/* The day's title on one line, with the arrows beside the "In South Shore" line underneath */
+.day-head { display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: "title title title" "near prev next"; align-items: center; gap: 6px 8px; }
+.day-head-text { display: contents; }
+.day-head h2 { grid-area: title; white-space: nowrap; font-size: min(3.2rem, 8vw); }
+.day-head .near-line { grid-area: near; margin: 0; }
+.day-head > .day-arrow[data-shift="-1"] { grid-area: prev; margin: 0; }
+.day-head > .day-arrow[data-shift="1"] { grid-area: next; }

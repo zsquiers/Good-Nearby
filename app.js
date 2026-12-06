@@ -719,7 +719,8 @@
     dayView = { area: areaId, day };
     const a = areaById.get(areaId);
     const w = dayWord(day);
-    $("dayTitle").textContent = w === "Today" || w === "Tomorrow" ? `${w} · ${longFmt.format(day)}` : longFmt.format(day);
+    // "December\u00a06": the date never breaks apart
+    $("dayTitle").textContent = (w === "Today" || w === "Tomorrow" ? `${w} · ${longFmt.format(day)}` : longFmt.format(day)).replace(/ (\d+)$/, "\u00a0$1");
     $("dayArea").innerHTML = `In <strong>${escapeHtml(a.area)}</strong> · <a href="#/browse" class="inline-link">change</a>`;
     document.querySelector('[data-shift="-1"]').disabled = day <= startOfDay(now);
 
