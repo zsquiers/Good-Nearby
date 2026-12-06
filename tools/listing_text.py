@@ -12,6 +12,7 @@ KIND = {
     "acupuncture": "An acupuncture session", "salt": "A salt cave session", "run": "A group run",
     "walk": "A group walk", "hike": "A group hike", "movement": "A movement class",
     "craft": "A creative class", "herbal": "An herbal class", "book": "A book group",
+    "music": "Live music", "trivia": "A trivia or game night", "comedy": "A comedy show",
 }
 
 
