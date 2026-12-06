@@ -478,3 +478,7 @@ table.hours tr.today th, table.hours tr.today td { color: var(--ink); font-weigh
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Weekend Favorites: the sign-up posts into a small hidden frame, so the page never moves. */
+.signup-frame { display: none; }
+.hint.signup-done .signup-step a { color: var(--clay); font-weight: 600; }

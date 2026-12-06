@@ -93,7 +93,17 @@
 
   // ---------- dates ----------
   const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const now = new Date();
+  // Every listing is in Massachusetts, so "now", "today" and "starts in" are worked out on Boston time,
+  // whatever clock or time zone the visitor's device uses. Listing times are Boston wall-clock times
+  // (parseLocal), so "now" is made the same way: a Date whose fields read Boston's current time.
+  const TZ = "America/New_York";
+  function bostonNow() {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return new Date(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  }
+  const now = bostonNow();
   const DAY_MS = 86400000;
 
   function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
@@ -135,7 +145,7 @@
       // A course or series with only its first and last date (e.g. "6 Wednesdays, Oct 21 – Dec 2"):
       // we don't know each class date, so list it as ongoing until its last date instead of "every day".
       if (parseLocal(e.end) < now) return null;
-      out.schedule = `Several dates through ${new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(parseLocal(e.end))} — see the event page`;
+      out.schedule = `Several dates through ${new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(parseLocal(e.end))} — see the event page`;
       out.series = true;
     } else if (e.start) {
       out.allDay = !e.start.includes("T");
@@ -226,12 +236,12 @@
   const escapeHtml = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const timeFmt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
-  const dateFmt = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
-  const mdFmt = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
-  const longFmt = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" });
-  const monFmt = new Intl.DateTimeFormat(undefined, { month: "short" });
-  const hourFmt = new Intl.DateTimeFormat(undefined, { hour: "numeric" });
+  const timeFmt = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
+  const dateFmt = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const mdFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+  const longFmt = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const monFmt = new Intl.DateTimeFormat("en-US", { month: "short" });
+  const hourFmt = new Intl.DateTimeFormat("en-US", { hour: "numeric" });
   const shortTime = (d) => (d.getMinutes() ? timeFmt : hourFmt).format(d);   // "10 AM", "5:30 PM"
 
   // ---------- opening hours (cafés & shops) ----------
@@ -437,13 +447,13 @@
     if (e.allDay) {
       lines.push(`DTSTART;VALUE=DATE:${icsDay(s.start)}`, `DTEND;VALUE=DATE:${icsDay(s.end)}`);
     } else {
-      lines.push(`DTSTART:${icsLocal(s.start)}`, `DTEND:${icsLocal(s.end)}`);
+      lines.push(`DTSTART;TZID=${TZ}:${icsLocal(s.start)}`, `DTEND;TZID=${TZ}:${icsLocal(s.end)}`);   // Boston time, so it lands right on any calendar
     }
     if (!single && e.weekly && e.sessions.length > 1) {
       const last = e.sessions[e.sessions.length - 1].start;
       lines.push(`RRULE:FREQ=WEEKLY;UNTIL=${icsDay(last)}T235959`);
       const skips = (e.weekly.skip || []).filter((d) => parseLocal(d) > s.start);
-      if (skips.length) lines.push(`EXDATE:${skips.map((d) => icsLocal(parseLocal(`${d}T${e.weekly.time}`))).join(",")}`);
+      if (skips.length) lines.push(`EXDATE;TZID=${TZ}:${skips.map((d) => icsLocal(parseLocal(`${d}T${e.weekly.time}`))).join(",")}`);
     } else if (!single && e.monthly && e.sessions.length > 1) {
       const last = e.sessions[e.sessions.length - 1].start;
       lines.push(`RRULE:FREQ=MONTHLY;BYDAY=${e.monthly.week}${e.monthly.day.slice(0, 2).toUpperCase()};UNTIL=${icsDay(last)}T235959`);
@@ -1173,9 +1183,16 @@
       fillAreaPicks();
       // Buttondown sends people back here: #/weekend/thanks after signing up, #/weekend/confirmed after confirming.
       const note = $("signupNote");
-      note.classList.toggle("saved-note", arg === "thanks" || arg === "confirmed");
-      if (arg === "thanks") note.textContent = "Almost there! Check your inbox and tap the link in our email to confirm. 🌻";
-      else if (arg === "confirmed") note.textContent = "You're in! 🌻 You'll be among the first to get Weekend Favorites when it starts.";
+      // On these two pages the sign-up is already done, so hide the form (no accidental second sign-up)
+      // and put the message right under the title.
+      const done = arg === "thanks" || arg === "confirmed";
+      note.classList.toggle("saved-note", done);
+      $("signupForm").hidden = done;
+      $("signupHelp").hidden = done;
+      if (done) $("weekendTitle").insertAdjacentElement("afterend", note);
+      if (arg === "thanks") note.innerHTML = "<strong>Almost done: check your email.</strong> We just sent you a message. Tap <strong>Confirm subscription</strong> in it and you're signed up. If it's not there in a minute, look in Spam or Promotions. You can close this tab.";
+      else if (arg === "confirmed") note.innerHTML = "<strong>You're signed up.</strong> You'll get the first Weekend Favorites email when it starts. You can close this tab.";
+      else { note.textContent = ""; $("signupForm").after(note); }
       showScreen("weekend");
       $("weekendTitle").focus({ preventScroll: true });
       updateSavedPill();
@@ -1461,8 +1478,29 @@
     });
   }
   fillAreaPicks();
+  // Weekend Favorites sign-up is Buttondown's own box (an iframe), so nobody leaves the page.
+  // The box can't tell us what happened inside it, but it reloads when someone taps Subscribe,
+  // so on that reload a clear message appears right above it and scrolls into view.
+  document.querySelectorAll("iframe.signup-embed").forEach((box) => {
+    let loads = 0;
+    const msg = document.createElement("p");
+    msg.className = "signup-sent";
+    msg.setAttribute("role", "status");
+    msg.hidden = true;
+    msg.innerHTML = "<strong>Thanks, you're almost signed up!</strong> Check your email for a message from Good Nearby and tap <strong>Confirm subscription</strong>. That's it. (If the box below asks you a quick question first, answer it.)";
+    box.before(msg);
+    box.addEventListener("load", () => {
+      loads += 1;
+      if (loads < 2) return;              // the first load is just the empty box
+      msg.hidden = false;
+      msg.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    });
+  });
   document.querySelectorAll("form[data-signup]").forEach((signup) => {
-    const note = signup.nextElementSibling;
+    // The message area is the next [aria-live] paragraph after the form (a help line may sit between).
+    let note = signup.nextElementSibling;
+    while (note && !note.matches("[aria-live]")) note = note.nextElementSibling;
+    const help = signup.nextElementSibling !== note ? signup.nextElementSibling : null;
     if (NEWSLETTER.buttondownUsername) {
       signup.action = `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(NEWSLETTER.buttondownUsername)}`;
     }
@@ -1472,14 +1510,16 @@
         note.textContent = "Thank you! Sign-ups open very soon — we haven't saved your email yet, so please check back.";
         return;
       }
-      // The form posts to Buttondown in a new tab, which asks the person to confirm by email.
-      // That tab is easy to miss on phones, so swap the form for a clear "check your inbox" box.
+      // The form posts to Buttondown in this same tab (it may ask a quick "are you human" question),
+      // and Buttondown sends people back to /?signup=thanks. If the page stays (e.g. the post is slow),
+      // the form is swapped for a clear "check your inbox" box.
       const email = signup.querySelector("input[type=email]").value.trim();
       setTimeout(() => {
         signup.reset();
         signup.hidden = true;
+        if (help) help.hidden = true;
         note.classList.add("signup-done");
-        note.innerHTML = `<strong>🌻 You're almost in!</strong>
+        note.innerHTML = `<strong>You're almost in!</strong>
           We just emailed <strong>${escapeHtml(email)}</strong>. Tap <strong>Confirm subscription</strong> in that email and you're all set.
           <span class="signup-small">Don't see it in a minute? Check Spam or Promotions.
           <button type="button" class="inline-link signup-again">Use a different email</button></span>`;
@@ -1487,6 +1527,7 @@
           note.classList.remove("signup-done");
           note.textContent = "";
           signup.hidden = false;
+          if (help) help.hidden = false;
           signup.querySelector("input[type=email]").focus();
         });
       }, 300);
@@ -1549,6 +1590,12 @@
     );
   });
 
+  // Newsletter services often drop everything after "#" when they redirect, so Buttondown points at
+  // findgoodnearby.com/?signup=thanks (or =confirmed); turn that into the thank-you screen.
+  const signupStep = new URLSearchParams(location.search).get("signup");
+  if (signupStep === "thanks" || signupStep === "confirmed") {
+    history.replaceState(null, "", `${location.pathname}#/weekend/${signupStep}`);
+  }
   window.addEventListener("hashchange", route);
   route();
 })();
