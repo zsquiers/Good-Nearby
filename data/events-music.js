@@ -1,6 +1,8 @@
 // Live music and trivia from each venue's own website (checked Dec 7, 2026):
 //   Stellwagen Beer Company: https://www.stellwagenbeer.com/livemusic and /thursdaytrivia
 //   Jack's Abby: https://jacksabby.com/events/live-music/ and /events/trivia-nights/
+//   Harpoon Brewery: https://www.harpoonbrewery.com/events
+//   Dorchester Brewing: https://www.dorchesterbrewing.com/events
 window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
  ...[
   ["2026-12-11T18:00", "2026-12-11T21:00", "Gracie Grace & Andrew Cornish Duo", "graciegraceduo"],
@@ -87,5 +89,35 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   description: "Five rounds of trivia on all kinds of topics, every Tuesday.",
   url: "https://jacksabby.com/events/trivia-nights/",
   phone: "(508) 872-0900",
+ },
+ {
+  id: "harpoon-thursday-trivia",
+  title: "Thirsty Thursday Trivia at Harpoon",
+  category: "trivia",
+  weekly: { day: "Thursday", time: "18:00" },
+  venue: "Harpoon Brewery Beer Hall",
+  address: "306 Northern Avenue",
+  city: "Boston, MA",
+  lat: 42.3469, lng: -71.0366,
+  price: null,
+  priceNote: "Check their page",
+  host: "Harpoon Brewery",
+  description: "Weekly trivia night at Harpoon's Seaport beer hall.",
+  url: "https://www.harpoonbrewery.com/events",
+ },
+ {
+  id: "dorchester-brewing-wednesday-trivia",
+  title: "Hump Day Trivia at Dorchester Brewing",
+  category: "trivia",
+  weekly: { day: "Wednesday", time: "19:00", endTime: "21:00" },
+  venue: "Dorchester Brewing Co.",
+  address: "1250 Massachusetts Ave",
+  city: "Boston, MA",
+  lat: 42.3226, lng: -71.0617,
+  price: null,
+  priceNote: "Check their page",
+  host: "Dorchester Brewing Co.",
+  description: "Weekly Wednesday trivia at a Dorchester brewery.",
+  url: "https://www.dorchesterbrewing.com/events",
  },
 ]);
