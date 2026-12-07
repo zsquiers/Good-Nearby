@@ -582,5 +582,22 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "priceNote": "Book on their website",
   "description": "A late-winter circle celebrating the return of the light.",
   "url": "https://scituatesaltcave.com/events/wheel-of-the-year-circle-imbolc"
+ },
+ {
+  "id": "vitaminsea-weymouth-glass-paint-2026-12-21",
+  "title": "Holiday Glass Paint Night",
+  "category": "craft",
+  "start": "2026-12-21T18:00",
+  "end": "2026-12-21T19:30",
+  "venue": "Vitamin Sea Brewing",
+  "address": "30 Moore Rd",
+  "city": "Weymouth, MA",
+  "lat": 42.2207,
+  "lng": -70.9396,
+  "price": 45,
+  "priceNote": "Includes all supplies and one pour; pay the host ahead (no refunds) — see Vitamin Sea's Instagram",
+  "host": "Create with Kath",
+  "description": "Paint a holiday tree on a hanging glass frame at the brewery's Weymouth taproom.",
+  "url": "https://www.instagram.com/vitaminseabrewing/"
  }
 ]);
