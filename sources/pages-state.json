@@ -1,7 +1,7 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "b8d9ce07e31e",
+   "hash": "d2c37aef9d67",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -11,12 +11,12 @@
    "index": true
   },
   "/boston-area/": {
-   "hash": "fa917b52ac91",
+   "hash": "39e8cc820f02",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/south-shore/": {
-   "hash": "1993325b7d3c",
+   "hash": "1f9f3c17a4b5",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -36,7 +36,7 @@
    "index": true
   },
   "/towns/framingham-ma/": {
-   "hash": "0e07a549866d",
+   "hash": "9ce95888ba4e",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -51,7 +51,7 @@
    "index": true
   },
   "/towns/boston-ma/": {
-   "hash": "21f578dc07ad",
+   "hash": "1955008d72bb",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -61,7 +61,7 @@
    "index": true
   },
   "/towns/marshfield-ma/": {
-   "hash": "f13fa329e42d",
+   "hash": "4533dcef7985",
    "lastmod": "2026-12-07",
    "index": true
   },
