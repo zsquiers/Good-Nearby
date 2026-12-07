@@ -579,3 +579,8 @@ h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .su
 .ask { text-transform: uppercase; letter-spacing: .08em; font-size: 1.1rem; font-weight: 600; }
 /* Headline all in farmhouse; "feel good." stands out by color only */
 .start h1 em { font-family: var(--serif); font-weight: 700; font-style: normal; font-size: 1em; letter-spacing: inherit; }
+
+/* "Within 30 minutes of Franklin · change" above a feeling, and the "Show farther away" button */
+.near-note { margin: 0 0 12px; font-size: .95rem; color: var(--ink-soft); }
+.near-note .inline-link { font-size: inherit; }
+.farther { margin: 18px 0 4px; text-align: center; }

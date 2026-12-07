@@ -32,10 +32,20 @@ SITES = {
         "venue": "Old Colony History Museum", "address": "66 Church Green", "city": "Taunton, MA",
         "lat": 41.9010, "lng": -71.0912,
     },
+    # A brewery taproom: trivia, music bingo, open mic and bands. Anything that isn't one of our kinds
+    # (a band's name, say) counts as live music here.
+    "shoveltown": {
+        "url": "https://www.shoveltownbrewery.com",
+        "venue": "Shovel Town Brewery", "address": "50 Oliver St (rear)", "city": "North Easton, MA",
+        "lat": 42.0626, "lng": -71.1043, "other": "music",
+    },
 }
 
 # What we list, checked against the title first. First match wins.
 RULES = [
+    ("comedy",     r"comedy|comedian|stand-?up|\bimprov\b|laughs"),
+    ("trivia",     r"trivia|\bquiz\b|music bingo|game night"),
+    ("run",        r"running club|run club|\b5k\b"),
     ("sound",      r"sound bath|sound healing|gong|singing bowl|spiritdrum|drum circle"),
     ("meditation", r"meditat|mindful|\bzen\b|vipassana|dharma|buddhis|kirtan|chant|whirling|dervish"),
     ("breathwork", r"breathwork|pranayama"),
@@ -46,8 +56,9 @@ RULES = [
     ("herbal",     r"herbal|\bherbs?\b|tea blend|apothecary"),
     ("craft",      r"craft circle|art sanctuary|pottery|watercolou?r|painting|knit|crochet|sewing|wreath|centerpiece|mixed media|tablescape|collage|printmak|sketch"),
     ("book",       r"book (club|group|discussion)"),
+    ("music",      r"live music|open mic|concert|acoustic|singer|songwriter|\bband\b|jazz|folk|bluegrass|unplugged"),
 ]
-SKIP = (r"devotion|tarot|oracle|open mic|#?letstalktech|support group|constellation|standout|blessing bags|showing|"
+SKIP = (r"devotion|tarot|oracle|#?letstalktech|support group|constellation|standout|blessing bags|showing|"
         r"\bkids?\b|children|toddler|teen|cancel+ed|postponed|private|rental|meeting$|board meeting|zoom|online|virtual")
 
 def get_json(url):
@@ -78,7 +89,7 @@ def to_listing(sid, site, e):
     cats = " ".join(c["name"] for c in e.get("categories", [])).lower()
     if "children" in cats and not re.search(r"\badult", title.lower()):
         return None
-    cat = next((c for c, p in RULES if re.search(p, title.lower())), None)
+    cat = next((c for c, p in RULES if re.search(p, title.lower())), None) or site.get("other")
     if not cat: return None
     v = e.get("venue") if isinstance(e.get("venue"), dict) else {}
     room = clean(v.get("venue", ""))

@@ -59,6 +59,9 @@
     craft:      { label: "Creative class",     photo: "https://images.pexels.com/photos/3094218/pexels-photo-3094218.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     herbal:     { label: "Herbal & plant class", photo: "https://images.pexels.com/photos/1638280/pexels-photo-1638280.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     book:       { label: "Book group",         photo: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    music:      { label: "Live music" },
+    trivia:     { label: "Trivia & game night" },
+    comedy:     { label: "Comedy" },
     bakery:     { label: "Cozy bakery",        photo: "https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=1100" },
   };
   const catLabel = (k) => (CATEGORY[k] ? CATEGORY[k].label : k);
@@ -85,7 +88,7 @@
       match: (e) => ["craft", "herbal"].includes(e.category) },
     { id: "wander", label: "Wander somewhere cozy", hint: "Cafés · bakeries · little shops",   tone: "#e6d6bd", ink: "#7a5a2e",
       match: (e) => ["cafe", "bakery", "shop"].includes(e.category) },
-    { id: "people", label: "Be with good people",   hint: "Classes, circles & book groups",   tone: "#e3c98f", ink: "#304022",
+    { id: "people", label: "Be with good people",   hint: "Trivia, live music, comedy & book groups",   tone: "#e3c98f", ink: "#304022",
       // anything with a date that people attend together (not one-on-one appointments)
       match: (e) => ["expo", "workshop", "book"].includes(e.category) || (e.sessions && !["massage", "reiki", "acupuncture", "shop", "cafe", "bakery"].includes(e.category))
         || (!e.sessions && (e.tags || []).includes("come-alone") && !["shop", "cafe", "bakery"].includes(e.category)) },
@@ -362,6 +365,9 @@
   }
   // Rough drive time from straight-line miles (winding roads, highways for longer trips, a few minutes to park).
   const driveMin = (e) => Math.round(distanceMiles(origin, e) * 1.7 + 4);
+  // With a town set, the feelings show what's within about 30 minutes; farther things wait behind a button.
+  const NEAR_MIN = 30;
+  const isNear = (e) => !origin || e.lat == null || driveMin(e) <= NEAR_MIN;
   const milesText = (e) => {
     if (!origin || e.lat == null) return "";
     const m = driveMin(e);
@@ -382,6 +388,14 @@
   }
 
   function buildDeck(moodId) {
+    const ids = deckFor(moodId);
+    state.farther = [];
+    state.showFar = false;
+    if (!origin || moodId === "saved" || moodId === "weekend") return ids;
+    state.farther = ids.filter((id) => !isNear(byId.get(id)));
+    return ids.filter((id) => isNear(byId.get(id)));
+  }
+  function deckFor(moodId) {
     if (moodId === "saved") return events.filter((e) => saved.has(e.id)).sort(bySoonest).map((e) => e.id);
     if (moodId === "weekend") return weekendPicks().map((x) => x.e.id);
     // Trails and parks live on the Get outside list, not in the feelings.
@@ -495,7 +509,7 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // base: the URL prefix for the current deck; day: the chosen day when browsing by day
-  const state = { mood: null, deck: [], index: 0, base: "", day: null, back: null };
+  const state = { mood: null, deck: [], farther: [], index: 0, base: "", day: null, back: null };
 
   function showScreen(name) {
     Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
@@ -539,7 +553,7 @@
     // with permission (photoOk: true, e.g. a host sent it to us), since event photos belong to their hosts.
     // A photo that fails to load is removed, leaving the warm gradient behind it.
     if (e.image && e.photoOk) return `<img src="${escapeHtml(e.image)}" alt="" onerror="this.remove()">`;
-    return cat ? `<img src="${unsplash(cat.photo, w)}" alt="" onerror="this.remove()">` : "";
+    return cat && cat.photo ? `<img src="${unsplash(cat.photo, w)}" alt="" onerror="this.remove()">` : "";
   }
 
   async function shareListing(e, btn) {
@@ -570,6 +584,16 @@
   let showList = pickView === "list";
   const listable = () => state.base.startsWith("#/m/") && state.deck.length > 1;
 
+  const nearPlace = () => escapeHtml(origin && origin.name ? origin.name : "you");
+  const fartherBtn = () => state.farther.length
+    ? `<button type="button" class="btn btn-soft" data-act="farther">Show farther away (${state.farther.length} more)</button>` : "";
+  function nearNote() {
+    const n = $("nearNote");
+    const on = Boolean(origin) && (state.farther.length > 0 || state.deck.some((id) => byId.get(id).lat != null)) && state.mood !== "saved" && state.mood !== "weekend";
+    n.hidden = !on;
+    if (on) n.innerHTML = `📍 ${state.showFar ? "Near" : "Within 30 minutes of"} <strong>${nearPlace()}</strong>${state.showFar ? ", plus farther away" : ""} · <a href="#/" class="inline-link">change</a>`;
+  }
+
   function renderPickList(focusTitle) {
     const card = $("pickCard");
     $("progress").textContent = `${state.deck.length} things`;
@@ -587,7 +611,8 @@
           </span>
           <span class="row-arrow" aria-hidden="true">›</span>
         </button></li>`;
-      }).join("")}</ul></div>`;
+      }).join("")}</ul>${state.farther.length ? `<p class="farther">${fartherBtn()}</p>` : ""}</div>`;
+    nearNote();
     afterRender(focusTitle);
   }
 
@@ -595,6 +620,7 @@
     const card = $("pickCard");
     const total = state.deck.length;
     const toggle = $("viewToggle");
+    nearNote();
     toggle.hidden = !listable();
     if (listable()) {
       toggle.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.view === "list") === showList)));
@@ -606,9 +632,14 @@
       card.innerHTML = `
         <div class="pick-body done">
           <p class="done-mark" aria-hidden="true">🌿</p>
-          <h2 id="pickTitle" tabindex="-1">${total ? "That's everything for now." : "Nothing here just yet."}</h2>
-          <p class="lede">${total ? "Take a breath. More good things are added often." : "Try another feeling — or come back soon."}</p>
+          <h2 id="pickTitle" tabindex="-1">${state.farther.length
+            ? (total ? `That's everything within 30 minutes.` : `Nothing within 30 minutes of ${nearPlace()} just yet.`)
+            : total ? "That's everything for now." : "Nothing here just yet."}</h2>
+          <p class="lede">${state.farther.length
+            ? `There ${state.farther.length === 1 ? "is 1 more" : `are ${state.farther.length} more`} a bit farther away, if you're up for a drive.`
+            : total ? "Take a breath. More good things are added often." : "Try another feeling — or come back soon."}</p>
           <div class="done-actions">
+            ${fartherBtn()}
             ${state.back ? `<a href="${state.back.href}" class="btn btn-dark">${state.back.label.replace("← ", "")}</a>` : ""}
             <a href="#/" class="btn ${state.back ? "btn-soft" : "btn-dark"}">Pick a feeling</a>
             ${saved.size ? `<a href="#/saved" class="btn btn-soft">See what I saved (${saved.size})</a>` : ""}
@@ -1337,6 +1368,14 @@
       const e = byId.get(state.deck[state.index]);
       switch (act.dataset.act) {
         case "next": goTo(state.index + 1); break;
+        case "farther": {
+          const from = state.deck.length;
+          state.deck = [...state.deck, ...state.farther];
+          state.farther = [];
+          state.showFar = true;
+          if (showList) renderPick(false); else goTo(from);
+          break;
+        }
         case "prev": goTo(state.index - 1); break;
         case "save":
           if (saved.has(e.id)) saved.delete(e.id); else saved.add(e.id);
@@ -1539,8 +1578,10 @@
   function renderWhere(note) {
     const box = $("whereBox");
     if (origin) {
-      box.innerHTML = `<p class="where-set">📍 Near <strong>${escapeHtml(origin.name || "you")}</strong> · closest first
-        <button type="button" class="inline-link" id="whereChange">change</button></p>`;
+      box.innerHTML = `<p class="where-set">📍 Near <strong>${escapeHtml(origin.name || "you")}</strong> · within 30 minutes
+        <button type="button" class="inline-link" id="whereChange">change</button></p>${
+        allTowns.every((t) => distanceMiles(origin, t) * 1.7 + 4 > NEAR_MIN)
+          ? `<p class="hint">We don't reach your area yet. Good Nearby covers Franklin, MetroWest, Boston and the South Shore for now, and we're growing. You'll see the closest things we have.</p>` : ""}`;
       return;
     }
     box.innerHTML = `<label class="visually-hidden" for="whereTown">Where are you?</label>
