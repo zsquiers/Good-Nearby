@@ -1,7 +1,7 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "d2c37aef9d67",
+   "hash": "3c9c7cc2a722",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -16,7 +16,7 @@
    "index": true
   },
   "/south-shore/": {
-   "hash": "1f9f3c17a4b5",
+   "hash": "ae1f88923181",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -41,7 +41,7 @@
    "index": true
   },
   "/towns/natick-ma/": {
-   "hash": "60153d3e62b7",
+   "hash": "319d25c61379",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -61,12 +61,12 @@
    "index": true
   },
   "/towns/marshfield-ma/": {
-   "hash": "4533dcef7985",
+   "hash": "12e56fa54a87",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/pembroke-ma/": {
-   "hash": "1e42d48e8b1c",
+   "hash": "6959a3b9199c",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -91,7 +91,7 @@
    "index": true
   },
   "/towns/scituate-ma/": {
-   "hash": "3fccbea3d249",
+   "hash": "9e8700f9ea1f",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -101,7 +101,7 @@
    "index": true
   },
   "/yoga/": {
-   "hash": "c1e4b4b8b3e6",
+   "hash": "34a6b7f24209",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -121,7 +121,7 @@
    "index": true
   },
   "/creative-classes/": {
-   "hash": "08f4e03acbd2",
+   "hash": "2b7849b465df",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -151,7 +151,7 @@
    "index": true
   },
   "/towns/taunton-ma/": {
-   "hash": "770ed72e761f",
+   "hash": "7a4b7a5a7092",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -166,7 +166,7 @@
    "index": true
   },
   "/calm-holidays/": {
-   "hash": "b674f0573f56",
+   "hash": "5f76aa62e645",
    "lastmod": "2026-12-07",
    "index": true
   },
@@ -176,7 +176,12 @@
    "index": true
   },
   "/towns/duxbury-ma/": {
-   "hash": "8dbd8efccc5d",
+   "hash": "34353292295d",
+   "lastmod": "2026-12-07",
+   "index": true
+  },
+  "/towns/plymouth-ma/": {
+   "hash": "1de29efa3e48",
    "lastmod": "2026-12-07",
    "index": true
   }
