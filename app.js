@@ -59,6 +59,9 @@
     craft:      { label: "Creative class",     photo: "https://images.pexels.com/photos/3094218/pexels-photo-3094218.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     herbal:     { label: "Herbal & plant class", photo: "https://images.pexels.com/photos/1638280/pexels-photo-1638280.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     book:       { label: "Book group",         photo: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    music:      { label: "Live music" },
+    trivia:     { label: "Trivia & game night" },
+    comedy:     { label: "Comedy" },
     bakery:     { label: "Cozy bakery",        photo: "https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=1100" },
   };
   const catLabel = (k) => (CATEGORY[k] ? CATEGORY[k].label : k);
@@ -85,7 +88,7 @@
       match: (e) => ["craft", "herbal"].includes(e.category) },
     { id: "wander", label: "Wander somewhere cozy", hint: "Cafés · bakeries · little shops",   tone: "#e6d6bd", ink: "#7a5a2e",
       match: (e) => ["cafe", "bakery", "shop"].includes(e.category) },
-    { id: "people", label: "Be with good people",   hint: "Classes, circles & book groups",   tone: "#e3c98f", ink: "#304022",
+    { id: "people", label: "Be with good people",   hint: "Trivia, live music, comedy & book groups",   tone: "#e3c98f", ink: "#304022",
       // anything with a date that people attend together (not one-on-one appointments)
       match: (e) => ["expo", "workshop", "book"].includes(e.category) || (e.sessions && !["massage", "reiki", "acupuncture", "shop", "cafe", "bakery"].includes(e.category))
         || (!e.sessions && (e.tags || []).includes("come-alone") && !["shop", "cafe", "bakery"].includes(e.category)) },
@@ -535,7 +538,7 @@
     // with permission (photoOk: true, e.g. a host sent it to us), since event photos belong to their hosts.
     // A photo that fails to load is removed, leaving the warm gradient behind it.
     if (e.image && e.photoOk) return `<img src="${escapeHtml(e.image)}" alt="" onerror="this.remove()">`;
-    return cat ? `<img src="${unsplash(cat.photo, w)}" alt="" onerror="this.remove()">` : "";
+    return cat && cat.photo ? `<img src="${unsplash(cat.photo, w)}" alt="" onerror="this.remove()">` : "";
   }
 
   async function shareListing(e, btn) {

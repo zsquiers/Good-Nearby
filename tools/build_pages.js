@@ -130,7 +130,7 @@ const LABEL = {
   yoga: "Yoga", meditation: "Meditation", sound: "Sound bath", massage: "Massage", reiki: "Reiki & energy", "tai-chi": "Tai chi",
   breathwork: "Breathwork", workshop: "Workshop", expo: "Expo & fair", acupuncture: "Acupuncture", salt: "Salt cave", run: "Community run",
   walk: "Walk", trail: "Trail & path", hike: "Hike", movement: "Movement & dance", shop: "Holistic shop", cafe: "Cozy café",
-  craft: "Creative class", herbal: "Herbal & plant class", book: "Book group", bakery: "Cozy bakery",
+  craft: "Creative class", herbal: "Herbal & plant class", book: "Book group", bakery: "Cozy bakery", music: "Live music", trivia: "Trivia & game night", comedy: "Comedy",
 };
 // Each intro says only what's true of every listing type it covers; the numbers come from the data.
 const TOPICS = [
