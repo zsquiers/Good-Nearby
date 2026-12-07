@@ -3,6 +3,7 @@
 //   Jack's Abby: https://jacksabby.com/events/live-music/ and /events/trivia-nights/
 //   Harpoon Brewery: https://www.harpoonbrewery.com/events
 //   Dorchester Brewing: https://www.dorchesterbrewing.com/events
+//   Untold Brewing (Plymouth & Scituate): https://www.untoldbrewing.com/events-calendar
 window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
  ...[
   ["2026-12-11T18:00", "2026-12-11T21:00", "Gracie Grace & Andrew Cornish Duo", "graciegraceduo"],
@@ -119,5 +120,61 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   host: "Dorchester Brewing Co.",
   description: "Weekly Wednesday trivia at a Dorchester brewery.",
   url: "https://www.dorchesterbrewing.com/events",
+ },
+ {
+  id: "untold-ply-music-2026-12-12", title: "Live music: Michael Brennan", category: "music", start: "2026-12-12T16:00", end: "2026-12-12T19:00",
+  venue: "Untold Brewing", address: "2 Loring Boulevard", city: "Plymouth, MA", lat: 41.9788, lng: -70.6909,
+  price: null, priceNote: "Check their page", host: "Untold Brewing",
+  description: "Live music in the taproom at Untold Brewing in Plymouth.",
+  url: "https://www.untoldbrewing.com/events-calendar/2026/10/14/music-7xjp7-yrfrp-lth4a-l564w-ppnyw-gbwj6-dey4f-y7ge7",
+ },
+ {
+  id: "untold-ply-music-2026-12-18", title: "Live music: Sean Caulfield", category: "music", start: "2026-12-18T18:00", end: "2026-12-18T21:00",
+  venue: "Untold Brewing", address: "2 Loring Boulevard", city: "Plymouth, MA", lat: 41.9788, lng: -70.6909,
+  price: null, priceNote: "Check their page", host: "Untold Brewing",
+  description: "Live music in the taproom at Untold Brewing in Plymouth.",
+  url: "https://www.untoldbrewing.com/events-calendar/2026/10/14/music-7xjp7-yrfrp-lth4a-l564w-ppnyw-gbwj6-dey4f-y7ge7-a7lt9",
+ },
+ {
+  id: "untold-sci-music-2026-12-11", title: "Live music: George Spalt", category: "music", start: "2026-12-11T17:00", end: "2026-12-11T20:00",
+  venue: "Untold Brewing", address: "6 Old Country Way", city: "Scituate, MA", lat: 42.1809, lng: -70.7472,
+  price: null, priceNote: "Check their page", host: "Untold Brewing",
+  description: "Live music in the taproom at Untold Brewing in Scituate.",
+  url: "https://www.untoldbrewing.com/events-calendar/2026/10/14/music-4ywrr-emkr2-7wmy7-hwtba-bwebb-929sh-wb9wa-l5f75",
+ },
+ {
+  id: "untold-sci-music-2026-12-18", title: "Live music: Jay Psaros", category: "music", start: "2026-12-18T17:00", end: "2026-12-18T20:00",
+  venue: "Untold Brewing", address: "6 Old Country Way", city: "Scituate, MA", lat: 42.1809, lng: -70.7472,
+  price: null, priceNote: "Check their page", host: "Untold Brewing",
+  description: "Live music in the taproom at Untold Brewing in Scituate.",
+  url: "https://www.untoldbrewing.com/events-calendar/2026/10/14/music-4ywrr-emkr2-7wmy7-hwtba-bwebb-929sh-wb9wa-l5f75-c68cw",
+ },
+ {
+  id: "untold-ply-trivia-2026-12-16", title: "Trivia Night at Untold Brewing", category: "trivia", start: "2026-12-16T18:30", end: "2026-12-16T20:30",
+  venue: "Untold Brewing", address: "2 Loring Boulevard", city: "Plymouth, MA", lat: 41.9788, lng: -70.6909,
+  price: null, priceNote: "Check their page", host: "Untold Brewing",
+  description: "Trivia night hosted by Tailor Made Trivia at Untold Brewing in Plymouth.",
+  url: "https://www.untoldbrewing.com/events-calendar/2026/11/18/tailortrivia",
+ },
+ {
+  id: "untold-ply-trivia-2026-12-30", title: "Trivia Night at Untold Brewing", category: "trivia", start: "2026-12-30T18:30", end: "2026-12-30T20:30",
+  venue: "Untold Brewing", address: "2 Loring Boulevard", city: "Plymouth, MA", lat: 41.9788, lng: -70.6909,
+  price: null, priceNote: "Check their page", host: "Untold Brewing",
+  description: "Trivia night hosted by Tailor Made Trivia at Untold Brewing in Plymouth.",
+  url: "https://www.untoldbrewing.com/events-calendar/2026/11/18/tailortrivia-wtxsy",
+ },
+ {
+  id: "untold-ply-trivia-2027-01-13", title: "Trivia Night at Untold Brewing", category: "trivia", start: "2027-01-13T18:30", end: "2027-01-13T20:30",
+  venue: "Untold Brewing", address: "2 Loring Boulevard", city: "Plymouth, MA", lat: 41.9788, lng: -70.6909,
+  price: null, priceNote: "Check their page", host: "Untold Brewing",
+  description: "Trivia night hosted by Tailor Made Trivia at Untold Brewing in Plymouth.",
+  url: "https://www.untoldbrewing.com/events-calendar/2026/11/18/tailortrivia-wtxsy-dyz7d",
+ },
+ {
+  id: "untold-ply-trivia-2027-01-27", title: "Trivia Night at Untold Brewing", category: "trivia", start: "2027-01-27T18:30", end: "2027-01-27T20:30",
+  venue: "Untold Brewing", address: "2 Loring Boulevard", city: "Plymouth, MA", lat: 41.9788, lng: -70.6909,
+  price: null, priceNote: "Check their page", host: "Untold Brewing",
+  description: "Trivia night hosted by Tailor Made Trivia at Untold Brewing in Plymouth.",
+  url: "https://www.untoldbrewing.com/events-calendar/2026/11/18/tailortrivia-wtxsy-dyz7d-jmmrf",
  },
 ]);
