@@ -584,3 +584,29 @@ h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .su
 .near-note { margin: 0 0 12px; font-size: .95rem; color: var(--ink-soft); }
 .near-note .inline-link { font-size: inherit; }
 .farther { margin: 18px 0 4px; text-align: center; }
+
+/* Computers: the photo sits in its own rounded frame beside the text (not cut off at the edges),
+   the "change" link looks like a link, and the feeling tiles are a little shorter. */
+button.inline-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--clay); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (min-width: 900px) {
+  body[data-screen="start"] .backdrop {
+    top: 96px; bottom: 28px;
+    right: max(40px, calc((100vw - var(--wide)) / 2));
+    width: calc(min(var(--wide), 100vw - 80px) - 660px);
+    border-radius: 24px;
+    background-position: center 75%;
+  }
+  .mood { min-height: 80px; }
+}
+/* Phones: "WHAT WOULD FEEL GOOD RIGHT NOW?" stays on one line */
+@media (max-width: 640px) {
+  h2.ask { white-space: nowrap; font-size: min(1.1rem, 4.2vw); letter-spacing: .03em; }
+  .region { font-size: .78rem; letter-spacing: .14em; }
+}
+/* Town names wrap between pairs, never in the middle of "South Shore" */
+.region span:not(.region-sep) { white-space: nowrap; }
+/* Smaller computer screens: the tagline wraps instead of shrinking to a tiny size */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .tagline { white-space: normal; font-size: .95rem; }
+}
+@media (min-width: 400px) { .tagline span { white-space: nowrap; } }
