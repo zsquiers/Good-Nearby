@@ -19,7 +19,7 @@
   --read: 44rem;         /* reading width for inner screens */
   --hero: url("assets/hero.jpg");
   --serif: "Amatic SC", "Arial Narrow", sans-serif;   /* hand-drawn farmhouse headings */
-  --script: "Sacramento", cursive;                   /* one accent: "feel good" */
+  --script: var(--serif);
   --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: only light;
 }
@@ -577,3 +577,5 @@ h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .su
 }
 /* "WHAT WOULD FEEL GOOD RIGHT NOW?" in capitals */
 .ask { text-transform: uppercase; letter-spacing: .08em; font-size: 1.1rem; font-weight: 600; }
+/* Headline all in farmhouse; "feel good." stands out by color only */
+.start h1 em { font-family: var(--serif); font-weight: 700; font-style: normal; font-size: 1em; letter-spacing: inherit; }

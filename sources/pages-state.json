@@ -1,179 +1,179 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "4ebff647b7d9",
+   "hash": "eb62c1d7e627",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/franklin-area/": {
-   "hash": "b948d255c430",
+   "hash": "66c052e98b78",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/boston-area/": {
-   "hash": "bae366e7b245",
+   "hash": "7dfe8044231b",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/south-shore/": {
-   "hash": "5c2b03c535eb",
+   "hash": "9a4c8bcbfc0c",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/franklin-ma/": {
-   "hash": "ae8945342679",
+   "hash": "6cce09d8b690",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/norfolk-ma/": {
-   "hash": "dafbf6c41f29",
+   "hash": "d957e02387ce",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/wrentham-ma/": {
-   "hash": "4038c852f045",
+   "hash": "5339180536d9",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/framingham-ma/": {
-   "hash": "09953b41ec66",
+   "hash": "3673490bdb9e",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/natick-ma/": {
-   "hash": "191d736c3e1d",
+   "hash": "3e930780b69b",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/jamaica-plain-ma/": {
-   "hash": "221f91fcb076",
+   "hash": "fbf878336d2f",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/boston-ma/": {
-   "hash": "1826cd86a30f",
+   "hash": "0fdce46b89e4",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/cambridge-ma/": {
-   "hash": "155022cf244f",
+   "hash": "36468acecb5a",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/marshfield-ma/": {
-   "hash": "00088bc5b543",
+   "hash": "354a33a8be00",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/pembroke-ma/": {
-   "hash": "b8ebef2bb59b",
+   "hash": "42ce3d67c0c3",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/medway-ma/": {
-   "hash": "e353676a458f",
+   "hash": "67ad0e45a661",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/bellingham-ma/": {
-   "hash": "116819ddac33",
+   "hash": "d9763b96257f",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/foxborough-ma/": {
-   "hash": "642b51c7f2ea",
+   "hash": "b345980c67c8",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/medfield-ma/": {
-   "hash": "4cb8d8a569a2",
+   "hash": "3c95ea85e181",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/scituate-ma/": {
-   "hash": "4066f24a9536",
+   "hash": "1b51fc150fd2",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/sound-baths/": {
-   "hash": "89c26cbca2a4",
+   "hash": "ac57ff697281",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/yoga/": {
-   "hash": "24de0b7d92b5",
+   "hash": "0d2cdb0b8aa3",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/meditation/": {
-   "hash": "92aa093f8b4b",
+   "hash": "6a8c774a9571",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/reiki-massage-acupuncture/": {
-   "hash": "672eef12d338",
+   "hash": "3ae5f00afdff",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/salt-caves/": {
-   "hash": "45cce66834c2",
+   "hash": "3585f5690083",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/creative-classes/": {
-   "hash": "63a898e2d1d2",
+   "hash": "d5e2eacf5834",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/book-groups/": {
-   "hash": "e19224f8d42e",
+   "hash": "098b5ba9b2da",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/trails-and-walks/": {
-   "hash": "ecbc2983bb32",
+   "hash": "01e41dd7c18e",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/cafes-and-bakeries/": {
-   "hash": "f0c95a0bcbd4",
+   "hash": "a777e99853c4",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/attleboro-ma/": {
-   "hash": "99c6bc73ed0f",
+   "hash": "4a44e358d6e9",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/millis-ma/": {
-   "hash": "1a622c9ebd64",
+   "hash": "f1dee8b4bce9",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/taunton-ma/": {
-   "hash": "80257c02d8f2",
+   "hash": "0c041a28974f",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/sudbury-ma/": {
-   "hash": "84567ed10d67",
+   "hash": "3b40e3baf0d6",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/towns/easton-ma/": {
-   "hash": "7b0b25e04b63",
+   "hash": "406bf6e68d8f",
    "lastmod": "2026-12-07",
    "index": true
   },
   "/calm-holidays/": {
-   "hash": "c0be61865d01",
+   "hash": "f4cbf38c04af",
    "lastmod": "2026-12-07",
    "index": true
   }
  },
  "listings": {},
  "home": {
-  "hash": "116",
+  "hash": "117",
   "lastmod": "2026-12-07"
  },
  "built": "2026-12-07"
