@@ -555,3 +555,11 @@ h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .su
 @media (max-width: 379px) {
   .mood { grid-template-columns: 1fr; justify-items: start; align-content: start; gap: 6px; padding: 10px 12px; }
 }
+
+/* Headline on one line on computers; the tagline in the logo's thin spaced capitals */
+@media (min-width: 900px) {
+  .start h1 { max-width: none; white-space: nowrap; font-size: clamp(2.6rem, 3.6vw, 3.6rem); }
+  .start h1 em { font-size: 1.15em; }
+}
+.tagline { margin: 16px 0 0; font-family: "Jost", var(--sans); font-weight: 300; font-size: 1rem; letter-spacing: .2em; text-transform: uppercase; line-height: 1.6; color: var(--ink); }
+@media (min-width: 900px) { .tagline { white-space: nowrap; font-size: min(1rem, 1.05vw); } }
