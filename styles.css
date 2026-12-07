@@ -619,3 +619,7 @@ button.inline-link { background: none; border: 0; padding: 0; font: inherit; fon
   .sitenav { font-weight: 400; font-size: .92rem; letter-spacing: .02em; gap: 4px 26px; }
   .sitenav a[aria-current="page"] { border-bottom-width: 1px; }
 }
+/* On computers the top menu already has By day and Calm holidays, so the two big buttons aren't needed */
+@media (min-width: 1000px) {
+  .start-links, .start-links:has(.season-btn), .start-card .or { display: none; }
+}
