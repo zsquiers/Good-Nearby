@@ -100,3 +100,5 @@ Wicked Peaceful (Plainville),Franklin & nearby,events,monthly,https://wickedpeac
 Somerset Public Library calendar (new),South Shore,events,monthly,https://somerset-ma.whofi.com/,"Somerset moved its calendar here in Nov 2026; check adult programs by hand"
 Shovel Town Brewery (North Easton),Franklin & nearby,events,monthly,https://www.shoveltownbrewery.com/events,"Read automatically by tools/calendar_collect.py: trivia, music bingo, open mic, bands, running club (added Dec 2026)"
 Cheap Laughs comedy (Holliston and other venues),Everywhere,comedy,monthly,https://www.cheap-laughs.com/shows,"Add each upcoming show to data/events-comedy.js from their Shows page (added Dec 2026)"
+Stellwagen Beer Company (Marshfield),South Shore,music,monthly,https://www.stellwagenbeer.com/livemusic,"Add each listed act to data/events-music.js (the page also works as ?format=json); trivia every Thursday 7 & 8 PM (added Dec 2026)"
+Jack's Abby (Framingham),MetroWest,music,monthly,https://jacksabby.com/events/live-music/,"Select Saturdays 7 PM lineup; trivia every Tuesday 6:30-8:30 (added Dec 2026)"
