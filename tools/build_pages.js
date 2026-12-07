@@ -211,6 +211,7 @@ const TOWN_NOTES = {
 // Every place named in an intro must be a current listing (checked by tools/check_pages.js).
 const SEASONS = [
   { slug: "calm-holidays", name: "Calm holidays", from: "11-15", to: "01-06", named: ["La Salette"],
+    home: { label: "Calm holidays guide", hint: "Light walks, solstice yoga & cozy crafts" },
     title: "Calm Holiday Things to Do near Boston & the South Shore",
     h1: "A calm holiday season, nearby",
     intro: "The holidays can be lovely and a lot at the same time. This page gathers the quieter side of the season near you: a free evening walk through a million lights at La Salette in Attleboro, solstice yoga and candlelit sound sessions, holiday craft nights at local libraries, and calm rooms to rest in when it all feels like too much. Every listing has a date and links to the host's own page.",
@@ -321,7 +322,7 @@ function page({ path: p, title, description, h1, eyebrow, crumbs, body, jsonld =
   <meta name="theme-color" content="#f7f1e7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Jost:wght@300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=${STYLE_V}" />
   <link rel="stylesheet" href="/pages.css?v=${STYLE_V}" />
   ${ld}
@@ -330,6 +331,7 @@ function page({ path: p, title, description, h1, eyebrow, crumbs, body, jsonld =
   <div class="backdrop" aria-hidden="true"></div>
   <header class="topbar">
     <a href="/" class="brand" aria-label="Good Nearby — home">${SUN}<span>Good Nearby</span></a>
+    ${siteNav(p)}
   </header>
   <main id="app">
     ${crumbs.length > 1 ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map((c, i) => i === crumbs.length - 1 ? `<li aria-current="page">${esc(c.name)}</li>` : `<li><a href="${c.path}">${esc(c.name)}</a></li>`).join("")}</ol></nav>` : ""}
@@ -359,6 +361,12 @@ function page({ path: p, title, description, h1, eyebrow, crumbs, body, jsonld =
 </body>
 </html>
 `;
+}
+// The site menu at the top of every page (computers and tablets). Seasonal guides join it while in season.
+function siteNav(current) {
+  const items = [["/#/", "Things to do"], ["/#/browse", "By day"], ["/#/weekend", "This weekend"], ["/#/outside", "Get outside"],
+    ...seasonPages.map((x) => [`/${x.slug}/`, x.name]), ["/#/submit", "Share something"]];
+  return `<nav class="sitenav" aria-label="Main">${items.map(([h, t]) => `<a href="${h}"${h === current ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}</nav>`;
 }
 // The quiet "Explore" line shared by the footer of every page (and the home page).
 function exploreNav() {
@@ -551,6 +559,17 @@ function updateHome() {
   const nav = `<!-- explore:start -->${exploreNav()}<!-- explore:end -->`;
   if (h.includes("<!-- explore:start")) h = h.replace(/<!-- explore:start -->[\s\S]*?<!-- explore:end -->/, nav);
   else h = h.replace(/(\n\s*<p class="fine">)/, `\n    ${nav}$1`);
+  // A quiet seasonal link under "Browse by area & day", only while a seasonal guide is in season.
+  const star = `<svg viewBox="0 0 32 32"><path d="M16 4l3 8.2 8.6.6-6.7 5.5 2.3 8.5L16 22l-7.2 4.8 2.3-8.5-6.7-5.5 8.6-.6Z"/></svg>`;
+  const sl = seasonPages.filter((x) => x.home).map((x) => `<a href="/${x.slug}/" class="browse-btn season-btn">
+          <span class="browse-icon" aria-hidden="true">${star}</span>
+          <span class="browse-text"><span class="browse-label">${esc(x.home.label)}</span><span class="browse-hint">${esc(x.home.hint)}</span></span>
+          <span class="mood-arrow" aria-hidden="true">→</span>
+        </a>`).join("");
+  const season = `<!-- season:start -->${sl}<!-- season:end -->`;
+  const snav = `<!-- seasonnav:start -->${seasonPages.map((x) => `<a href="/${x.slug}/">${esc(x.name)}</a>`).join("")}<!-- seasonnav:end -->`;
+  if (h.includes("<!-- seasonnav:start")) h = h.replace(/<!-- seasonnav:start -->[\s\S]*?<!-- seasonnav:end -->/, snav);
+  if (h.includes("<!-- season:start")) h = h.replace(/<!-- season:start -->[\s\S]*?<!-- season:end -->/, season);
   if (h !== INDEX_HTML) fs.writeFileSync(path.join(ROOT, "index.html"), h);
 }
 

@@ -344,7 +344,7 @@
     return "Price: ask the host";
   }
 
-  // Who runs it, and how to reach them: right on the card, not hidden behind "I'm in".
+  // Who runs it, and how to reach them: right on the card, not hidden behind "Plan my visit".
   function hostLine(e, place) {
     const links = [
       e.url ? `<a href="${escapeHtml(e.url)}" target="_blank" rel="noopener">🌐 ${place ? "Website" : "Host's page"}</a>` : "",
@@ -514,6 +514,10 @@
   function showScreen(name) {
     Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
     document.body.dataset.screen = name;
+    // Mark where you are in the site menu.
+    document.querySelectorAll(".sitenav a[data-nav]").forEach((a) => {
+      if (a.dataset.nav.split(" ").includes(name)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
     window.scrollTo(0, 0);
   }
 
@@ -693,7 +697,7 @@
         <button type="button" class="act ${isSaved ? "on" : ""}" data-act="save" aria-pressed="${isSaved}">
           <span aria-hidden="true">${isSaved ? "♥" : "♡"}</span> ${isSaved ? "Saved" : "Save"}
         </button>
-        ${place ? "" : `<button type="button" class="act" data-act="go" aria-expanded="false" aria-controls="goPanel">I'm in</button>`}
+        ${place ? "" : `<button type="button" class="act" data-act="go" aria-expanded="false" aria-controls="goPanel">Plan my visit</button>`}
         <button type="button" class="act act-next" data-act="next">${state.index + 1 < total ? "Next" : "Done"} <span aria-hidden="true">→</span></button>
       </div>`;
     afterRender(focusTitle);
@@ -750,7 +754,8 @@
     dayView = { area: areaId, day };
     const a = areaById.get(areaId);
     const w = dayWord(day);
-    $("dayTitle").textContent = w === "Today" || w === "Tomorrow" ? `${w} · ${longFmt.format(day)}` : longFmt.format(day);
+    // "December\u00a06": the date never breaks apart
+    $("dayTitle").textContent = (w === "Today" || w === "Tomorrow" ? `${w} · ${longFmt.format(day)}` : longFmt.format(day)).replace(/ (\d+)$/, "\u00a0$1");
     $("dayArea").innerHTML = `In <strong>${escapeHtml(a.area)}</strong> · <a href="#/browse" class="inline-link">change</a>`;
     document.querySelector('[data-shift="-1"]').disabled = day <= startOfDay(now);
 
