@@ -166,8 +166,47 @@
     return out;
   }
 
-  const events = (window.GOOD_NEARBY_EVENTS || []).map(normalize).filter(Boolean);
+  // The same class listed once per date (e.g. a library's 3 Tuesday yoga classes) becomes one listing
+  // with all its dates, so a feeling doesn't show the same thing over and over.
+  const sameThing = (e) => [e.title.replace(/\s*\((session|part|week)\s*\d+\)\s*$/i, "").trim().toLowerCase(),
+    (e.venue || "").toLowerCase(), e.city].join("|");
+  function repeatLabel(list, weekdays) {
+    const last = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(list[list.length - 1].start);
+    if (weekdays) {                                   // the same weekly class on several days
+      const names = DAYS.filter((d) => weekdays.has(d)).map((d) => d.slice(0, 3));
+      return `every ${names.slice(0, -1).join(", ")} & ${names[names.length - 1]} until ${last}`;
+    }
+    const gaps = list.slice(1).map((x, i) => Math.round((startOfDay(x.start) - startOfDay(list[i].start)) / DAY_MS));
+    const day = DAYS[list[0].start.getDay()];
+    if (gaps.every((g) => g === 7)) return `every ${day} until ${last}`;
+    if (gaps.every((g) => g === 14)) return `every other ${day} until ${last}`;
+    return `${list.length} dates through ${last}`;
+  }
+  function mergeRepeats(list) {
+    const first = new Map(), out = [], alias = new Map();
+    for (const e of list) {
+      if (!e.sessions || e.monthly || e.allDay) { out.push(e); continue; }
+      const k = sameThing(e), g = first.get(k);
+      if (!g) { first.set(k, e); out.push(e); continue; }
+      if (Boolean(g.weekly) !== Boolean(e.weekly)) { out.push(e); continue; }   // only like with like
+      g.members = g.members || [g];
+      g.members.push(e);
+      alias.set(e.id, g);
+    }
+    for (const g of first.values()) if (g.members) {
+      g.sessions = g.members.flatMap((m) => m.sessions).sort((a, b) => a.start - b.start);
+      g.next = g.sessions[0];
+      const days = g.weekly ? new Set(g.members.map((m) => m.weekly.day)) : null;
+      g.repeat = repeatLabel(g.sessions, days && days.size > 1 ? days : null);
+      if (g.weekly) { g.weeklyMany = true; g.weekly = null; }   // its dates are all in sessions now
+      delete g.members;
+    }
+    return { out, alias };
+  }
+  const merged = mergeRepeats((window.GOOD_NEARBY_EVENTS || []).map(normalize).filter(Boolean));
+  const events = merged.out;
   const byId = new Map(events.map((e) => [e.id, e]));
+  merged.alias.forEach((e, id) => byId.set(id, e));      // old links and saved hearts still find it
 
   // ---------- small storage helpers (never required to work) ----------
   function load(key, fallback) {
@@ -177,7 +216,7 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* ignore */ }
   }
 
-  let saved = new Set(load("goodNearby.saved", []).filter((id) => byId.has(id)));
+  let saved = new Set(load("goodNearby.saved", []).filter((id) => byId.has(id)).map((id) => byId.get(id).id));
   let origin = load("goodNearby.origin", null);   // { lat, lng } once the visitor opts in
 
   // ---------- areas (for "Browse by area & day") ----------
@@ -326,7 +365,8 @@
     }
     const s = sessionFor(e);
     const parts = [countdown(s)];
-    if (e.weekly) parts.push(`every ${e.weekly.day} until ${mdFmt.format(e.sessions[e.sessions.length - 1].start)}`);
+    if (e.repeat) parts.push(e.repeat);
+    else if (e.weekly) parts.push(`every ${e.weekly.day} until ${mdFmt.format(e.sessions[e.sessions.length - 1].start)}`);
     else if (e.monthly) parts.push(`every ${["", "1st", "2nd", "3rd", "4th"][e.monthly.week]} ${e.monthly.day} of the month`);
     else if (!e.allDay && e.hasEnd) parts.push(`ends ${timeFmt.format(s.end)}`);
     return parts.join(" · ");
@@ -468,6 +508,9 @@
       lines.push(`RRULE:FREQ=WEEKLY;UNTIL=${icsDay(last)}T235959`);
       const skips = (e.weekly.skip || []).filter((d) => parseLocal(d) > s.start);
       if (skips.length) lines.push(`EXDATE;TZID=${TZ}:${skips.map((d) => icsLocal(parseLocal(`${d}T${e.weekly.time}`))).join(",")}`);
+    } else if (!single && e.repeat) {
+      const more = e.sessions.filter((x) => x.start > s.start);
+      if (more.length) lines.push(`RDATE;TZID=${TZ}:${more.map((x) => icsLocal(x.start)).join(",")}`);
     } else if (!single && e.monthly && e.sessions.length > 1) {
       const last = e.sessions[e.sessions.length - 1].start;
       lines.push(`RRULE:FREQ=MONTHLY;BYDAY=${e.monthly.week}${e.monthly.day.slice(0, 2).toUpperCase()};UNTIL=${icsDay(last)}T235959`);
@@ -769,7 +812,7 @@
         <span class="row-main">
           <span class="row-title">${escapeHtml(e.title)}${saved.has(e.id) ? ' <span class="row-saved" aria-label="saved">♥</span>' : ""}</span>
           <span class="row-meta">${meta}</span>
-          ${extra ? "" : `<span class="row-cat">${escapeHtml(catLabel(e.category))}${e.weekly ? " · weekly" : e.monthly ? " · monthly" : ""}</span>`}
+          ${extra ? "" : `<span class="row-cat">${escapeHtml(catLabel(e.category))}${e.weekly || e.weeklyMany ? " · weekly" : e.monthly ? " · monthly" : ""}</span>`}
           ${e.tags && e.tags.length ? `<span class="row-tags">${tagChips(e)}</span>` : ""}
         </span>
         <span class="row-arrow" aria-hidden="true">›</span>
