@@ -589,14 +589,17 @@ h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .su
    the "change" link looks like a link, and the feeling tiles are a little shorter. */
 button.inline-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--clay); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (min-width: 900px) {
-  body[data-screen="start"] .backdrop {
-    top: 96px; bottom: 28px;
-    right: max(40px, calc((100vw - var(--wide)) / 2));
-    width: calc(min(var(--wide), 100vw - 80px) - 660px);
-    border-radius: 24px;
-    background-position: center 75%;
-  }
+  /* No photo on computers: the start page uses the full width, like a website */
+  body[data-screen="start"] .backdrop { display: none; }
+  body[data-screen="start"] main,
+  body[data-screen="start"] .footer { width: min(var(--wide), calc(100% - 80px)); margin-left: auto; margin-right: auto; }
+  .start-card { max-width: none; }
+  .moods { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mood { min-height: 80px; }
+  #whereBox { max-width: 36rem; }
+  .start-links:has(.season-btn) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+  .start-links:has(.season-btn) .browse-btn { margin: 0; }
+  .start-links { margin-top: 18px; }
 }
 /* Phones: "WHAT WOULD FEEL GOOD RIGHT NOW?" stays on one line */
 @media (max-width: 640px) {
@@ -610,3 +613,9 @@ button.inline-link { background: none; border: 0; padding: 0; font: inherit; fon
   .tagline { white-space: normal; font-size: .95rem; }
 }
 @media (min-width: 400px) { .tagline span { white-space: nowrap; } }
+
+/* A calmer top menu: light letters, like the GOOD NEARBY logo */
+@media (min-width: 1000px) {
+  .sitenav { font-weight: 400; font-size: .92rem; letter-spacing: .02em; gap: 4px 26px; }
+  .sitenav a[aria-current="page"] { border-bottom-width: 1px; }
+}
