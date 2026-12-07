@@ -2,50 +2,6 @@
 // Made by tools/calendar_collect.py; re-run it rather than editing by hand.
 window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
  {
-  "id": "cal-commonstreet-community-meditation-sun",
-  "title": "Community Meditation",
-  "category": "meditation",
-  "venue": "Common Street Spiritual Center · Moon Room",
-  "address": "13 Common St",
-  "city": "Natick, MA",
-  "lat": 42.2843,
-  "lng": -71.3497,
-  "price": null,
-  "host": "Common Street Spiritual Center",
-  "description": "Join us every Sunday from 9-10am for a time of meditation practice, mixing silent and guided modalities, breath work, chanting, and reflection.",
-  "url": "https://commonstreet.org/event/community-meditation-3/",
-  "source": "Venue calendar",
-  "weekly": {
-   "day": "Sunday",
-   "time": "09:00",
-   "endTime": "10:00",
-   "from": "2026-12-06",
-   "until": "2026-12-27"
-  }
- },
- {
-  "id": "cal-commonstreet-community-yoga-restore-renew-with-paulin-sun",
-  "title": "Community Yoga: Restore & Renew with Pauline",
-  "category": "yoga",
-  "venue": "Common Street Spiritual Center · Moon Room",
-  "address": "13 Common St",
-  "city": "Natick, MA",
-  "lat": 42.2843,
-  "lng": -71.3497,
-  "price": null,
-  "host": "Common Street Spiritual Center",
-  "description": "Sundays, 5:00 to 6:00 PM (new time starting October 25) Slow down, soften, and let yourself be held.",
-  "url": "https://commonstreet.org/event/community-yoga-restore-renew-with-pauline-2-3/",
-  "source": "Venue calendar",
-  "weekly": {
-   "day": "Sunday",
-   "time": "17:00",
-   "endTime": "18:00",
-   "from": "2026-12-06",
-   "until": "2027-01-31"
-  }
- },
- {
   "id": "cal-commonstreet-gentle-jaguar-path-yoga-mon",
   "title": "Gentle Jaguar Path Yoga",
   "category": "yoga",
@@ -465,7 +421,7 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
    "time": "07:30",
    "endTime": "08:30",
    "from": "2026-12-11",
-   "until": "2027-01-29"
+   "until": "2027-02-05"
   }
  },
  {
@@ -487,7 +443,7 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
    "time": "09:30",
    "endTime": "11:00",
    "from": "2026-12-11",
-   "until": "2027-01-29"
+   "until": "2027-02-05"
   }
  },
  {
@@ -509,7 +465,34 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
    "time": "18:00",
    "endTime": "22:00",
    "from": "2026-12-11",
-   "until": "2027-01-29"
+   "until": "2027-02-05"
+  }
+ },
+ {
+  "id": "cal-commonstreet-trauma-informed-kundalini-yoga-fri",
+  "title": "Trauma-Informed Kundalini Yoga",
+  "category": "yoga",
+  "venue": "Common Street Spiritual Center · Moon Room",
+  "address": "13 Common St",
+  "city": "Natick, MA",
+  "lat": 42.2843,
+  "lng": -71.3497,
+  "price": null,
+  "host": "Common Street Spiritual Center",
+  "description": "Trauma-informed Kundalini Yoga with Jamie Hoffman 1 hour class of breath, gentle movement, and meditation where everything is a choice.",
+  "url": "https://commonstreet.org/event/trauma-informed-kundalini-yoga-2/",
+  "source": "Venue calendar",
+  "weekly": {
+   "day": "Friday",
+   "time": "18:00",
+   "endTime": "19:00",
+   "from": "2026-12-11",
+   "until": "2027-02-05",
+   "skip": [
+    "2026-12-18",
+    "2026-12-25",
+    "2027-01-01"
+   ]
   }
  },
  {
@@ -531,24 +514,24 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
    "time": "20:00",
    "endTime": "22:00",
    "from": "2026-12-11",
-   "until": "2027-01-29"
+   "until": "2027-02-05"
   }
  },
  {
-  "id": "cal-commonstreet-10032252",
-  "title": "Trauma-Informed Kundalini Yoga",
-  "category": "yoga",
+  "id": "cal-sip1620-10000681",
+  "title": "Live Music with Erin Wilson",
+  "category": "music",
   "start": "2026-12-11T18:00",
-  "end": "2026-12-11T19:00",
-  "venue": "Common Street Spiritual Center · Moon Room",
-  "address": "13 Common St",
-  "city": "Natick, MA",
-  "lat": 42.2843,
-  "lng": -71.3497,
+  "end": "2026-12-11T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
   "price": null,
-  "host": "Common Street Spiritual Center",
-  "description": "Trauma-informed Kundalini Yoga with Jamie Hoffman 1 hour class of breath, gentle movement, and meditation where everything is a choice.",
-  "url": "https://commonstreet.org/event/trauma-informed-kundalini-yoga-2/2026-12-11/",
+  "host": "Sip at 1620 Wine Bar",
+  "description": "Born and raised in a small town in Alabama, Erin has navigated many roads and unbeaten paths on her musical journey.",
+  "url": "https://1620winebar.com/event/live-music-with-erin-wilson/2026-12-11/",
   "source": "Venue calendar"
  },
  {
@@ -652,6 +635,23 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "source": "Venue calendar"
  },
  {
+  "id": "cal-sip1620-10000673",
+  "title": "Live Music with John Foster",
+  "category": "music",
+  "start": "2026-12-12T18:00",
+  "end": "2026-12-12T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "John’s extensive professional musical and performance career spans over 20 years.",
+  "url": "https://1620winebar.com/event/john-foster/2026-12-12/",
+  "source": "Venue calendar"
+ },
+ {
   "id": "cal-commonstreet-10025736",
   "title": "Natick Drum Circle",
   "category": "sound",
@@ -669,6 +669,50 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "source": "Venue calendar"
  },
  {
+  "id": "cal-commonstreet-community-meditation-sun",
+  "title": "Community Meditation",
+  "category": "meditation",
+  "venue": "Common Street Spiritual Center · Moon Room",
+  "address": "13 Common St",
+  "city": "Natick, MA",
+  "lat": 42.2843,
+  "lng": -71.3497,
+  "price": null,
+  "host": "Common Street Spiritual Center",
+  "description": "Join us every Sunday from 9-10am for a time of meditation practice, mixing silent and guided modalities, breath work, chanting, and reflection.",
+  "url": "https://commonstreet.org/event/community-meditation-3/",
+  "source": "Venue calendar",
+  "weekly": {
+   "day": "Sunday",
+   "time": "09:00",
+   "endTime": "10:00",
+   "from": "2026-12-13",
+   "until": "2026-12-27"
+  }
+ },
+ {
+  "id": "cal-commonstreet-community-yoga-restore-renew-with-paulin-sun",
+  "title": "Community Yoga: Restore & Renew with Pauline",
+  "category": "yoga",
+  "venue": "Common Street Spiritual Center · Moon Room",
+  "address": "13 Common St",
+  "city": "Natick, MA",
+  "lat": 42.2843,
+  "lng": -71.3497,
+  "price": null,
+  "host": "Common Street Spiritual Center",
+  "description": "Sundays, 5:00 to 6:00 PM (new time starting October 25) Slow down, soften, and let yourself be held.",
+  "url": "https://commonstreet.org/event/community-yoga-restore-renew-with-pauline-2-3/",
+  "source": "Venue calendar",
+  "weekly": {
+   "day": "Sunday",
+   "time": "17:00",
+   "endTime": "18:00",
+   "from": "2026-12-13",
+   "until": "2027-01-31"
+  }
+ },
+ {
   "id": "cal-artcomplex-14354",
   "title": "Walking Meditation",
   "category": "meditation",
@@ -683,6 +727,23 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "host": "Art Complex Museum",
   "description": "Slow down with a guided walking meditation outdoors and through the galleries, led by meditation teacher Patricia Dodd.",
   "url": "https://artcomplex.org/event/walking-meditation/",
+  "source": "Venue calendar"
+ },
+ {
+  "id": "cal-sip1620-10000751",
+  "title": "Sundays with Chris Ballerini",
+  "category": "music",
+  "start": "2026-12-13T13:00",
+  "end": "2026-12-13T16:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "South Shore native Chris Ballerini has been writing songs and performing all over New England since returning from Alaska in 2015.",
+  "url": "https://1620winebar.com/event/sundays-with-chris-ballerini/2026-12-13/",
   "source": "Venue calendar"
  },
  {
@@ -737,6 +798,57 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "source": "Venue calendar"
  },
  {
+  "id": "cal-sip1620-10000695",
+  "title": "Live Music with Chris Ballerini",
+  "category": "music",
+  "start": "2026-12-18T18:00",
+  "end": "2026-12-18T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "South Shore native Chris Ballerini has been writing songs and performing all over New England since returning from Alaska in 2015.",
+  "url": "https://1620winebar.com/event/chris-ballerini/2026-12-18/",
+  "source": "Venue calendar"
+ },
+ {
+  "id": "cal-sip1620-10000647",
+  "title": "Live Music with Paul Horton",
+  "category": "music",
+  "start": "2026-12-19T18:00",
+  "end": "2026-12-19T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "Singer, songwriter and professional musician, Paul Horton has played venues large and small over the past 25 years.",
+  "url": "https://1620winebar.com/event/live-music-with-paul-horton-3/2026-12-19/",
+  "source": "Venue calendar"
+ },
+ {
+  "id": "cal-sip1620-10000761",
+  "title": "Sunday Afternoon with John Foster",
+  "category": "music",
+  "start": "2026-12-20T13:00",
+  "end": "2026-12-20T16:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "See the event page for details.",
+  "url": "https://1620winebar.com/event/sunday-afternoon-with-john-foster/2026-12-20/",
+  "source": "Venue calendar"
+ },
+ {
   "id": "cal-shoveltown-15056",
   "title": "Seinfeld Trivia, A Festivus for the Rest of Us!!",
   "category": "trivia",
@@ -768,6 +880,23 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "host": "Common Street Spiritual Center",
   "description": "What if healing could be as simple as lying down and listening?",
   "url": "https://commonstreet.org/event/community-sound-bath-open-circle/2026-12-27/",
+  "source": "Venue calendar"
+ },
+ {
+  "id": "cal-sip1620-10000781",
+  "title": "Sunday Afternoon with Ali Howshall",
+  "category": "music",
+  "start": "2026-12-27T13:00",
+  "end": "2026-12-27T16:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "Ali is a powerhouse solo singer/guitar player bringing the favorite cover songs you love to hear.",
+  "url": "https://1620winebar.com/event/sunday-afternoon-with-ali-howshall-2/2026-12-27/",
   "source": "Venue calendar"
  },
  {
@@ -823,20 +952,20 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "source": "Venue calendar"
  },
  {
-  "id": "cal-commonstreet-10032256",
-  "title": "Trauma-Informed Kundalini Yoga",
-  "category": "yoga",
+  "id": "cal-sip1620-10000696",
+  "title": "Live Music with Chris Ballerini",
+  "category": "music",
   "start": "2027-01-08T18:00",
-  "end": "2027-01-08T19:00",
-  "venue": "Common Street Spiritual Center · Moon Room",
-  "address": "13 Common St",
-  "city": "Natick, MA",
-  "lat": 42.2843,
-  "lng": -71.3497,
+  "end": "2027-01-08T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
   "price": null,
-  "host": "Common Street Spiritual Center",
-  "description": "Trauma-informed Kundalini Yoga with Jamie Hoffman 1 hour class of breath, gentle movement, and meditation where everything is a choice.",
-  "url": "https://commonstreet.org/event/trauma-informed-kundalini-yoga-2/2027-01-08/",
+  "host": "Sip at 1620 Wine Bar",
+  "description": "South Shore native Chris Ballerini has been writing songs and performing all over New England since returning from Alaska in 2015.",
+  "url": "https://1620winebar.com/event/chris-ballerini/2027-01-08/",
   "source": "Venue calendar"
  },
  {
@@ -854,6 +983,23 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "host": "Mount Auburn Cemetery",
   "description": "This 1.5-mile walking tour will focus on stories of history, monuments, and the lives of those buried here.",
   "url": "https://mountauburn.org/event/discover-mount-auburn-walking-tour-6/2027-01-09/",
+  "source": "Venue calendar"
+ },
+ {
+  "id": "cal-sip1620-10000648",
+  "title": "Live Music with Paul Horton",
+  "category": "music",
+  "start": "2027-01-09T18:00",
+  "end": "2027-01-09T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "Singer, songwriter and professional musician, Paul Horton has played venues large and small over the past 25 years.",
+  "url": "https://1620winebar.com/event/live-music-with-paul-horton-3/2027-01-09/",
   "source": "Venue calendar"
  },
  {
@@ -916,20 +1062,37 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "source": "Venue calendar"
  },
  {
-  "id": "cal-commonstreet-10032257",
-  "title": "Trauma-Informed Kundalini Yoga",
-  "category": "yoga",
+  "id": "cal-sip1620-10000674",
+  "title": "Live Music with John Foster",
+  "category": "music",
   "start": "2027-01-15T18:00",
-  "end": "2027-01-15T19:00",
-  "venue": "Common Street Spiritual Center · Moon Room",
-  "address": "13 Common St",
-  "city": "Natick, MA",
-  "lat": 42.2843,
-  "lng": -71.3497,
+  "end": "2027-01-15T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
   "price": null,
-  "host": "Common Street Spiritual Center",
-  "description": "Trauma-informed Kundalini Yoga with Jamie Hoffman 1 hour class of breath, gentle movement, and meditation where everything is a choice.",
-  "url": "https://commonstreet.org/event/trauma-informed-kundalini-yoga-2/2027-01-15/",
+  "host": "Sip at 1620 Wine Bar",
+  "description": "John’s extensive professional musical and performance career spans over 20 years.",
+  "url": "https://1620winebar.com/event/john-foster/2027-01-15/",
+  "source": "Venue calendar"
+ },
+ {
+  "id": "cal-sip1620-10000680",
+  "title": "Live Music with John Chebator",
+  "category": "music",
+  "start": "2027-01-16T18:00",
+  "end": "2027-01-16T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "John Chebator is a staple in the music scene on the south shore and well beyong.",
+  "url": "https://1620winebar.com/event/live-music-with-john-chebator-2/2027-01-16/",
   "source": "Venue calendar"
  },
  {
@@ -950,20 +1113,20 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "source": "Venue calendar"
  },
  {
-  "id": "cal-commonstreet-10032258",
-  "title": "Trauma-Informed Kundalini Yoga",
-  "category": "yoga",
+  "id": "cal-sip1620-10000697",
+  "title": "Live Music with Chris Ballerini",
+  "category": "music",
   "start": "2027-01-22T18:00",
-  "end": "2027-01-22T19:00",
-  "venue": "Common Street Spiritual Center · Moon Room",
-  "address": "13 Common St",
-  "city": "Natick, MA",
-  "lat": 42.2843,
-  "lng": -71.3497,
+  "end": "2027-01-22T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
   "price": null,
-  "host": "Common Street Spiritual Center",
-  "description": "Trauma-informed Kundalini Yoga with Jamie Hoffman 1 hour class of breath, gentle movement, and meditation where everything is a choice.",
-  "url": "https://commonstreet.org/event/trauma-informed-kundalini-yoga-2/2027-01-22/",
+  "host": "Sip at 1620 Wine Bar",
+  "description": "South Shore native Chris Ballerini has been writing songs and performing all over New England since returning from Alaska in 2015.",
+  "url": "https://1620winebar.com/event/chris-ballerini/2027-01-22/",
   "source": "Venue calendar"
  },
  {
@@ -1001,6 +1164,23 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "source": "Venue calendar"
  },
  {
+  "id": "cal-sip1620-10000649",
+  "title": "Live Music with Paul Horton",
+  "category": "music",
+  "start": "2027-01-23T18:00",
+  "end": "2027-01-23T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "Singer, songwriter and professional musician, Paul Horton has played venues large and small over the past 25 years.",
+  "url": "https://1620winebar.com/event/live-music-with-paul-horton-3/2027-01-23/",
+  "source": "Venue calendar"
+ },
+ {
   "id": "cal-commonstreet-10025798",
   "title": "SpiritDrum",
   "category": "sound",
@@ -1035,20 +1215,37 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "source": "Venue calendar"
  },
  {
-  "id": "cal-commonstreet-10032259",
-  "title": "Trauma-Informed Kundalini Yoga",
-  "category": "yoga",
+  "id": "cal-sip1620-10000656",
+  "title": "Live Music with Munk Duane",
+  "category": "music",
   "start": "2027-01-29T18:00",
-  "end": "2027-01-29T19:00",
-  "venue": "Common Street Spiritual Center · Moon Room",
-  "address": "13 Common St",
-  "city": "Natick, MA",
-  "lat": 42.2843,
-  "lng": -71.3497,
+  "end": "2027-01-29T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
   "price": null,
-  "host": "Common Street Spiritual Center",
-  "description": "Trauma-informed Kundalini Yoga with Jamie Hoffman 1 hour class of breath, gentle movement, and meditation where everything is a choice.",
-  "url": "https://commonstreet.org/event/trauma-informed-kundalini-yoga-2/2027-01-29/",
+  "host": "Sip at 1620 Wine Bar",
+  "description": "2x New England Music Award Winner: 2018 Male Performer Of The Year | 2019 Video Of The Year – “Another Day Another Bullet”",
+  "url": "https://1620winebar.com/event/live-music-with-munk-duane/2027-01-29/",
+  "source": "Venue calendar"
+ },
+ {
+  "id": "cal-sip1620-10000675",
+  "title": "Live Music with John Foster",
+  "category": "music",
+  "start": "2027-01-30T18:00",
+  "end": "2027-01-30T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "John’s extensive professional musical and performance career spans over 20 years.",
+  "url": "https://1620winebar.com/event/john-foster/2027-01-30/",
   "source": "Venue calendar"
  },
  {
@@ -1066,6 +1263,23 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "host": "Common Street Spiritual Center",
   "description": "What if healing could be as simple as lying down and listening?",
   "url": "https://commonstreet.org/event/community-sound-bath-open-circle/2027-01-31/",
+  "source": "Venue calendar"
+ },
+ {
+  "id": "cal-sip1620-10000752",
+  "title": "Sundays with Chris Ballerini",
+  "category": "music",
+  "start": "2027-01-31T13:00",
+  "end": "2027-01-31T16:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "South Shore native Chris Ballerini has been writing songs and performing all over New England since returning from Alaska in 2015.",
+  "url": "https://1620winebar.com/event/sundays-with-chris-ballerini/2027-01-31/",
   "source": "Venue calendar"
  },
  {
@@ -1101,6 +1315,23 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "host": "Common Street Spiritual Center",
   "description": "Join us in person for a celebratory blend of YOGA, OPEN MIC, TEACH-IN, CRAFTING and ECSTATIC DANCE.",
   "url": "https://commonstreet.org/event/how-lovely-are-we-an-evening-of-yoga-open-mic-teach-in-and-ecstatic-dance/2027-02-04/",
+  "source": "Venue calendar"
+ },
+ {
+  "id": "cal-sip1620-10000732",
+  "title": "Live Music with Paul Horton",
+  "category": "music",
+  "start": "2027-02-05T18:00",
+  "end": "2027-02-05T21:00",
+  "venue": "Sip at 1620 Wine Bar",
+  "address": "170 Water Street",
+  "city": "Plymouth, MA",
+  "lat": 41.9601,
+  "lng": -70.6652,
+  "price": null,
+  "host": "Sip at 1620 Wine Bar",
+  "description": "Singer, songwriter and professional musician, Paul Horton has played venues large and small over the past 25 years.",
+  "url": "https://1620winebar.com/event/live-music-with-paul-horton-3/2027-02-05/",
   "source": "Venue calendar"
  }
 ]);

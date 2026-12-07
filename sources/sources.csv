@@ -104,3 +104,5 @@ Stellwagen Beer Company (Marshfield),South Shore,music,monthly,https://www.stell
 Jack's Abby (Framingham),MetroWest,music,monthly,https://jacksabby.com/events/live-music/,"Select Saturdays 7 PM lineup; trivia every Tuesday 6:30-8:30 (added Dec 2026)"
 Harpoon Brewery (Boston),Boston area,trivia,monthly,https://www.harpoonbrewery.com/events,"Events Calendar API works: /wp-json/tribe/events/v1/events — Thursday trivia; watch for music nights (added Dec 2026)"
 Dorchester Brewing (Boston),Boston area,trivia,monthly,https://www.dorchesterbrewing.com/events,"Wednesday trivia 7 PM; comedy nights listed sometimes (added Dec 2026)"
+Sip at 1620 Wine Bar (Plymouth),South Shore,music,monthly,https://1620winebar.com/events/,"Read automatically by tools/calendar_collect.py: live music Fri/Sat evenings and Sunday afternoons (added Dec 2026)"
+Untold Brewing (Plymouth & Scituate),South Shore,music,monthly,https://www.untoldbrewing.com/events-calendar,"Squarespace calendar (add ?format=json): Music and trivia nights in Plymouth and Scituate; add to data/events-music.js (added Dec 2026)"

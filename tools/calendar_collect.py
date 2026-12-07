@@ -39,6 +39,11 @@ SITES = {
         "venue": "Shovel Town Brewery", "address": "50 Oliver St (rear)", "city": "North Easton, MA",
         "lat": 42.0626, "lng": -71.1043, "other": "music",
     },
+    "sip1620": {
+        "url": "https://1620winebar.com",
+        "venue": "Sip at 1620 Wine Bar", "address": "170 Water Street", "city": "Plymouth, MA",
+        "lat": 41.9601, "lng": -70.6652, "other": "music", "skip": r"pairing|tasting|wine dinner",
+    },
 }
 
 # What we list, checked against the title first. First match wins.
@@ -58,7 +63,7 @@ RULES = [
     ("book",       r"book (club|group|discussion)"),
     ("music",      r"live music|open mic|concert|acoustic|singer|songwriter|\bband\b|jazz|folk|bluegrass|unplugged"),
 ]
-SKIP = (r"devotion|tarot|oracle|#?letstalktech|support group|constellation|standout|blessing bags|showing|"
+SKIP = (r"special hours|closed for|devotion|tarot|oracle|#?letstalktech|support group|constellation|standout|blessing bags|showing|"
         r"\bkids?\b|children|toddler|teen|cancel+ed|postponed|private|rental|meeting$|board meeting|zoom|online|virtual")
 
 def get_json(url):
@@ -85,6 +90,8 @@ def collect(today, until):
 def to_listing(sid, site, e):
     title = clean(e["title"])
     if re.search(SKIP, title.lower()) or e.get("is_virtual") or e.get("all_day"):
+        return None
+    if site.get("skip") and re.search(site["skip"], title.lower()):
         return None
     cats = " ".join(c["name"] for c in e.get("categories", [])).lower()
     if "children" in cats and not re.search(r"\badult", title.lower()):
