@@ -20,7 +20,7 @@
   --hero: url("assets/hero.jpg");
   --serif: "Amatic SC", "Arial Narrow", sans-serif;   /* hand-drawn farmhouse headings */
   --script: "Sacramento", cursive;                   /* one accent: "feel good" */
-  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: only light;
 }
 
@@ -567,3 +567,11 @@ h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .su
 /* "What would feel good right now?" (and the numbered steps) in the same clean font as the feeling tiles */
 .ask { font-family: var(--sans); font-weight: 700; font-size: 1.3rem; letter-spacing: 0; line-height: 1.3; }
 .step { font-family: var(--sans); }
+
+/* Jost throughout: town names styled like the tagline, feeling boxes in Jost Light */
+.region { font-family: "Jost", sans-serif; font-weight: 300; text-transform: uppercase; letter-spacing: .2em; font-size: .85rem; color: var(--ink); }
+.mood-label { font-weight: 300; font-size: 1.2rem; letter-spacing: .01em; color: var(--ink); hyphens: none; -webkit-hyphens: none; }
+/* On computers, the feeling boxes match the tagline: spaced capitals */
+@media (min-width: 900px) {
+  .mood-label { font-size: .95rem; text-transform: uppercase; letter-spacing: .14em; line-height: 1.5; }
+}

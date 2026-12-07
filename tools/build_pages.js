@@ -322,7 +322,7 @@ function page({ path: p, title, description, h1, eyebrow, crumbs, body, jsonld =
   <meta name="theme-color" content="#f7f1e7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=DM+Sans:wght@400;500;600;700&family=Jost:wght@300&family=Sacramento&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Jost:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=${STYLE_V}" />
   <link rel="stylesheet" href="/pages.css?v=${STYLE_V}" />
   ${ld}
