@@ -344,7 +344,7 @@
     return "Price: ask the host";
   }
 
-  // Who runs it, and how to reach them: right on the card, not hidden behind "I'm in".
+  // Who runs it, and how to reach them: right on the card, not hidden behind "Plan my visit".
   function hostLine(e, place) {
     const links = [
       e.url ? `<a href="${escapeHtml(e.url)}" target="_blank" rel="noopener">🌐 ${place ? "Website" : "Host's page"}</a>` : "",
@@ -697,7 +697,7 @@
         <button type="button" class="act ${isSaved ? "on" : ""}" data-act="save" aria-pressed="${isSaved}">
           <span aria-hidden="true">${isSaved ? "♥" : "♡"}</span> ${isSaved ? "Saved" : "Save"}
         </button>
-        ${place ? "" : `<button type="button" class="act" data-act="go" aria-expanded="false" aria-controls="goPanel">I'm in</button>`}
+        ${place ? "" : `<button type="button" class="act" data-act="go" aria-expanded="false" aria-controls="goPanel">Plan my visit</button>`}
         <button type="button" class="act act-next" data-act="next">${state.index + 1 < total ? "Next" : "Done"} <span aria-hidden="true">→</span></button>
       </div>`;
     afterRender(focusTitle);

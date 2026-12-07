@@ -322,7 +322,7 @@ h3.ask { display: flex; align-items: baseline; gap: 10px; }
 .host-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .host-links a { color: var(--clay); font-weight: 600; }
 
-/* "I'm in": the practical bits, as a ruled list of links */
+/* "Plan my visit": the practical bits, as a ruled list of links */
 .go-panel { margin: 22px 0 6px; padding-top: 14px; border-top: 1px solid var(--ink); }
 .go-title { margin: 0 0 6px; font-family: var(--serif); font-size: 1.35rem; }
 .go-actions { display: grid; grid-template-columns: 1fr; }
@@ -342,7 +342,7 @@ table.hours th { text-align: left; font-weight: 400; padding: 3px 18px 3px 0; co
 table.hours td { padding: 3px 0; }
 table.hours tr.today th, table.hours tr.today td { color: var(--ink); font-weight: 700; }
 
-/* Save · I'm in · Next */
+/* Save · Plan my visit · Next */
 .pick-actions { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; padding: 20px 0 8px; }
 .pick-actions.two { grid-template-columns: 1fr 1.4fr; }
 .pick-actions.with-back { grid-template-columns: auto 1fr 1.2fr 1fr; }
@@ -464,7 +464,7 @@ table.hours tr.today th, table.hours tr.today td { color: var(--ink); font-weigh
   .chips::-webkit-scrollbar { display: none; }
   .chip { white-space: nowrap; }
 
-  /* Save · I'm in · Next stay under the thumb */
+  /* Save · Plan my visit · Next stay under the thumb */
   .pick-actions {
     position: sticky; bottom: 0; z-index: 5;
     margin: 0 -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
