@@ -639,3 +639,7 @@ body[data-screen="start"] .backdrop { display: none !important; }
   .flowers { margin-bottom: 22px; }
   .flowers .wildflowers { height: auto; aspect-ratio: 1200 / 164; }
 }
+/* Phones: the town names always fit on one line (the size shrinks a little on narrow phones) */
+@media (max-width: 640px) {
+  .region { white-space: nowrap; font-size: min(.78rem, 3.25vw); letter-spacing: .1em; }
+}
