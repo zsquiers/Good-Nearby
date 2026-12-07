@@ -4,6 +4,7 @@
 //   Harpoon Brewery: https://www.harpoonbrewery.com/events
 //   Dorchester Brewing: https://www.dorchesterbrewing.com/events
 //   Untold Brewing (Plymouth & Scituate): https://www.untoldbrewing.com/events-calendar
+//   Patriot Place, Foxborough (Six String, Splitsville, Citizen Crust): https://patriot-place.com/event-type-4/night-life
 window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
  ...[
   ["2026-12-11T18:00", "2026-12-11T21:00", "Gracie Grace & Andrew Cornish Duo", "graciegraceduo"],
@@ -176,5 +177,90 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   price: null, priceNote: "Check their page", host: "Untold Brewing",
   description: "Trivia night hosted by Tailor Made Trivia at Untold Brewing in Plymouth.",
   url: "https://www.untoldbrewing.com/events-calendar/2026/11/18/tailortrivia-wtxsy-dyz7d-jmmrf",
+ },
+ {
+  id: "sixstring-music-2026-12-11", title: "Live music: Never in Vegas", category: "music", start: "2026-12-11T21:00",
+  venue: "Six String Grill & Stage", address: "275 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: null, priceNote: "Check their page", host: "Six String Grill & Stage",
+  description: "Live band night at Six String at Patriot Place.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+ },
+ {
+  id: "sixstring-music-2026-12-12", title: "Live music: The Far", category: "music", start: "2026-12-12T21:00",
+  venue: "Six String Grill & Stage", address: "275 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: null, priceNote: "Check their page", host: "Six String Grill & Stage",
+  description: "Live band night at Six String at Patriot Place.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+ },
+ {
+  id: "sixstring-music-2026-12-18", title: "Live music: Eric Grant", category: "music", start: "2026-12-18T21:00",
+  venue: "Six String Grill & Stage", address: "275 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: null, priceNote: "Check their page", host: "Six String Grill & Stage",
+  description: "Live band night at Six String at Patriot Place.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+ },
+ {
+  id: "sixstring-music-2026-12-19", title: "Live music: Kenny Raye Band", category: "music", start: "2026-12-19T21:00",
+  venue: "Six String Grill & Stage", address: "275 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: null, priceNote: "Check their page", host: "Six String Grill & Stage",
+  description: "Live band night at Six String at Patriot Place.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+ },
+ {
+  id: "sixstring-music-2026-12-26", title: "Live music: The Grafters", category: "music", start: "2026-12-26T21:00",
+  venue: "Six String Grill & Stage", address: "275 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: null, priceNote: "Check their page", host: "Six String Grill & Stage",
+  description: "Live band night at Six String at Patriot Place.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+ },
+ {
+  id: "splitsville-music-2026-12-11", title: "Live music: Nothing Personal", category: "music", start: "2026-12-11T21:00",
+  venue: "Howl Splitsville", address: "220 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: null, priceNote: "Check their page", host: "Howl Splitsville",
+  description: "Live music series night at Howl Splitsville at Patriot Place.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+ },
+ {
+  id: "splitsville-music-2026-12-12", title: "Live music: Nothing Personal", category: "music", start: "2026-12-12T21:00",
+  venue: "Howl Splitsville", address: "220 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: null, priceNote: "Check their page", host: "Howl Splitsville",
+  description: "Live music series night at Howl Splitsville at Patriot Place.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+ },
+ {
+  id: "splitsville-music-2026-12-18", title: "Live music: Different StrokeZ", category: "music", start: "2026-12-18T21:00",
+  venue: "Howl Splitsville", address: "220 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: null, priceNote: "Check their page", host: "Howl Splitsville",
+  description: "Live music series night at Howl Splitsville at Patriot Place.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+ },
+ {
+  id: "splitsville-music-2026-12-19", title: "Live music: Hit Play", category: "music", start: "2026-12-19T21:00",
+  venue: "Howl Splitsville", address: "220 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: null, priceNote: "Check their page", host: "Howl Splitsville",
+  description: "Live music series night at Howl Splitsville at Patriot Place.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+ },
+ {
+  id: "splitsville-music-2026-12-31", title: "Live music: Straightjacket", category: "music", start: "2026-12-31T21:00",
+  venue: "Howl Splitsville", address: "220 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: null, priceNote: "Check their page", host: "Howl Splitsville",
+  description: "Live music series night at Howl Splitsville at Patriot Place.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+ },
+ {
+  id: "citizencrust-wednesday-trivia", title: "Wednesday Trivia at Citizen Crust", category: "trivia", weekly: { day: "Wednesday", time: "19:00", endTime: "21:00" },
+  venue: "Citizen Crust", address: "229 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: null, priceNote: "Check their page", host: "Citizen Crust",
+  description: "Bring your team for weekly trivia night at Patriot Place.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+ },
+ {
+  id: "sixstring-wednesday-line-dancing", title: "Free Line Dancing at Six String", category: "movement", weekly: { day: "Wednesday", time: "19:30" },
+  venue: "Six String Grill & Stage", address: "275 Patriot Place", city: "Foxborough, MA", lat: 42.0909, lng: -71.2643,
+  price: 0, host: "Six String Grill & Stage",
+  description: "Free line dancing every Wednesday night; the last Wednesday of the month is a theme night.",
+  url: "https://patriot-place.com/event-type-4/night-life",
+  tags: ["beginner"],
  },
 ]);
