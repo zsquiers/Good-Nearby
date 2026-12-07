@@ -575,3 +575,5 @@ h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .su
 @media (min-width: 900px) {
   .mood-label { font-size: .95rem; text-transform: uppercase; letter-spacing: .14em; line-height: 1.5; }
 }
+/* "WHAT WOULD FEEL GOOD RIGHT NOW?" in capitals */
+.ask { text-transform: uppercase; letter-spacing: .08em; font-size: 1.1rem; font-weight: 600; }
