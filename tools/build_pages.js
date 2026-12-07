@@ -364,7 +364,7 @@ function page({ path: p, title, description, h1, eyebrow, crumbs, body, jsonld =
 }
 // The site menu at the top of every page (computers and tablets). Seasonal guides join it while in season.
 function siteNav(current) {
-  const items = [["/#/", "Things to do"], ["/#/browse", "By day"], ["/#/weekend", "This weekend"], ["/#/outside", "Get outside"],
+  const items = [["/#/", "Things to do"], ["/#/browse", "By day"], ["/#/weekend", "This weekend"],
     ...seasonPages.map((x) => [`/${x.slug}/`, x.name]), ["/#/submit", "Share something"]];
   return `<nav class="sitenav" aria-label="Main">${items.map(([h, t]) => `<a href="${h}"${h === current ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}</nav>`;
 }
