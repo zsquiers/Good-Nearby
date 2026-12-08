@@ -576,7 +576,10 @@
   ];
   function renderStart() {
     fillAreaPicks();
-    $("moods").innerHTML = [...MOODS, ...EXTRA_TILES].map((m) => `
+    // Order on the page: the social and outdoor picks first, so the start page feels like it's for everyone.
+    const TILE_ORDER = ["people", "outside", "move", "wander", "make", "calm", "care", "surprise"];
+    const tiles = [...MOODS, ...EXTRA_TILES].sort((a, b) => TILE_ORDER.indexOf(a.id) - TILE_ORDER.indexOf(b.id));
+    $("moods").innerHTML = tiles.map((m) => `
       <button type="button" class="mood" data-mood="${m.id}">
         <span class="mood-icon" style="--tone:${m.tone};--icon:${m.ink}">
           <svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[m.id]}</svg>
