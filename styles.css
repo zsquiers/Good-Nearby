@@ -630,7 +630,7 @@ body[data-screen="start"] .backdrop { display: none !important; }
 .flowers .wildflowers { display: block; width: 100%; height: 110px; }
 .flowers .fill { fill: currentColor; }
 @media (max-width: 640px) {
-  body[data-screen="start"] main { padding-top: 6px; }
+  body[data-screen="start"] main { padding-top: 22px; }
   body[data-screen="start"] .topbar { border-bottom: 0; }
   .start-card { margin: 0; padding: 0; background: none; }
   .flowers .wildflowers { height: 96px; }
