@@ -644,11 +644,6 @@ body[data-screen="start"] .backdrop { display: none !important; }
   .region { white-space: nowrap; font-size: min(.78rem, 3.25vw); letter-spacing: .1em; }
 }
 
-/* ---------- One-line landscape at the top of the start page (phones, tablets, computers) ---------- */
-.landscape { margin: 0 0 18px; }
-.landscape-art { display: block; width: 100%; height: auto; max-height: 190px; }
-.landscape-art path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.landscape-art .sun { fill: var(--clay); opacity: .85; }
-@media (max-width: 640px) {
-  .landscape { margin: 0 -8px 14px; }
-}
+/* ---------- Hills-and-sun drawing at the top of the start page (phones, tablets, computers) ---------- */
+.landscape { margin: 4px 0 18px; }
+.landscape-art { display: block; width: 100%; max-width: 820px; height: auto; }
