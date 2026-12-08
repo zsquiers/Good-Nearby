@@ -643,3 +643,7 @@ body[data-screen="start"] .backdrop { display: none !important; }
 @media (max-width: 640px) {
   .region { white-space: nowrap; font-size: min(.78rem, 3.25vw); letter-spacing: .1em; }
 }
+
+/* ---------- Hills-and-sun drawing at the top of the start page (phones, tablets, computers) ---------- */
+.landscape { margin: 4px 0 18px; }
+.landscape-art { display: block; width: 100%; max-width: 820px; height: auto; }
