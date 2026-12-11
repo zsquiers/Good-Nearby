@@ -1,23 +1,23 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "2de6eee529d5",
-   "lastmod": "2026-12-09",
+   "hash": "a1268fbd04d4",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/franklin-area/": {
-   "hash": "1451f47679b0",
-   "lastmod": "2026-12-09",
+   "hash": "74ad8046ecc6",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/boston-area/": {
-   "hash": "69389c14546e",
-   "lastmod": "2026-12-09",
+   "hash": "62fb9abdaf18",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/south-shore/": {
-   "hash": "3d339aac37c2",
-   "lastmod": "2026-12-09",
+   "hash": "4f0570cf0319",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/towns/franklin-ma/": {
@@ -31,8 +31,8 @@
    "index": true
   },
   "/towns/wrentham-ma/": {
-   "hash": "b0b96a42fd42",
-   "lastmod": "2026-12-08",
+   "hash": "6b99222b867d",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/towns/framingham-ma/": {
@@ -41,8 +41,8 @@
    "index": true
   },
   "/towns/natick-ma/": {
-   "hash": "056e8319263f",
-   "lastmod": "2026-12-09",
+   "hash": "73f25479f18f",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/towns/jamaica-plain-ma/": {
@@ -56,13 +56,13 @@
    "index": true
   },
   "/towns/cambridge-ma/": {
-   "hash": "419d54c152b8",
-   "lastmod": "2026-12-08",
+   "hash": "70eb8f687081",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/towns/marshfield-ma/": {
-   "hash": "ad8eec196cba",
-   "lastmod": "2026-12-09",
+   "hash": "17c53439a797",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/towns/pembroke-ma/": {
@@ -76,23 +76,23 @@
    "index": true
   },
   "/towns/bellingham-ma/": {
-   "hash": "7c2aecad2447",
-   "lastmod": "2026-12-08",
+   "hash": "f81fe82f216f",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/towns/foxborough-ma/": {
-   "hash": "e0b97d2c5c61",
-   "lastmod": "2026-12-08",
+   "hash": "784720a2d114",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/towns/medfield-ma/": {
-   "hash": "59843cfa83d2",
-   "lastmod": "2026-12-09",
+   "hash": "b0a1ea221c4e",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/towns/scituate-ma/": {
-   "hash": "6ed5cf2a232c",
-   "lastmod": "2026-12-09",
+   "hash": "12a30246b3f1",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/sound-baths/": {
@@ -101,13 +101,13 @@
    "index": true
   },
   "/yoga/": {
-   "hash": "4b0bb32df2b8",
-   "lastmod": "2026-12-09",
+   "hash": "bec4d7a34293",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/meditation/": {
-   "hash": "c5e8ec98a57c",
-   "lastmod": "2026-12-09",
+   "hash": "102853a6e19a",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/reiki-massage-acupuncture/": {
@@ -121,13 +121,13 @@
    "index": true
   },
   "/creative-classes/": {
-   "hash": "9fdbc0d57cbb",
-   "lastmod": "2026-12-09",
+   "hash": "bffad2d283e1",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/book-groups/": {
-   "hash": "2d9f360accf0",
-   "lastmod": "2026-12-09",
+   "hash": "d64fdc3a9b61",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/trails-and-walks/": {
@@ -156,23 +156,23 @@
    "index": true
   },
   "/towns/sudbury-ma/": {
-   "hash": "20e3c76923c9",
-   "lastmod": "2026-12-08",
+   "hash": "7e451b8fc84d",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/towns/easton-ma/": {
-   "hash": "9f44c931e5c7",
-   "lastmod": "2026-12-09",
+   "hash": "bc02a1d369df",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/calm-holidays/": {
-   "hash": "ec4dcb1e26de",
-   "lastmod": "2026-12-09",
+   "hash": "63cb5bbd3ba0",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/towns/north-easton-ma/": {
-   "hash": "621bf8aafd15",
-   "lastmod": "2026-12-08",
+   "hash": "e1fff60b87d3",
+   "lastmod": "2026-12-10",
    "index": true
   },
   "/towns/duxbury-ma/": {
@@ -181,8 +181,8 @@
    "index": true
   },
   "/towns/plymouth-ma/": {
-   "hash": "86bd84047b06",
-   "lastmod": "2026-12-08",
+   "hash": "bcf61b631233",
+   "lastmod": "2026-12-10",
    "index": true
   }
  },
@@ -191,5 +191,5 @@
   "hash": "124",
   "lastmod": "2026-12-08"
  },
- "built": "2026-12-09"
+ "built": "2026-12-10"
 }
