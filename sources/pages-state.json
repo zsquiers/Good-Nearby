@@ -1,195 +1,205 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "ab12e18ba857",
-   "lastmod": "2026-12-13",
+   "hash": "8de2da517faf",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/franklin-area/": {
-   "hash": "f91e32c2cc56",
-   "lastmod": "2026-12-13",
+   "hash": "4e19d8d2e4dd",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/boston-area/": {
-   "hash": "f8732844b143",
-   "lastmod": "2026-12-13",
+   "hash": "50101db785fb",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/south-shore/": {
-   "hash": "903a17164741",
-   "lastmod": "2026-12-13",
+   "hash": "9cfe007e8146",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/franklin-ma/": {
-   "hash": "4251f4ad601e",
-   "lastmod": "2026-12-08",
+   "hash": "0c2df49a7361",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/norfolk-ma/": {
-   "hash": "20568b1e7052",
-   "lastmod": "2026-12-12",
+   "hash": "c08a7fb3de26",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/wrentham-ma/": {
-   "hash": "6b99222b867d",
-   "lastmod": "2026-12-10",
+   "hash": "37c739dbaf56",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/framingham-ma/": {
-   "hash": "c46612851e39",
-   "lastmod": "2026-12-12",
+   "hash": "67712f9e4f66",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/natick-ma/": {
-   "hash": "659b1ca5eaf3",
-   "lastmod": "2026-12-13",
+   "hash": "6c70e30e550b",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/jamaica-plain-ma/": {
-   "hash": "05c30e513e41",
-   "lastmod": "2026-12-08",
+   "hash": "b4faa759d4be",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/boston-ma/": {
-   "hash": "94c3e2c722f8",
-   "lastmod": "2026-12-08",
+   "hash": "300b7d5e850a",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/cambridge-ma/": {
-   "hash": "419d54c152b8",
-   "lastmod": "2026-12-13",
+   "hash": "eb72f734481b",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/marshfield-ma/": {
-   "hash": "e6b2fdcab970",
-   "lastmod": "2026-12-13",
+   "hash": "f61407a31da7",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/pembroke-ma/": {
-   "hash": "d1cdd9069eed",
-   "lastmod": "2026-12-11",
+   "hash": "dfaf5abb7f0b",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/medway-ma/": {
-   "hash": "4e4e7c163391",
-   "lastmod": "2026-12-09",
+   "hash": "7533e14efa36",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/bellingham-ma/": {
-   "hash": "f81fe82f216f",
-   "lastmod": "2026-12-10",
+   "hash": "cd1be1230bf9",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/foxborough-ma/": {
-   "hash": "9fb03712be85",
-   "lastmod": "2026-12-13",
+   "hash": "93acfb9409e2",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/medfield-ma/": {
-   "hash": "b0a1ea221c4e",
-   "lastmod": "2026-12-10",
+   "hash": "ba0962cdc7f0",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/scituate-ma/": {
-   "hash": "32a79dfc616d",
-   "lastmod": "2026-12-13",
+   "hash": "4c88c960f95f",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/sound-baths/": {
-   "hash": "0854905838b1",
-   "lastmod": "2026-12-13",
+   "hash": "3df325e9281a",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/yoga/": {
-   "hash": "28a06517acc3",
-   "lastmod": "2026-12-13",
+   "hash": "4ddd52caf9e7",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/meditation/": {
-   "hash": "578cb9e535fe",
-   "lastmod": "2026-12-13",
+   "hash": "b0e70e9944ce",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/reiki-massage-acupuncture/": {
-   "hash": "5dbf36f73854",
-   "lastmod": "2026-12-08",
+   "hash": "7dd3b532172b",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/salt-caves/": {
-   "hash": "86145a5c11d9",
-   "lastmod": "2026-12-08",
+   "hash": "2a845e0c6b94",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/creative-classes/": {
-   "hash": "bf825e50cede",
-   "lastmod": "2026-12-12",
+   "hash": "7709e90d8d6c",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/book-groups/": {
-   "hash": "432f117a5dca",
-   "lastmod": "2026-12-12",
+   "hash": "533ddaeed17b",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/trails-and-walks/": {
-   "hash": "a4207f3742fe",
-   "lastmod": "2026-12-12",
+   "hash": "2c0492a41eea",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/cafes-and-bakeries/": {
-   "hash": "02107f5ae3c8",
-   "lastmod": "2026-12-08",
+   "hash": "e730808547b8",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/attleboro-ma/": {
-   "hash": "e5437f80b0c3",
-   "lastmod": "2026-12-08",
+   "hash": "63168c4d9e9b",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/millis-ma/": {
-   "hash": "b5f15fcd4372",
-   "lastmod": "2026-12-08",
+   "hash": "f3974d98ba06",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/taunton-ma/": {
-   "hash": "db3e845e3e8e",
-   "lastmod": "2026-12-12",
+   "hash": "ca8841463959",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/sudbury-ma/": {
-   "hash": "7e451b8fc84d",
-   "lastmod": "2026-12-10",
+   "hash": "ac773c345ea8",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/easton-ma/": {
-   "hash": "adde3640e339",
-   "lastmod": "2026-12-12",
+   "hash": "bcbdb744fe79",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/calm-holidays/": {
-   "hash": "7612cc99f6ca",
-   "lastmod": "2026-12-13",
+   "hash": "7a5c8ef4e2c8",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/north-easton-ma/": {
-   "hash": "0635403b13bb",
-   "lastmod": "2026-12-13",
+   "hash": "771229634f40",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/duxbury-ma/": {
-   "hash": "2d6b188bbe61",
-   "lastmod": "2026-12-13",
+   "hash": "2e691bd10358",
+   "lastmod": "2026-12-14",
    "index": true
   },
   "/towns/plymouth-ma/": {
-   "hash": "3e1a0b106c8a",
-   "lastmod": "2026-12-13",
+   "hash": "2f2def17f7d2",
+   "lastmod": "2026-12-14",
+   "index": true
+  },
+  "/towns/somerville-ma/": {
+   "hash": "39f06840254d",
+   "lastmod": "2026-12-14",
+   "index": true
+  },
+  "/towns/brookline-ma/": {
+   "hash": "1bd13bdf6d90",
+   "lastmod": "2026-12-14",
    "index": true
   }
  },
  "listings": {},
  "home": {
-  "hash": "124",
-  "lastmod": "2026-12-08"
+  "hash": "126",
+  "lastmod": "2026-12-14"
  },
- "built": "2026-12-13"
+ "built": "2026-12-14"
 }
