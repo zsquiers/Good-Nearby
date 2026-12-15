@@ -1,23 +1,23 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "8de2da517faf",
-   "lastmod": "2026-12-14",
+   "hash": "479bab34523d",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/franklin-area/": {
-   "hash": "4e19d8d2e4dd",
-   "lastmod": "2026-12-14",
+   "hash": "eb50e51b3ded",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/boston-area/": {
-   "hash": "50101db785fb",
-   "lastmod": "2026-12-14",
+   "hash": "27879530f218",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/south-shore/": {
-   "hash": "9cfe007e8146",
-   "lastmod": "2026-12-14",
+   "hash": "62a7d35768b3",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/towns/franklin-ma/": {
@@ -41,8 +41,8 @@
    "index": true
   },
   "/towns/natick-ma/": {
-   "hash": "6c70e30e550b",
-   "lastmod": "2026-12-14",
+   "hash": "2d6aa5abc789",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/towns/jamaica-plain-ma/": {
@@ -51,18 +51,18 @@
    "index": true
   },
   "/towns/boston-ma/": {
-   "hash": "300b7d5e850a",
-   "lastmod": "2026-12-14",
+   "hash": "f889d0e96b71",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/towns/cambridge-ma/": {
-   "hash": "eb72f734481b",
-   "lastmod": "2026-12-14",
+   "hash": "7bc6317bc3aa",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/towns/marshfield-ma/": {
-   "hash": "f61407a31da7",
-   "lastmod": "2026-12-14",
+   "hash": "cdd10ddc6ae3",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/towns/pembroke-ma/": {
@@ -71,8 +71,8 @@
    "index": true
   },
   "/towns/medway-ma/": {
-   "hash": "7533e14efa36",
-   "lastmod": "2026-12-14",
+   "hash": "9f622d72aca1",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/towns/bellingham-ma/": {
@@ -91,8 +91,8 @@
    "index": true
   },
   "/towns/scituate-ma/": {
-   "hash": "4c88c960f95f",
-   "lastmod": "2026-12-14",
+   "hash": "d1e779ad313c",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/sound-baths/": {
@@ -101,13 +101,13 @@
    "index": true
   },
   "/yoga/": {
-   "hash": "4ddd52caf9e7",
-   "lastmod": "2026-12-14",
+   "hash": "6e06c8928659",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/meditation/": {
-   "hash": "b0e70e9944ce",
-   "lastmod": "2026-12-14",
+   "hash": "653b4e30a47c",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/reiki-massage-acupuncture/": {
@@ -121,13 +121,13 @@
    "index": true
   },
   "/creative-classes/": {
-   "hash": "7709e90d8d6c",
-   "lastmod": "2026-12-14",
+   "hash": "12eb7273aac9",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/book-groups/": {
-   "hash": "533ddaeed17b",
-   "lastmod": "2026-12-14",
+   "hash": "9e826b5028ef",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/trails-and-walks/": {
@@ -146,8 +146,8 @@
    "index": true
   },
   "/towns/millis-ma/": {
-   "hash": "f3974d98ba06",
-   "lastmod": "2026-12-14",
+   "hash": "8800c0587300",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/towns/taunton-ma/": {
@@ -166,8 +166,8 @@
    "index": true
   },
   "/calm-holidays/": {
-   "hash": "7a5c8ef4e2c8",
-   "lastmod": "2026-12-14",
+   "hash": "6f32eaa40973",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/towns/north-easton-ma/": {
@@ -186,13 +186,13 @@
    "index": true
   },
   "/towns/somerville-ma/": {
-   "hash": "39f06840254d",
-   "lastmod": "2026-12-14",
+   "hash": "63ab4e2d9af2",
+   "lastmod": "2026-12-15",
    "index": true
   },
   "/towns/brookline-ma/": {
-   "hash": "1bd13bdf6d90",
-   "lastmod": "2026-12-14",
+   "hash": "dd133552cdd4",
+   "lastmod": "2026-12-15",
    "index": true
   }
  },
@@ -201,5 +201,5 @@
   "hash": "126",
   "lastmod": "2026-12-14"
  },
- "built": "2026-12-14"
+ "built": "2026-12-15"
 }
