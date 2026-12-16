@@ -113,3 +113,5 @@ The Brass Tap Framingham,MetroWest,trivia,monthly,https://www.brasstapbeerbar.co
 Castle Island Brewing public events,Franklin & nearby,trivia,monthly,https://www.castleislandbeer.com/public-events,"Norwood: musical bingo Tue 6:30-8:30, trivia Thu 7 (added Dec 2026)"
 TCAN (The Center for Arts in Natick),MetroWest,music,monthly,https://tcan.org/event-type/live-performances/,"Concerts and comedy nights; data/events-music.js and events-comedy.js (added Dec 2026)"
 Spire Center for Performing Arts (Plymouth),South Shore,music,monthly,https://www.spirecenter.org/,"Concerts; data/events-music.js (added Dec 2026)"
+Massachusetts library events calendar (MBLC),Everywhere,library,monthly,https://libraries.state.ma.us/events,"Run tools/mblc_collect.py data/events-mblc.js — the state's calendar for every public library; adds free adult book groups, crafts, yoga, tai chi near all our towns (skips libraries tools/library_collect.py already reads). Added Dec 2026."
+Gathering Grounds (Seekonk & Fall River),South Shore,cafe,yearly,https://www.gatheringgroundscafes.com/,"Coffee, ice cream & books; added Dec 2026"
