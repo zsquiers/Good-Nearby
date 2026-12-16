@@ -1,23 +1,23 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "9eb54380abf7",
-   "lastmod": "2026-12-15",
+   "hash": "415f556cdfe0",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/franklin-area/": {
-   "hash": "c9be5e6d0b51",
-   "lastmod": "2026-12-15",
+   "hash": "74553866e117",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/boston-area/": {
-   "hash": "390df25bf6e1",
-   "lastmod": "2026-12-15",
+   "hash": "a771a200a6b3",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/south-shore/": {
-   "hash": "daff4da3120a",
-   "lastmod": "2026-12-15",
+   "hash": "7bf9b5912d06",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/towns/franklin-ma/": {
@@ -36,13 +36,13 @@
    "index": true
   },
   "/towns/framingham-ma/": {
-   "hash": "b5cd31a25c71",
-   "lastmod": "2026-12-15",
+   "hash": "d761a12126e6",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/towns/natick-ma/": {
-   "hash": "ac5e8f745e15",
-   "lastmod": "2026-12-15",
+   "hash": "0fa2508d2854",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/towns/jamaica-plain-ma/": {
@@ -61,8 +61,8 @@
    "index": true
   },
   "/towns/marshfield-ma/": {
-   "hash": "12336a6ea85b",
-   "lastmod": "2026-12-15",
+   "hash": "eb73e09a401a",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/towns/pembroke-ma/": {
@@ -101,13 +101,13 @@
    "index": true
   },
   "/yoga/": {
-   "hash": "2bce34818780",
-   "lastmod": "2026-12-15",
+   "hash": "8cb69c778573",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/meditation/": {
-   "hash": "653b4e30a47c",
-   "lastmod": "2026-12-15",
+   "hash": "1f1a3d03cdd2",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/reiki-massage-acupuncture/": {
@@ -121,18 +121,18 @@
    "index": true
   },
   "/creative-classes/": {
-   "hash": "546cc76ed2a2",
-   "lastmod": "2026-12-15",
+   "hash": "fee7b95c4565",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/book-groups/": {
-   "hash": "f82e44296c26",
-   "lastmod": "2026-12-15",
+   "hash": "1f21c03e49e7",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/trails-and-walks/": {
-   "hash": "2c0492a41eea",
-   "lastmod": "2026-12-14",
+   "hash": "e3044031ad0b",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/cafes-and-bakeries/": {
@@ -166,8 +166,8 @@
    "index": true
   },
   "/calm-holidays/": {
-   "hash": "ba29c7d262b5",
-   "lastmod": "2026-12-15",
+   "hash": "3b9479fb5348",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/towns/north-easton-ma/": {
@@ -176,8 +176,8 @@
    "index": true
   },
   "/towns/duxbury-ma/": {
-   "hash": "2e691bd10358",
-   "lastmod": "2026-12-14",
+   "hash": "b63b7d58ed9a",
+   "lastmod": "2026-12-16",
    "index": true
   },
   "/towns/plymouth-ma/": {
@@ -201,5 +201,5 @@
   "hash": "126",
   "lastmod": "2026-12-14"
  },
- "built": "2026-12-15"
+ "built": "2026-12-16"
 }
