@@ -460,6 +460,32 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     url: "https://www.google.com/maps/search/?api=1&query=Barcelos+Bakery+695+Bedford+St+Fall+River+MA",
     tags: ["come-alone"]
   },
+  {
+    id: "cafe-gathering-grounds-fall-river",
+    title: "Gathering Grounds at the Carousel",
+    category: "cafe",
+    schedule: "Daily 7 AM–9 PM (carousel 11–8) — check their Facebook for weather changes",
+    venue: "Gathering Grounds", address: "5 Water St", city: "Fall River, MA",
+    lat: 41.7045, lng: -71.1621,
+    price: null,
+    host: "Gathering Grounds Cafes",
+    description: "Coffee, ice cream and books by the old carousel at Battleship Cove. Get a latte or a cinnamon roll and settle in with something to read.",
+    url: "https://www.gatheringgroundscafes.com/",
+    tags: ["come-alone"]
+  },
+  {
+    id: "cafe-gathering-grounds-seekonk",
+    title: "Gathering Grounds at Grist Mill Pond",
+    category: "cafe",
+    schedule: "Daily 7 AM–9 PM — check their Facebook for weather changes",
+    venue: "Gathering Grounds", address: "380 Fall River Ave", city: "Seekonk, MA",
+    lat: 41.8169, lng: -71.3366,
+    price: null,
+    host: "Gathering Grounds Cafes",
+    description: "A cozy coffee, ice cream and book spot by Grist Mill Pond, with locally roasted coffee and fresh-baked treats.",
+    url: "https://www.gatheringgroundscafes.com/",
+    tags: ["come-alone", "outdoors"]
+  },
   // ---------- Taunton ----------
   {
     id: "cafe-neighbors-taunton",
