@@ -656,3 +656,5 @@ body[data-screen="start"] .backdrop { display: none !important; }
 .start h1 em { color: inherit; }
 /* Tagline in the sun's rust (a touch deeper so thin letters stay easy to read) */
 .tagline { color: #9e5531; }
+/* Phones & tablets: the headline stays on one line (it shrinks to fit) */
+@media (max-width: 899px) { .start h1 { white-space: nowrap; font-size: min(9.2vw, 3.4rem); } }
