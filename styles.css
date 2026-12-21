@@ -651,3 +651,6 @@ body[data-screen="start"] .backdrop { display: none !important; }
 @media (min-width: 641px) and (max-width: 899px) {
   .landscape { width: calc(100vw - 40px); }
 }
+
+/* Headline in one color (Dec 2026) */
+.start h1 em { color: inherit; }
