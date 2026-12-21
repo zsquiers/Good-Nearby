@@ -654,3 +654,5 @@ body[data-screen="start"] .backdrop { display: none !important; }
 
 /* Headline in one color (Dec 2026) */
 .start h1 em { color: inherit; }
+/* Tagline in the sun's rust (a touch deeper so thin letters stay easy to read) */
+.tagline { color: #9e5531; }
