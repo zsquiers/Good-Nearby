@@ -656,5 +656,10 @@ body[data-screen="start"] .backdrop { display: none !important; }
 .start h1 em { color: inherit; }
 /* Tagline in the sun's rust (a touch deeper so thin letters stay easy to read) */
 .tagline { color: #9e5531; }
-/* Phones & tablets: the headline stays on one line (it shrinks to fit) */
-@media (max-width: 899px) { .start h1 { white-space: nowrap; font-size: min(9.2vw, 3.4rem); } }
+/* Phones & tablets: big centered headline on two lines, short tagline ("Little things, brighter days.") */
+@media (max-width: 899px) {
+  .start .region, .start h1, .start .tagline { text-align: center; }
+  .start h1 { font-size: min(3.4rem, 13.5vw); margin-top: 18px; }
+  .start .tagline { margin-top: 14px; margin-bottom: 10px; }
+  .start .tagline span:last-child { display: none; }
+}
