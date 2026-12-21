@@ -656,5 +656,15 @@ body[data-screen="start"] .backdrop { display: none !important; }
 .start h1 em { color: inherit; }
 /* Tagline in the sun's rust (a touch deeper so thin letters stay easy to read) */
 .tagline { color: #9e5531; }
-/* Phones & tablets: the headline stays on one line (it shrinks to fit) */
-@media (max-width: 899px) { .start h1 { white-space: nowrap; font-size: min(9.2vw, 3.4rem); } }
+/* Phones & tablets: centered, with a shorter headline that's big and fits on one line */
+.start h1 .title-short { display: none; }
+@media (max-width: 899px) {
+  .start .region, .start h1, .start .tagline { text-align: center; }
+  .start h1 { white-space: nowrap; font-size: min(3.4rem, calc((100vw - 32px) * 0.148)); margin-top: 18px; }
+  .start h1 .title-long { display: none; }
+  .start h1 .title-short { display: inline; }
+  .start .tagline { margin-top: 14px; margin-bottom: 10px; }
+  .start .tagline span:last-child { display: none; }
+}
+/* The "What would feel good right now?" heading is kept for screen readers only; a little space above the feelings */
+.start h2.ask.visually-hidden + * { margin-top: 22px; }
