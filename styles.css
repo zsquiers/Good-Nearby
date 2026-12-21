@@ -668,3 +668,7 @@ body[data-screen="start"] .backdrop { display: none !important; }
 }
 /* The "What would feel good right now?" heading is kept for screen readers only; a little space above the feelings */
 .start h2.ask.visually-hidden + * { margin-top: 22px; }
+/* Computers too: the top of the start page is centered under the drawing */
+.start .region, .start h1, .start .tagline { text-align: center; }
+#whereBox { margin-left: auto; margin-right: auto; }
+#whereBox .hint { text-align: center; }
