@@ -677,3 +677,6 @@ body[data-screen="start"] .backdrop { display: none !important; }
   .start-card { margin-left: auto; margin-right: auto; }
   .landscape { margin-left: calc(50% - 50vw + 20px); }
 }
+/* Confidence notes on cards (Dec 2026) */
+.lead-note { font-size: .9rem; color: #6b5a3e; background: #f6efe0; border-radius: 10px; padding: 6px 10px; margin: 6px 0; }
+.lead-note.sold { color: #8a2f2f; background: #f7e4e1; font-weight: 600; display: inline-block; }
