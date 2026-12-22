@@ -641,13 +641,13 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
  },
  {
   "id": "stump-tuesdays-7-00pm-and-8-00pm-tuesday",
-  "title": "Stump Trivia at Tuesdays, 7:00pm & 8:00pm",
+  "title": "Stump Trivia at Mike's on Davis",
   "category": "trivia",
   "weekly": {
    "day": "Tuesday",
    "time": "19:00"
   },
-  "venue": "Tuesdays, 7:00pm & 8:00pm",
+  "venue": "Mike's on Davis",
   "address": "9 Davis Square",
   "city": "Somerville, MA",
   "lat": 42.3962,
@@ -661,13 +661,13 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
  },
  {
   "id": "stump-tuesdays-7-00pm-and-8-00pm-thursday",
-  "title": "Stump Trivia at Tuesdays, 7:00pm & 8:00pm",
+  "title": "Stump Trivia at Mike's on Davis",
   "category": "trivia",
   "weekly": {
    "day": "Thursday",
    "time": "19:00"
   },
-  "venue": "Tuesdays, 7:00pm & 8:00pm",
+  "venue": "Mike's on Davis",
   "address": "9 Davis Square",
   "city": "Somerville, MA",
   "lat": 42.3962,

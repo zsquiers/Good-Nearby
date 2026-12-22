@@ -397,5 +397,69 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     price: null, host: "Craft Loft",
     description: "Small hands-on craft classes: embroidery, knitting, calligraphy, dried florals, resin and seasonal makes. No experience needed.",
     url: "https://craft-loft.com/collections/boston-workshops", tags: ["come-alone", "beginner"]
-  }
+  },
+  {
+    id: "jph-relaxation-point-2026-12-22", title: "Relaxation Point",
+    category: "meditation", start: "2026-12-22T18:00", end: "2026-12-22T19:00",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: 0, priceNote: "register ahead", host: "JPH at Ferry Hill (nonprofit)",
+    description: "An hour to relax and unwind at a nonprofit wellness space in Marshfield.",
+    url: "https://www.jphcommunity.org/programs-events", tags: ["come-alone"]
+  },
+  {
+    id: "jph-open-art-studio-2027-01-06", title: "Open Art Studio",
+    category: "craft", start: "2027-01-06T11:30", end: "2027-01-06T12:45",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: 0, priceNote: "register ahead", host: "JPH at Ferry Hill (nonprofit)",
+    description: "A relaxed open art studio. Drop your worries and make something. A nonprofit wellness space.",
+    url: "https://www.jphcommunity.org/programs-events", tags: ["come-alone"]
+  },
+  {
+    id: "jph-restorative-yoga-2027-01-09", title: "Reset and Recenter: Restorative Yoga",
+    category: "yoga", start: "2027-01-09T09:30", end: "2027-01-09T10:45",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: null, priceNote: "Paid — register ahead", host: "JPH at Ferry Hill (nonprofit)",
+    description: "A slow, restorative yoga class to start the new year.",
+    url: "https://www.jphcommunity.org/programs-events", tags: ["come-alone"]
+  },
+  {
+    id: "jph-community-meditation-2027-01-11", title: "Community Meditation",
+    category: "meditation", start: "2027-01-11T19:00", end: "2027-01-11T20:00",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: 0, priceNote: "register ahead", host: "JPH at Ferry Hill (nonprofit)",
+    description: "A free evening community meditation. All are welcome.",
+    url: "https://www.jphcommunity.org/programs-events", tags: ["come-alone"]
+  },
+  {
+    id: "jph-open-art-studio-2027-01-13", title: "Open Art Studio",
+    category: "craft", start: "2027-01-13T11:30", end: "2027-01-13T12:45",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: 0, priceNote: "register ahead", host: "JPH at Ferry Hill (nonprofit)",
+    description: "A relaxed open art studio. Drop your worries and make something. A nonprofit wellness space.",
+    url: "https://www.jphcommunity.org/programs-events", tags: ["come-alone"]
+  },
+  {
+    id: "jph-art-of-becoming-2027-01-14", title: "The Art of Becoming: A Seasonal Guided Meditation",
+    category: "meditation", start: "2027-01-14T18:00", end: "2027-01-14T19:00",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: 0, priceNote: "register ahead", host: "JPH at Ferry Hill (nonprofit)",
+    description: "A guided meditation for the new season.",
+    url: "https://www.jphcommunity.org/programs-events", tags: ["come-alone"]
+  },
+  {
+    id: "jph-open-art-studio-2027-01-20", title: "Open Art Studio",
+    category: "craft", start: "2027-01-20T11:30", end: "2027-01-20T12:45",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: 0, priceNote: "register ahead", host: "JPH at Ferry Hill (nonprofit)",
+    description: "A relaxed open art studio. Drop your worries and make something. A nonprofit wellness space.",
+    url: "https://www.jphcommunity.org/programs-events", tags: ["come-alone"]
+  },
+  {
+    id: "jph-healing-through-art-2027-01-25", title: "Healing Through Art",
+    category: "craft", start: "2027-01-25T18:00", end: "2027-01-25T19:30",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: 0, priceNote: "register ahead", host: "JPH at Ferry Hill (nonprofit)",
+    description: "An evening of making art together, for calm and connection.",
+    url: "https://www.jphcommunity.org/programs-events", tags: ["come-alone"]
+  },
 ]);
