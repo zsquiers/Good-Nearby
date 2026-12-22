@@ -720,7 +720,7 @@
           ? `<a href="${escapeHtml(e.url)}" target="_blank" rel="noopener">Price: see the host's page ↗</a>`
           : priceLabel(e)}${e.priceNote ? ` <span>· ${escapeHtml(e.priceNote)}</span>` : ""}</p>
         ${e.soldOut ? '<p class="lead-note sold">Sold out</p>' : ""}
-        ${e.confidence === "strong" ? `<p class="lead-note">Announced by ${escapeHtml(e.announcedBy || "the performer")}, not yet on the venue's own calendar. Confirm before you go.</p>` : ""}
+        ${e.confidence === "strong" ? `<p class="lead-note">${e.sessions ? `Announced by ${escapeHtml(e.announcedBy || "the performer")}, not yet on the venue's own calendar.` : "Details come from recent listings, not the place's own website."} Confirm before you go.</p>` : ""}
         ${hostLine(e, place)}
         ${e.tags && e.tags.length ? `<p class="tags">${tagChips(e)}</p>` : ""}
         <p class="desc">${escapeHtml(e.description)}</p>
