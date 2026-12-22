@@ -20,7 +20,7 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "url": "https://thetavernfranklin.com/",
   "price": null,
   "priceNote": "Check with the venue",
-  "description": "Local acoustic and duo acts every Saturday night (Dec 26: Alex Fradkin · Jan 2: Freudian Slip Duo).",
+  "description": "Local acoustic and duo acts every Saturday night (Dec 26: Alex Fradkin · Jan 2: Freudian Slip Duo). The tavern's site says 8–11pm; Franklin Matters lists 7pm — check the time before you go.",
   "source": "Venue website"
  },
  {
