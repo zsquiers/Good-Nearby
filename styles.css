@@ -672,3 +672,8 @@ body[data-screen="start"] .backdrop { display: none !important; }
 .start .region, .start h1, .start .tagline { text-align: center; }
 #whereBox { margin-left: auto; margin-right: auto; }
 #whereBox .hint { text-align: center; }
+/* Tablets (iPad upright): center the column under the full-width hills */
+@media (min-width: 641px) and (max-width: 899px) {
+  .start-card { margin-left: auto; margin-right: auto; }
+  .landscape { margin-left: calc(50% - 50vw + 20px); }
+}
