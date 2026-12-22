@@ -680,3 +680,11 @@ body[data-screen="start"] .backdrop { display: none !important; }
 /* Confidence notes on cards (Dec 2026) */
 .lead-note { font-size: .9rem; color: #6b5a3e; background: #f6efe0; border-radius: 10px; padding: 6px 10px; margin: 6px 0; }
 .lead-note.sold { color: #8a2f2f; background: #f7e4e1; font-weight: 600; display: inline-block; }
+/* Every town we cover (Dec 2026) */
+.town-list { margin-top: 10px; font-size: .92rem; }
+.town-list summary { cursor: pointer; color: var(--clay); font-weight: 600; padding: 8px 0; min-height: 44px; display: flex; align-items: center; }
+.town-group { margin: 8px 0 12px; }
+.town-group-name { font-weight: 600; margin: 0 0 2px; }
+.town-group-name span { font-weight: 400; color: var(--ink-soft); }
+.town-group-list { margin: 0; color: var(--ink-soft); line-height: 1.6; }
+.town-group-note { margin: 6px 0 0; color: var(--ink-soft); font-style: italic; }
