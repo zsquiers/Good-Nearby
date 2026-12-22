@@ -127,6 +127,35 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     confidence: "strong", source: "Local food newsletter visit, Oct 2026",
     tags: ["come-alone"]
   },
+  // ---------- Donut shops (local favorites) ----------
+  {
+    id: "bakery-donut-express-medfield",
+    title: "Donut Express & Cakes",
+    category: "bakery",
+    schedule: "Early mornings — check hours before you go",
+    venue: "Donut Express & Cakes", address: "258 Main St", city: "Medfield, MA",
+    lat: 42.1937, lng: -71.2906,
+    price: null,
+    host: "Donut Express & Cakes",
+    description: "A local-favorite donut shop near the Shaw's plaza. Everything's made from scratch on site, and it's a nut-free bakery. Great donuts.",
+    url: "https://startpage.mapquest.com/us/massachusetts/donut-express-cakes-363011690",
+    confidence: "strong", source: "Directory listings + a first-hand local favorite",
+    tags: ["come-alone"]
+  },
+  {
+    id: "bakery-country-kitchen-donuts-millis",
+    title: "Country Kitchen Donuts",
+    category: "bakery",
+    schedule: "Mornings — check hours before you go",
+    venue: "Country Kitchen Donuts", address: "1140 Main St", city: "Millis, MA",
+    lat: 42.1629, lng: -71.3693,
+    price: null,
+    host: "Country Kitchen Donuts",
+    description: "An old-school Millis coffee-and-donuts stop, making fresh hand-cut donuts and muffins from scratch since 1969.",
+    url: "https://www.visitingnewengland.com/country-kitchen-donuts-millis-massachusetts.html",
+    confidence: "strong", source: "Local feature + directory listings",
+    tags: ["come-alone"]
+  },
   {
     id: "cafe-restoration-whitman",
     title: "Restoration Coffee",
