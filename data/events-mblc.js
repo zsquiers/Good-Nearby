@@ -2710,27 +2710,6 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   ]
  },
  {
-  "id": "mblc-311777735",
-  "title": "Fiber Arts Club",
-  "category": "craft",
-  "start": "2026-12-25T10:30",
-  "end": "2026-12-25T12:30",
-  "venue": "Elizabeth Taber Library",
-  "address": "8 Spring Street",
-  "city": "Marion, MA",
-  "lat": 41.703,
-  "lng": -70.7671,
-  "price": 0,
-  "host": "Elizabeth Taber Library",
-  "description": "Do you like knitting, needlepoint, embroidery, or crocheting?",
-  "url": "https://libraries.state.ma.us/event/311777735",
-  "source": "Library",
-  "tags": [
-   "free",
-   "come-alone"
-  ]
- },
- {
   "id": "mblc-311033652",
   "title": "Gale Free Knitting Group",
   "category": "craft",
@@ -2766,27 +2745,6 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "host": "Randall Library",
   "description": "Join us for the start of our monthly craft programs, IN-PERSON!",
   "url": "https://libraries.state.ma.us/event/310448434",
-  "source": "Library",
-  "tags": [
-   "free",
-   "come-alone"
-  ]
- },
- {
-  "id": "mblc-311966415",
-  "title": "Fiber Arts Club",
-  "category": "craft",
-  "start": "2027-01-01T10:30",
-  "end": "2027-01-01T12:30",
-  "venue": "Elizabeth Taber Library",
-  "address": "8 Spring Street",
-  "city": "Marion, MA",
-  "lat": 41.703,
-  "lng": -70.7671,
-  "price": 0,
-  "host": "Elizabeth Taber Library",
-  "description": "Do you like knitting, needlepoint, embroidery, or crocheting?",
-  "url": "https://libraries.state.ma.us/event/311966415",
   "source": "Library",
   "tags": [
    "free",
