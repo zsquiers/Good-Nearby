@@ -3,6 +3,7 @@
 // or an eclectic, lived-in coffeehouse feel. Each was checked on its own site or a recent reliable
 // listing; "confidence" says which. Places found CLOSED (Dedham Square Coffeehouse, Rhapsody's,
 // The Coffee Perch, The Common Cafe) are deliberately left out.
+// Cafés must be cute inside, not just a plain coffee house — Coffee Haven removed for that reason.
 window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   // ---------- Cozy shops ----------
   {
@@ -113,18 +114,17 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     tags: []
   },
   {
-    id: "cafe-coffee-haven-holliston",
-    title: "Coffee Haven",
+    id: "cafe-coffee-bar-bellingham",
+    title: "The Coffee Bar",
     category: "cafe",
-    schedule: "Mon–Fri 6:30–5 · Sat–Sun 7–3 (check before you go)",
-    venue: "Coffee Haven", address: "76 Railroad St, Suite 2", city: "Holliston, MA",
-    lat: 42.2008, lng: -71.4247,
+    schedule: "Check hours before you go",
+    venue: "The Coffee Bar (Coffee Bar on the Common)", address: "1 Mechanic St", city: "Bellingham, MA",
+    lat: 42.0869, lng: -71.4751,
     price: null,
-    host: "Coffee Haven by Blue Moon Bagel Cafe",
-    description: "A cozy neighborhood coffee spot with extra seating and a patio, voted Best Coffee in Holliston by readers in 2024. Bagels and pastries from Blue Moon.",
-    url: "https://order.online/store/-26088376/",
-    phone: "(508) 893-8075",
-    confidence: "strong", source: "Directory listings (2024 readers' poll)",
+    host: "The Coffee Bar",
+    description: "A cute, inviting little coffee shop in Bellingham Center with a fresh flower on every table and goods from local makers. Flavored-bean coffees, açaí bowls and stuffed croissants.",
+    url: "https://www.franklyfoodinfranklin.com/p/picture-it-bellingham-2026-the-coffee",
+    confidence: "strong", source: "Local food newsletter visit, Oct 2026",
     tags: ["come-alone"]
   },
   {
