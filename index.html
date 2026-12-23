@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=145" />
+  <link rel="stylesheet" href="styles.css?v=146" />
 </head>
 <body>
   <div class="backdrop" aria-hidden="true"></div>
@@ -115,11 +115,13 @@
     <section class="screen start" id="screenBrowse" hidden aria-labelledby="browseTitle">
       <div class="start-card">
         <a href="#/" class="quiet-link back-top">← Back</a>
-        <h2 class="browse-title" id="browseTitle" tabindex="-1">Browse by area &amp; day</h2>
+        <h2 class="browse-title" id="browseTitle" tabindex="-1">Browse by town or area</h2>
 
-        <h3 class="ask"><span class="step">1</span> Pick your area</h3>
+        <h3 class="ask"><span class="step">1</span> Pick your town</h3>
+        <div class="town-pick" id="townPick"></div>
+
+        <h3 class="ask ask-or">Or tap your area</h3>
         <div class="areas" id="areaList"></div>
-        <details class="town-list" id="townList"></details>
 
         <h3 class="ask"><span class="step">2</span> Pick a day</h3>
         <p class="hint-static" id="dayHint">The number shows how many good things are on that day.</p>
@@ -157,6 +159,7 @@
       <div class="day-card">
         <h2 id="townTitle" tabindex="-1">Good near you</h2>
         <p class="near-line" id="townLede"></p>
+        <div id="townDrive"></div>
         <p><button type="button" class="btn btn-soft" id="townShare">💬 Send this page to someone</button></p>
         <div id="townPageList" aria-live="polite"></div>
       </div>
@@ -417,31 +420,31 @@
     <p class="fine">We don't run these events, and details can change, so check with the host before you go. Listings are for information only and aren't medical advice.</p>
   </footer>
 
-  <script src="data/events.js?v=145"></script>
-  <script src="data/events-eventbrite.js?v=145"></script>
-  <script src="data/events-move-shops.js?v=145"></script>
-  <script src="data/events-venues.js?v=145"></script>
-  <script src="data/events-cafes.js?v=145"></script>
-  <script src="data/events-libraries.js?v=145"></script>
-  <script src="data/events-herbal.js?v=145"></script>
-  <script src="data/events-meditation.js?v=145"></script>
-  <script src="data/events-calendars.js?v=145"></script>
-  <script src="data/events-meetup.js?v=145"></script>
-  <script src="data/events-trails.js?v=145"></script>
-  <script src="data/events-hosts.js?v=145"></script>
-  <script src="data/events-comedy.js?v=145"></script>
-  <script src="data/events-music.js?v=145"></script>
-  <script src="data/events-trivia.js?v=145"></script>
-  <script src="data/events-mblc.js?v=145"></script>
-  <script src="data/events-trivia-more.js?v=145"></script>
-  <script src="data/events-social.js?v=145"></script>
-  <script src="data/events-local-stage.js?v=145"></script>
-  <script src="data/events-local-stage-2.js?v=145"></script>
-  <script src="data/places-cozy.js?v=145"></script>
-  <script src="data/collections.js?v=145"></script>
-  <script src="data/towns.js?v=145"></script>
-  <script src="data/zips.js?v=145"></script>
-  <script src="app.js?v=145"></script>
+  <script src="data/events.js?v=146"></script>
+  <script src="data/events-eventbrite.js?v=146"></script>
+  <script src="data/events-move-shops.js?v=146"></script>
+  <script src="data/events-venues.js?v=146"></script>
+  <script src="data/events-cafes.js?v=146"></script>
+  <script src="data/events-libraries.js?v=146"></script>
+  <script src="data/events-herbal.js?v=146"></script>
+  <script src="data/events-meditation.js?v=146"></script>
+  <script src="data/events-calendars.js?v=146"></script>
+  <script src="data/events-meetup.js?v=146"></script>
+  <script src="data/events-trails.js?v=146"></script>
+  <script src="data/events-hosts.js?v=146"></script>
+  <script src="data/events-comedy.js?v=146"></script>
+  <script src="data/events-music.js?v=146"></script>
+  <script src="data/events-trivia.js?v=146"></script>
+  <script src="data/events-mblc.js?v=146"></script>
+  <script src="data/events-trivia-more.js?v=146"></script>
+  <script src="data/events-social.js?v=146"></script>
+  <script src="data/events-local-stage.js?v=146"></script>
+  <script src="data/events-local-stage-2.js?v=146"></script>
+  <script src="data/places-cozy.js?v=146"></script>
+  <script src="data/collections.js?v=146"></script>
+  <script src="data/towns.js?v=146"></script>
+  <script src="data/zips.js?v=146"></script>
+  <script src="app.js?v=146"></script>
   <!-- Visitor counts: GoatCounter (goodnearby.goatcounter.com). No cookies, no personal data; it only counts which
        screens are viewed and which host links are tapped. Saved lists and positions are trimmed from the paths. -->
   <script>

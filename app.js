@@ -414,7 +414,14 @@
   // Rough drive time from straight-line miles (winding roads, highways for longer trips, a few minutes to park).
   const driveMin = (e) => Math.round(distanceMiles(origin, e) * 1.7 + 4);
   // With a town set, the feelings show what's within about 30 minutes; farther things wait behind a button.
-  const NEAR_MIN = 30;
+  // How far someone will drive (minutes): 15, 30, 45 or 60 — chosen on the page, remembered on this device.
+  const DRIVE_CHOICES = [15, 30, 45, 60];
+  let NEAR_MIN = DRIVE_CHOICES.includes(load("goodNearby.maxMin", 30)) ? load("goodNearby.maxMin", 30) : 30;
+  const driveLabel = () => (NEAR_MIN === 60 ? "1 hour" : `${NEAR_MIN} minutes`);
+  const driveChoice = () => `<div class="drive-choice" role="group" aria-label="How far will you drive?">
+      <span class="drive-q">How far will you drive?</span>
+      ${DRIVE_CHOICES.map((m) => `<button type="button" class="chip${m === NEAR_MIN ? " on" : ""}" data-maxmin="${m}" aria-pressed="${m === NEAR_MIN}">${m === 60 ? "1 hr" : `${m} min`}</button>`).join("")}
+    </div>`;
   const isNear = (e) => !origin || e.lat == null || driveMin(e) <= NEAR_MIN;
   const milesText = (e) => {
     if (!origin || e.lat == null) return "";
@@ -645,7 +652,7 @@
     const n = $("nearNote");
     const on = Boolean(origin) && (state.farther.length > 0 || state.deck.some((id) => byId.get(id).lat != null)) && state.mood !== "saved" && state.mood !== "weekend";
     n.hidden = !on;
-    if (on) n.innerHTML = `📍 ${state.showFar ? "Near" : "Within 30 minutes of"} <strong>${nearPlace()}</strong>${state.showFar ? ", plus farther away" : ""} · <a href="#/" class="inline-link">change</a>`;
+    if (on) n.innerHTML = `📍 ${state.showFar ? "Near" : `Within ${driveLabel()} of`} <strong>${nearPlace()}</strong>${state.showFar ? ", plus farther away" : ""} · <a href="#/" class="inline-link">change</a>`;
   }
 
   function renderPickList(focusTitle) {
@@ -687,7 +694,7 @@
         <div class="pick-body done">
           <p class="done-mark" aria-hidden="true">🌿</p>
           <h2 id="pickTitle" tabindex="-1">${state.farther.length
-            ? (total ? `That's everything within 30 minutes.` : `Nothing within 30 minutes of ${nearPlace()} just yet.`)
+            ? (total ? `That's everything within ${driveLabel()}.` : `Nothing within ${driveLabel()} of ${nearPlace()} just yet.`)
             : total ? "That's everything for now." : "Nothing here just yet."}</h2>
           <p class="lede">${state.farther.length
             ? `There ${state.farther.length === 1 ? "is 1 more" : `are ${state.farther.length} more`} a bit farther away, if you're up for a drive.`
@@ -815,7 +822,8 @@
       return st ? "Closed now" : "Check hours";
     };
     $("townTitle").textContent = `Good near ${t.name}`;
-    $("townLede").innerHTML = `Everything within about a 30-minute drive. Times are rough estimates from ${escapeHtml(t.name)}, without traffic. · <a href="#/browse" class="inline-link">pick another town</a>`;
+    $("townLede").innerHTML = `Everything within about ${driveLabel()} of ${escapeHtml(t.name)}. Drive times are rough estimates, without traffic. · <a href="#/browse" class="inline-link">pick another town</a>`;
+    $("townDrive").innerHTML = driveChoice();
     const total = tonight.length + weekend.length + soon.length + wander.length;
     $("townPageList").innerHTML = (total ? "" : `<div class="nothing"><p class="nothing-title">Nothing listed near ${escapeHtml(t.name)} yet — we're growing.</p></div>`) +
       section("tTonight", now.getHours() >= 21 ? "Still going tonight" : "Tonight", "", tonight.sort(bySoon), 6, (x) => row(x.e, x.e.allDay ? "All day" : shortTime(x.s.start))) +
@@ -840,6 +848,7 @@
   document.addEventListener("input", (ev) => {
     if (ev.target.id !== "townFind") return;
     const q = ev.target.value.trim().toLowerCase();
+    if (q) $("townList").open = true;
     let shown = 0;
     document.querySelectorAll(".town-btn").forEach((b) => { const ok = !q || b.dataset.town.toLowerCase().includes(q); b.hidden = !ok; if (ok) shown++; });
     $("townNone").hidden = shown > 0;
@@ -861,30 +870,32 @@
           : `${escapeHtml(names.join(", "))}${more > 0 ? ` + ${more} more` : ""}`}</span>
       </button>`;
     }).join("");
-    // Or tap your town (A–Z): sets "near you" to that town and picks its area.
+    // Pick your town: type it, or open the A–Z list. Tapping one opens "Good near [town]".
     const towns = [...new Map(allTowns.map((t) => [t.name, t])).values()].sort((x, y) => x.name.localeCompare(y.name));
-    const openNow = $("townList").open;
     const typed = ($("townFind") && $("townFind").value) || "";
-    // How many good things are within about a 30-minute drive of each town (upcoming events + places).
+    // How many good things are within the chosen drive of each town (upcoming events + places).
     if (!townCounts) {
       const live = events.filter((e) => e.lat != null && (!e.sessions || e.sessions.some((x) => x.end > now)));
       townCounts = new Map(towns.map((t) => [t.name, live.filter((e) => distanceMiles(t, e) * 1.7 + 4 <= NEAR_MIN).length]));
     }
-    $("townList").innerHTML = `<summary>Or tap your town (A–Z)</summary>
+    const q = typed.trim().toLowerCase();
+    $("townPick").innerHTML = `
       <label class="visually-hidden" for="townFind">Type your town</label>
-      <input id="townFind" class="town-find" placeholder="Type your town…" autocomplete="off" value="${escapeHtml(typed)}">
-      <p class="town-find-hint">The number is how many good things are within about 30 minutes.</p>
-      <div class="town-grid">${towns.map((t) => {
-        const on = origin && origin.name === t.name;
-        const hide = typed && !t.name.toLowerCase().includes(typed.trim().toLowerCase());
-        return `<button type="button" class="town-btn${on ? " on" : ""}" data-town="${escapeHtml(t.name)}" aria-pressed="${!!on}"${hide ? " hidden" : ""}><span>${escapeHtml(t.name)}</span><span class="town-n">${townCounts.get(t.name)}</span></button>`;
-      }).join("")}</div>
-      <p class="town-none" id="townNone" hidden>No match — try a nearby town, or type your ZIP on the home page.</p>
-      <p class="town-group-note">Not on the list? Pick the closest town — things within about a 30-minute drive show up too.</p>`;
-    $("townList").open = openNow || !!(origin && towns.some((t) => t.name === origin.name));
+      <input id="townFind" class="town-find" placeholder="📍 Type your town…" autocomplete="off" value="${escapeHtml(typed)}">
+      <details class="town-list" id="townList"${q ? " open" : ""}>
+        <summary>Or see all ${towns.length} towns, A–Z</summary>
+        <p class="town-find-hint">The number is how many good things are within about ${driveLabel()}.</p>
+        <div class="town-grid">${towns.map((t) => {
+          const on = origin && origin.name === t.name;
+          const hide = q && !t.name.toLowerCase().includes(q);
+          return `<button type="button" class="town-btn${on ? " on" : ""}" data-town="${escapeHtml(t.name)}" aria-pressed="${!!on}"${hide ? " hidden" : ""}><span>${escapeHtml(t.name)}</span><span class="town-n">${townCounts.get(t.name)}</span></button>`;
+        }).join("")}</div>
+        <p class="town-none" id="townNone" hidden>No match — try a nearby town, or type your ZIP on the home page.</p>
+        <p class="town-group-note">Not on the list? Pick the closest town — things within about ${driveLabel()} show up too.</p>
+      </details>`;
 
     if (!browseArea) {
-      $("dayHint").textContent = "Pick an area first, then the days will appear here.";
+      $("dayHint").textContent = "Tap an area above, then the days will appear here.";
       $("dayGrid").innerHTML = "";
       $("otherDate").closest(".other-day").hidden = true;
       return;
@@ -1475,6 +1486,16 @@
     }
     const pickOpen = ev.target.closest("[data-pickopen]");
     if (pickOpen) { showList = false; goTo(Number(pickOpen.dataset.pickopen)); window.scrollTo(0, 0); return; }
+    const maxBtn = ev.target.closest("[data-maxmin]");
+    if (maxBtn) {
+      NEAR_MIN = Number(maxBtn.dataset.maxmin);
+      store("goodNearby.maxMin", NEAR_MIN);
+      townCounts = null; state.deck = [];
+      const y = window.scrollY;
+      if (screens.start && !screens.start.hidden) { renderWhere(); fillAreaPicks(); } else route();
+      window.scrollTo(0, y);
+      return;
+    }
     const townBtn = ev.target.closest("[data-town]");
     if (townBtn) {
       const t = townByName(townBtn.dataset.town);
@@ -1758,8 +1779,8 @@
   function renderWhere(note) {
     const box = $("whereBox");
     if (origin) {
-      box.innerHTML = `<p class="where-set">📍 Near <strong>${escapeHtml(origin.name || "you")}</strong> · within 30 minutes
-        <button type="button" class="inline-link" id="whereChange">change</button></p>${
+      box.innerHTML = `<p class="where-set">📍 Near <strong>${escapeHtml(origin.name || "you")}</strong> · within ${driveLabel()}
+        <button type="button" class="inline-link" id="whereChange">change</button></p>${driveChoice()}${
         allTowns.every((t) => distanceMiles(origin, t) * 1.7 + 4 > NEAR_MIN)
           ? `<p class="hint">We don't reach your area yet. Good Nearby covers Franklin, MetroWest, Boston and the South Shore for now, and we're growing. You'll see the closest things we have.</p>` : ""}`;
       return;
