@@ -767,6 +767,19 @@
   }
 
   // ---------- browse by area & day ----------
+  let townCounts = null;
+  document.addEventListener("input", (ev) => {
+    if (ev.target.id !== "townFind") return;
+    const q = ev.target.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll(".town-btn").forEach((b) => { const ok = !q || b.dataset.town.toLowerCase().includes(q); b.hidden = !ok; if (ok) shown++; });
+    $("townNone").hidden = shown > 0;
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.target.id !== "townFind" || ev.key !== "Enter") return;
+    const first = [...document.querySelectorAll(".town-btn")].find((b) => !b.hidden);
+    if (first) { ev.preventDefault(); first.click(); }
+  });
   function renderBrowse() {
     $("areaList").innerHTML = AREAS.map((a) => {
       const names = AREA_PREVIEW[a.id] || a.towns.slice(0, 8).map((t) => t.name);
@@ -779,13 +792,27 @@
           : `${escapeHtml(names.join(", "))}${more > 0 ? ` + ${more} more` : ""}`}</span>
       </button>`;
     }).join("");
-    if (!$("townList").dataset.filled) {
-      $("townList").innerHTML = `<summary>See every town we cover</summary>` + AREAS.filter((a) => a.towns.length).map((a) =>
-        `<div class="town-group"><p class="town-group-name">${escapeHtml(a.area)} <span>(${a.towns.length})</span></p>
-         <p class="town-group-list">${escapeHtml(a.towns.map((t) => t.name).sort((x, y) => x.localeCompare(y)).join(" · "))}</p></div>`).join("") +
-        `<p class="town-group-note">Not on the list? Things within about a 30-minute drive of a listed town still show up under that area.</p>`;
-      $("townList").dataset.filled = "1";
+    // Or tap your town (A–Z): sets "near you" to that town and picks its area.
+    const towns = [...new Map(allTowns.map((t) => [t.name, t])).values()].sort((x, y) => x.name.localeCompare(y.name));
+    const openNow = $("townList").open;
+    const typed = ($("townFind") && $("townFind").value) || "";
+    // How many good things are within about a 30-minute drive of each town (upcoming events + places).
+    if (!townCounts) {
+      const live = events.filter((e) => e.lat != null && (!e.sessions || e.sessions.some((x) => x.end > now)));
+      townCounts = new Map(towns.map((t) => [t.name, live.filter((e) => distanceMiles(t, e) * 1.7 + 4 <= NEAR_MIN).length]));
     }
+    $("townList").innerHTML = `<summary>Or tap your town (A–Z)</summary>
+      <label class="visually-hidden" for="townFind">Type your town</label>
+      <input id="townFind" class="town-find" placeholder="Type your town…" autocomplete="off" value="${escapeHtml(typed)}">
+      <p class="town-find-hint">The number is how many good things are within about 30 minutes.</p>
+      <div class="town-grid">${towns.map((t) => {
+        const on = origin && origin.name === t.name;
+        const hide = typed && !t.name.toLowerCase().includes(typed.trim().toLowerCase());
+        return `<button type="button" class="town-btn${on ? " on" : ""}" data-town="${escapeHtml(t.name)}" aria-pressed="${!!on}"${hide ? " hidden" : ""}><span>${escapeHtml(t.name)}</span><span class="town-n">${townCounts.get(t.name)}</span></button>`;
+      }).join("")}</div>
+      <p class="town-none" id="townNone" hidden>No match — try a nearby town, or type your ZIP on the home page.</p>
+      <p class="town-group-note">Not on the list? Pick the closest town — things within about a 30-minute drive show up too.</p>`;
+    $("townList").open = openNow || !!(origin && towns.some((t) => t.name === origin.name));
 
     if (!browseArea) {
       $("dayHint").textContent = "Pick an area first, then the days will appear here.";
@@ -793,7 +820,7 @@
       $("otherDate").closest(".other-day").hidden = true;
       return;
     }
-    $("dayHint").textContent = `The number shows how many good things are on in ${areaById.get(browseArea).area === "Everywhere" ? "the whole region" : areaById.get(browseArea).area}.`;
+    $("dayHint").textContent = `${origin && origin.name ? `Near ${origin.name}. ` : ""}The number shows how many good things are on in ${areaById.get(browseArea).area === "Everywhere" ? "the whole region" : areaById.get(browseArea).area}.`;
     $("otherDate").closest(".other-day").hidden = false;
     const today = startOfDay(now);
     const cells = [];
@@ -823,7 +850,8 @@
     const w = dayWord(day);
     // "December\u00a06": the date never breaks apart
     $("dayTitle").textContent = (w === "Today" || w === "Tomorrow" ? `${w} · ${longFmt.format(day)}` : longFmt.format(day)).replace(/ (\d+)$/, "\u00a0$1");
-    $("dayArea").innerHTML = `In <strong>${escapeHtml(a.area)}</strong> · <a href="#/browse" class="inline-link">change</a>`;
+    $("dayArea").innerHTML = `In <strong>${escapeHtml(a.area)}</strong> · <a href="#/browse" class="inline-link">change</a>${origin && origin.name
+      ? `<span class="drive-from">Drive times are rough estimates from ${escapeHtml(origin.name)}, without traffic.</span>` : ""}`;
     document.querySelector('[data-shift="-1"]').disabled = day <= startOfDay(now);
 
     const list = eventsOn(areaId, day);
@@ -1368,6 +1396,16 @@
     }
     const pickOpen = ev.target.closest("[data-pickopen]");
     if (pickOpen) { showList = false; goTo(Number(pickOpen.dataset.pickopen)); window.scrollTo(0, 0); return; }
+    const townBtn = ev.target.closest("[data-town]");
+    if (townBtn) {
+      const t = townByName(townBtn.dataset.town);
+      if (t) {
+        setOrigin({ lat: t.lat, lng: t.lng, name: t.name });
+        renderBrowse();
+        $("dayGrid").scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+      }
+      return;
+    }
     const area = ev.target.closest("[data-area]");
     if (area) {
       browseArea = area.dataset.area;
