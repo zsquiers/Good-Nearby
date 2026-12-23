@@ -700,3 +700,18 @@ body[data-screen="start"] .backdrop { display: none !important; }
 .town-group-list { margin: 0; color: var(--ink-soft); line-height: 1.6; }
 .town-group-note { margin: 6px 0 0; color: var(--ink-soft); font-style: italic; }
 .drive-from { display: block; font-size: .85rem; color: var(--ink-soft); margin-top: 4px; }
+/* Good near [town] page (Dec 2026) */
+.townview .town-note { font-size: .88rem; color: var(--ink-soft); margin: -4px 0 8px; }
+.townview .row { text-decoration: none; color: inherit; }
+.townview .row-time.small { line-height: 1.3; }
+.town-more summary { cursor: pointer; color: var(--clay); font-weight: 600; padding: 10px 0; min-height: 44px; }
+.townview #townTitle { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; margin-bottom: 8px; }
+/* How far will you drive? (Dec 2026) */
+.drive-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 10px 0 2px; }
+.drive-choice .drive-q { font-size: .9rem; color: var(--ink-soft); margin-right: 4px; }
+.drive-choice .chip { min-height: 44px; }
+.start .drive-choice { justify-content: center; }
+.ask.ask-or { margin-top: 30px; }
+.town-pick .town-find { max-width: 420px; display: block; }
+.start .town-pick { text-align: left; }
+@media (max-width: 559px) { .drive-choice .drive-q { flex-basis: 100%; margin: 0; } .drive-choice { gap: 0 18px; } .start .drive-choice .drive-q { text-align: center; } }
