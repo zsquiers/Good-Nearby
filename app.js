@@ -223,6 +223,13 @@
   // ---------- areas (for "Browse by area & day") ----------
   const AREAS = [...(window.GOOD_NEARBY_TOWNS || []), { id: "all", area: "Everywhere", towns: [] }];
   const areaById = new Map(AREAS.map((a) => [a.id, a]));
+  // The towns people know best in each area, shown on the "Pick your area" buttons.
+  const AREA_PREVIEW = {
+    "franklin-area": ["Franklin", "Medway", "Millis", "Bellingham", "Norfolk", "Wrentham", "Plainville", "Walpole", "Medfield", "Foxborough", "Mansfield", "Milford", "Attleboro", "Norwood"],
+    "metrowest": ["Framingham", "Natick", "Holliston", "Hopkinton", "Ashland", "Sherborn", "Wellesley", "Needham", "Sudbury", "Marlborough", "Waltham", "Newton", "Concord"],
+    "boston-area": ["Boston & its neighborhoods", "Cambridge", "Somerville", "Brookline", "Dedham", "Watertown", "Arlington", "Medford", "Malden"],
+    "south-shore": ["Quincy", "Braintree", "Weymouth", "Hingham", "Scituate", "Marshfield", "Plymouth", "Brockton", "Bridgewater", "Taunton", "Raynham", "Berkley", "Dighton", "Fall River"],
+  };
   const allTowns = AREAS.flatMap((a) => a.towns.map((t) => ({ ...t, areaId: a.id })));
   // A town by name or one of its other spellings ("North Attleboro"), ignoring case.
   const townByName = (name) => {
@@ -762,12 +769,23 @@
   // ---------- browse by area & day ----------
   function renderBrowse() {
     $("areaList").innerHTML = AREAS.map((a) => {
-      const sample = a.towns.slice(0, 4).map((t) => t.name).join(", ");
+      const names = AREA_PREVIEW[a.id] || a.towns.slice(0, 8).map((t) => t.name);
+      const hoods = new Set(["Allston", "Jamaica Plain", "Dorchester", "Brighton", "Roslindale", "West Roxbury", "Hyde Park", "Roxbury", "South Boston", "East Boston", "Charlestown", "Mattapan", "Back Bay", "South End", "North End", "Fenway", "Seaport"]);
+      const more = a.towns.filter((t) => !names.includes(t.name) && t.name !== "Boston" && !(a.id === "boston-area" && hoods.has(t.name))).length;
       return `<button type="button" class="area${a.id === browseArea ? " on" : ""}" data-area="${a.id}" aria-pressed="${a.id === browseArea}">
         <span class="area-name">${escapeHtml(a.area)}</span>
-        <span class="area-towns">${a.id === "all" ? "All of Greater Boston" : `${escapeHtml(sample)}…`}</span>
+        <span class="area-towns">${a.id === "all"
+          ? `All four areas together: ${allTowns.length} towns &amp; Boston neighborhoods`
+          : `${escapeHtml(names.join(", "))}${more > 0 ? ` + ${more} more` : ""}`}</span>
       </button>`;
     }).join("");
+    if (!$("townList").dataset.filled) {
+      $("townList").innerHTML = `<summary>See every town we cover</summary>` + AREAS.filter((a) => a.towns.length).map((a) =>
+        `<div class="town-group"><p class="town-group-name">${escapeHtml(a.area)} <span>(${a.towns.length})</span></p>
+         <p class="town-group-list">${escapeHtml(a.towns.map((t) => t.name).sort((x, y) => x.localeCompare(y)).join(" · "))}</p></div>`).join("") +
+        `<p class="town-group-note">Not on the list? Things within about a 30-minute drive of a listed town still show up under that area.</p>`;
+      $("townList").dataset.filled = "1";
+    }
 
     if (!browseArea) {
       $("dayHint").textContent = "Pick an area first, then the days will appear here.";
