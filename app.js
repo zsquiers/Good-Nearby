@@ -50,8 +50,8 @@
     acupuncture:{ label: "Acupuncture",        photo: "1544161515-4ab6ce6db874" },
     salt:       { label: "Salt cave",          photo: "https://images.pexels.com/photos/2624400/pexels-photo-2624400.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     run:        { label: "Community run",      photo: "https://images.pexels.com/photos/8381747/pexels-photo-8381747.jpeg?auto=compress&cs=tinysrgb&w=1100" },
-    walk:       { label: "Walk",               photo: "https://images.pexels.com/photos/6960/pexels-photo-6960.jpeg?auto=compress&cs=tinysrgb&w=1100" },
-    trail:      { label: "Trail & path",       photo: "https://images.pexels.com/photos/6960/pexels-photo-6960.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    walk:       { label: "Walk",               photo: "1441974231531-c6227db76b6e" },
+    trail:      { label: "Trail & path",       photo: "1441974231531-c6227db76b6e" },
     hike:       { label: "Hike",               photo: "https://images.pexels.com/photos/19141785/pexels-photo-19141785.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     movement:   { label: "Movement & dance",   photo: "https://images.pexels.com/photos/36715608/pexels-photo-36715608.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     shop:       { label: "Holistic shop",      photo: "https://images.pexels.com/photos/3610753/pexels-photo-3610753.jpeg?auto=compress&cs=tinysrgb&w=1100" },
@@ -844,18 +844,29 @@
     } catch (_) { /* closed the share sheet */ }
   });
 
+  const zipTown = (q) => {
+    if (!/^\d{5}$/.test(q)) return null;
+    const z = (window.GOOD_NEARBY_ZIPS || {})[q];
+    if (!z) return null;
+    const pt = { lat: z[0], lng: z[1] };
+    const t = (z[2] && townByName(z[2])) || allTowns.reduce((b, x) => (distanceMiles(pt, x) < distanceMiles(pt, b) ? x : b), allTowns[0]);
+    return t ? { name: t.name, label: z[2] || t.name } : null;
+  };
   let townCounts = null;
   document.addEventListener("input", (ev) => {
     if (ev.target.id !== "townFind") return;
     const q = ev.target.value.trim().toLowerCase();
-    if (q) $("townList").open = true;
+    const zt = zipTown(q);
+    $("townZip").innerHTML = zt ? `<button type="button" class="btn btn-dark town-zip-btn" data-town="${escapeHtml(zt.name)}">📍 ${escapeHtml(q)} is ${escapeHtml(zt.label)} → See what's good near ${escapeHtml(zt.name)}</button>` : "";
+    if (/^\d{5}$/.test(q) && !zt) $("townZip").innerHTML = `<p class="town-none">We don't know that ZIP yet — try your town's name instead.</p>`;
+    if (q && !/^\d+$/.test(q)) $("townList").open = true;
     let shown = 0;
-    document.querySelectorAll(".town-btn").forEach((b) => { const ok = !q || b.dataset.town.toLowerCase().includes(q); b.hidden = !ok; if (ok) shown++; });
-    $("townNone").hidden = shown > 0;
+    document.querySelectorAll(".town-btn").forEach((b) => { const ok = !q || /^\d+$/.test(q) || b.dataset.town.toLowerCase().includes(q); b.hidden = !ok; if (ok) shown++; });
+    $("townNone").hidden = shown > 0 || /^\d+$/.test(q);
   });
   document.addEventListener("keydown", (ev) => {
     if (ev.target.id !== "townFind" || ev.key !== "Enter") return;
-    const first = [...document.querySelectorAll(".town-btn")].find((b) => !b.hidden);
+    const first = document.querySelector(".town-zip-btn") || [...document.querySelectorAll(".town-btn")].find((b) => !b.hidden);
     if (first) { ev.preventDefault(); first.click(); }
   });
   function renderBrowse() {
@@ -880,8 +891,9 @@
     }
     const q = typed.trim().toLowerCase();
     $("townPick").innerHTML = `
-      <label class="visually-hidden" for="townFind">Type your town</label>
-      <input id="townFind" class="town-find" placeholder="📍 Type your town…" autocomplete="off" value="${escapeHtml(typed)}">
+      <label class="visually-hidden" for="townFind">Type your town or ZIP</label>
+      <input id="townFind" class="town-find" placeholder="📍 Type your town or ZIP…" autocomplete="off" inputmode="search" value="${escapeHtml(typed)}">
+      <div id="townZip"></div>
       <details class="town-list" id="townList"${q ? " open" : ""}>
         <summary>Or see all ${towns.length} towns, A–Z</summary>
         <p class="town-find-hint">The number is how many good things are within about ${driveLabel()}.</p>
@@ -890,7 +902,7 @@
           const hide = q && !t.name.toLowerCase().includes(q);
           return `<button type="button" class="town-btn${on ? " on" : ""}" data-town="${escapeHtml(t.name)}" aria-pressed="${!!on}"${hide ? " hidden" : ""}><span>${escapeHtml(t.name)}</span><span class="town-n">${townCounts.get(t.name)}</span></button>`;
         }).join("")}</div>
-        <p class="town-none" id="townNone" hidden>No match — try a nearby town, or type your ZIP on the home page.</p>
+        <p class="town-none" id="townNone" hidden>No match — try a nearby town or your ZIP code.</p>
         <p class="town-group-note">Not on the list? Pick the closest town — things within about ${driveLabel()} show up too.</p>
       </details>`;
 
