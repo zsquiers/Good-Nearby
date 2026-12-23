@@ -715,3 +715,20 @@ body[data-screen="start"] .backdrop { display: none !important; }
 .town-pick .town-find { max-width: 420px; display: block; }
 .start .town-pick { text-align: left; }
 @media (max-width: 559px) { .drive-choice .drive-q { flex-basis: 100%; margin: 0; } .drive-choice { gap: 0 18px; } .start .drive-choice .drive-q { text-align: center; } }
+/* Topics: "Looking for something specific?" (Dec 2026) */
+.topic-pick { margin: 18px auto 0; max-width: 640px; text-align: center; }
+.topic-pick summary { cursor: pointer; color: var(--clay); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; list-style: none; }
+.topic-pick summary::-webkit-details-marker { display: none; }
+.topic-pick summary::after { content: " ›"; margin-left: 4px; transition: transform .2s; }
+.topic-pick[open] summary::after { transform: rotate(90deg); }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 4px; }
+.topic-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 500; font-size: .95rem; text-decoration: none; }
+.topic-chip:hover { border-color: var(--clay); color: var(--clay); }
+.topic-chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.townview .topic-chips { justify-content: flex-start; margin: 14px 0 6px; }
+.topic-chips.small .topic-chip { min-height: 36px; font-size: .9rem; padding: 4px 12px; }
+@media (max-width: 699px) {
+  .townview .topic-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; -webkit-overflow-scrolling: touch; }
+  .townview .topic-chips::-webkit-scrollbar { display: none; }
+  .townview .topic-chip { flex: none; }
+}

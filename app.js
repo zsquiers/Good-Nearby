@@ -777,10 +777,43 @@
   // ---------- "Good near [town]": one calm page per town ----------
   const townSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const townBySlug = (slug) => allTowns.find((t) => townSlug(t.name) === slug);
-  function renderTown(t) {
-    const mins = (e) => Math.round(distanceMiles(t, e) * 1.7 + 4);
-    const near = (e) => e.lat != null && mins(e) <= NEAR_MIN;
-    const minsText = (e) => { const m = mins(e); return m < 6 ? "right in town" : `~${m} min`; };
+  // Topics: a one-tap shortcut for people who already know what they want.
+  const TOPICS = [
+    { id: "music", label: "Live music", cats: ["music"] },
+    { id: "trivia", label: "Trivia & game nights", cats: ["trivia"] },
+    { id: "karaoke", label: "Karaoke", cats: ["karaoke"] },
+    { id: "comedy", label: "Comedy", cats: ["comedy"] },
+    { id: "yoga", label: "Yoga", cats: ["yoga"] },
+    { id: "calm", label: "Meditation & sound baths", cats: ["meditation", "sound", "breathwork"] },
+    { id: "crafts", label: "Creative classes", cats: ["craft", "herbal"] },
+    { id: "books", label: "Book groups", cats: ["book"] },
+    { id: "cafes", label: "Cozy cafés & bakeries", cats: ["cafe", "bakery"] },
+    { id: "shops", label: "Little shops", cats: ["shop"] },
+    { id: "trails", label: "Trails & walks", cats: ["trail", "walk", "hike"] },
+  ];
+  const topicById = new Map(TOPICS.map((x) => [x.id, x]));
+  const liveNow = (e) => !e.sessions || e.sessions.some((x) => x.end > now);
+  // Where a topic link should go: your town's page if we know it, otherwise the topic on its own.
+  const topicHref = (id) => {
+    const home = origin && origin.name && townByName(origin.name);
+    return home ? `#/town/${townSlug(home.name)}/${id}` : `#/topic/${id}`;
+  };
+  function renderTopicPick() {
+    const box = $("topicPick");
+    if (!box) return;
+    const open = box.open;
+    const have = TOPICS.filter((x) => events.some((e) => x.cats.includes(e.category) && liveNow(e)));
+    box.innerHTML = `<summary>Looking for something specific?</summary>
+      <div class="topic-chips">${have.map((x) => `<a class="topic-chip" href="${topicHref(x.id)}">${escapeHtml(x.label)}</a>`).join("")}</div>`;
+    box.open = open;
+  }
+
+  function renderTown(t, topic) {
+    const T = topic ? topicById.get(topic) : null;
+    const fits = (e) => !T || T.cats.includes(e.category);
+    const mins = (e) => (t ? Math.round(distanceMiles(t, e) * 1.7 + 4) : 0);
+    const near = (e) => fits(e) && (!t || (e.lat != null && mins(e) <= NEAR_MIN));
+    const minsText = (e) => { if (!t) return ""; const m = mins(e); return m < 6 ? "right in town" : `~${m} min`; };
     const today = startOfDay(now);
     const w = weekendWindow();
     const nextOf = (e) => e.sessions && e.sessions.find((x) => x.end > now);
@@ -790,7 +823,7 @@
     const weekend = events.filter((e) => near(e) && !tonightIds.has(e.id))
       .map((e) => ({ e, s: e.sessions && e.sessions.find((x) => x.end > w.from && x.start < w.to) })).filter((x) => x.s);
     const weekendIds = new Set(weekend.map((x) => x.e.id));
-    const soon = upcoming.filter((x) => !tonightIds.has(x.e.id) && !weekendIds.has(x.e.id) && x.s.start < addDays(today, 14) && !x.e.weekly && !x.e.weeklyMany);
+    const soon = upcoming.filter((x) => !tonightIds.has(x.e.id) && !weekendIds.has(x.e.id) && x.s.start < addDays(today, T ? 21 : 14) && (T || (!x.e.weekly && !x.e.weeklyMany)));
     const WANDER = ["cafe", "bakery", "shop", "trail", "walk", "hike", "salt"];
     const wander = events.filter((e) => !e.sessions && near(e) && WANDER.includes(e.category)).sort((a, b) => mins(a) - mins(b));
     const bySoon = (a, b) => a.s.start - b.s.start;
@@ -821,16 +854,28 @@
       if (sc.includes("dawn") || sc.includes("sunrise") || sc.includes("dusk")) return "Daylight hours";
       return st ? "Closed now" : "Check hours";
     };
-    $("townTitle").textContent = `Good near ${t.name}`;
-    $("townLede").innerHTML = `Everything within about ${driveLabel()} of ${escapeHtml(t.name)}. Drive times are rough estimates, without traffic. · <a href="#/browse" class="inline-link">pick another town</a>`;
+    $("townTitle").textContent = T ? `${T.label} ${t ? `near ${t.name}` : "everywhere"}` : `Good near ${t.name}`;
+    // Topic chips: All, plus each topic that has something within reach.
+    const slug = t && townBySlug(townSlug(t.name)) ? townSlug(t.name) : null;
+    const base = (id) => (slug ? `#/town/${slug}${id ? `/${id}` : ""}` : id ? `#/topic/${id}` : "#/browse");
+    const within = (e, x) => x.cats.includes(e.category) && liveNow(e) && (!t || (e.lat != null && mins(e) <= NEAR_MIN));
+    const chips = TOPICS.filter((x) => events.some((e) => within(e, x)));
+    $("townTopics").innerHTML = `<div class="topic-chips small" role="group" aria-label="Show only">
+      ${slug ? `<a class="topic-chip${T ? "" : " on"}" href="${base("")}">Everything</a>` : ""}
+      ${chips.map((x) => `<a class="topic-chip${T && T.id === x.id ? " on" : ""}" href="${base(x.id)}"${T && T.id === x.id ? ' aria-current="page"' : ""}>${escapeHtml(x.label)}</a>`).join("")}
+    </div>`;
+    $("townLede").innerHTML = t
+      ? `${T ? "Soonest first, within" : "Everything within"} about ${driveLabel()} of ${escapeHtml(t.name)}. Drive times are rough estimates, without traffic. · <a href="#/browse" class="inline-link">pick another town</a>`
+      : `Soonest first, everywhere we cover. <a href="#/browse" class="inline-link">Pick your town</a> to see what's close.`;
     $("townDrive").innerHTML = driveChoice();
     const total = tonight.length + weekend.length + soon.length + wander.length;
-    $("townPageList").innerHTML = (total ? "" : `<div class="nothing"><p class="nothing-title">Nothing listed near ${escapeHtml(t.name)} yet — we're growing.</p></div>`) +
+    $("townPageList").innerHTML = (total ? "" : `<div class="nothing"><p class="nothing-title">Nothing ${T ? escapeHtml(T.label.toLowerCase()) + " " : ""}listed ${t ? `within ${driveLabel()} of ${escapeHtml(t.name)}` : ""} yet — try a longer drive, or another topic.</p></div>`) +
       section("tTonight", now.getHours() >= 21 ? "Still going tonight" : "Tonight", "", tonight.sort(bySoon), 6, (x) => row(x.e, x.e.allDay ? "All day" : shortTime(x.s.start))) +
       section("tWeekend", "This weekend", "", weekend.sort(bySoon), 8, (x) => row(x.e, whenOf(x))) +
-      section("tSoon", "Coming up in the next two weeks", "One-time events — weekly nights are in the sections above and on the calendar.", soon.sort(bySoon), 8, (x) => row(x.e, whenOf(x))) +
+      section("tSoon", T ? "Coming up" : "Coming up in the next two weeks", T ? "" : "One-time events — weekly nights are in the sections above and on the calendar.", soon.sort(bySoon), 8, (x) => row(x.e, whenOf(x))) +
       section("tWander", "Wander anytime", "Cozy cafés, little shops and trails, closest first.", wander, 8, (e) => row(e, escapeHtml(wanderWhen(e))));
-    $("townShare").dataset.town = t.name;
+    $("townShare").hidden = !slug;
+    if (slug) $("townShare").dataset.town = t.name;
   }
   document.addEventListener("click", async (ev) => {
     const b = ev.target.closest("#townShare");
@@ -1409,10 +1454,20 @@
       updateSavedPill();
       return;
     }
+    if (kind === "topic" && topicById.has(arg)) {
+      const home = origin && origin.name && townByName(origin.name);
+      if (home) { location.replace(`#/town/${townSlug(home.name)}/${arg}`); return; }
+      renderTown(origin ? { lat: origin.lat, lng: origin.lng, name: origin.name || "you" } : null, arg);
+      showScreen("town");
+      $("townTitle").focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+      updateSavedPill();
+      return;
+    }
     if (kind === "town" && townBySlug(arg)) {
       const t = townBySlug(arg);
       if (!origin || origin.name !== t.name) setOrigin({ lat: t.lat, lng: t.lng, name: t.name });
-      renderTown(t);
+      renderTown(t, topicById.has(parts[2]) ? parts[2] : null);
       showScreen("town");
       $("townTitle").focus({ preventScroll: true });
       window.scrollTo(0, 0);
@@ -1723,6 +1778,7 @@
     });
   }
   fillAreaPicks();
+  renderTopicPick();
   document.querySelectorAll("form[data-signup]").forEach((signup) => {
     // The message area is the next [aria-live] paragraph after the form (a help line may sit between).
     let note = signup.nextElementSibling;
@@ -1801,6 +1857,7 @@
     state.deck = [];
     renderWhere();
     fillAreaPicks();
+    renderTopicPick();
   }
   document.addEventListener("change", (ev) => {
     if (ev.target.id !== "whereTown") return;
