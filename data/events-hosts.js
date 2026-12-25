@@ -462,4 +462,36 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     description: "An evening of making art together, for calm and connection.",
     url: "https://www.jphcommunity.org/programs-events", tags: ["come-alone"]
   },
+  {
+    id: "jph-winter-overnight-retreat-2027-01-09", title: "Winter Overnight Retreat (small groups)",
+    category: "workshop", start: "2027-01-09T15:00", end: "2027-01-10T11:00",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: 225, priceNote: "$225 per person · groups of 4–6 · book with JPH", host: "JPH at Ferry Hill (nonprofit)",
+    description: "A cozy overnight in JPH's cottage for a small group of friends: soup dinner, a shared Reiki session, and breakfast before an 11am checkout.",
+    url: "https://www.jphcommunity.org/programs-events", tags: []
+  },
+  {
+    id: "jph-winter-overnight-retreat-2027-01-23", title: "Winter Overnight Retreat (small groups)",
+    category: "workshop", start: "2027-01-23T15:00", end: "2027-01-24T11:00",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: 225, priceNote: "$225 per person · groups of 4–6 · book with JPH", host: "JPH at Ferry Hill (nonprofit)",
+    description: "A cozy overnight in JPH's cottage for a small group of friends: soup dinner, a shared Reiki session, and breakfast before an 11am checkout.",
+    url: "https://www.jphcommunity.org/programs-events", tags: []
+  },
+  {
+    id: "jph-winter-overnight-retreat-2027-02-13", title: "Winter Overnight Retreat (small groups)",
+    category: "workshop", start: "2027-02-13T15:00", end: "2027-02-14T11:00",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: 225, priceNote: "$225 per person · groups of 4–6 · book with JPH", host: "JPH at Ferry Hill (nonprofit)",
+    description: "A cozy overnight in JPH's cottage for a small group of friends: soup dinner, a shared Reiki session, and breakfast before an 11am checkout.",
+    url: "https://www.jphcommunity.org/programs-events", tags: []
+  },
+  {
+    id: "jph-winter-overnight-retreat-2027-02-27", title: "Winter Overnight Retreat (small groups)",
+    category: "workshop", start: "2027-02-27T15:00", end: "2027-02-28T11:00",
+    venue: "JPH at Ferry Hill", address: "76 Ferry Hill Rd", city: "Marshfield, MA", lat: 42.1394, lng: -70.7039,
+    price: 225, priceNote: "$225 per person · groups of 4–6 · book with JPH", host: "JPH at Ferry Hill (nonprofit)",
+    description: "A cozy overnight in JPH's cottage for a small group of friends: soup dinner, a shared Reiki session, and breakfast before an 11am checkout.",
+    url: "https://www.jphcommunity.org/programs-events", tags: []
+  },
 ]);
