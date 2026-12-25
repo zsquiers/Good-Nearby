@@ -27,6 +27,12 @@ SITES = {
         "venue": "Art Complex Museum", "address": "189 Alden St", "city": "Duxbury, MA",
         "lat": 42.0388, "lng": -70.6990,
     },
+    # A town library on the same WordPress events calendar; only adult wellness/creative/book programs match.
+    "walpolelibrary": {
+        "url": "https://www.walpolelibrary.org",
+        "venue": "Walpole Public Library", "address": "143 School St", "city": "Walpole, MA",
+        "lat": 42.1449, "lng": -71.2497,
+    },
     "oldcolony": {
         "url": "https://www.oldcolonyhistorymuseum.org",
         "venue": "Old Colony History Museum", "address": "66 Church Green", "city": "Taunton, MA",
@@ -64,7 +70,7 @@ RULES = [
     ("music",      r"live music|open mic|concert|acoustic|singer|songwriter|\bband\b|jazz|folk|bluegrass|unplugged"),
 ]
 SKIP = (r"special hours|closed for|devotion|tarot|oracle|#?letstalktech|support group|constellation|standout|blessing bags|showing|"
-        r"\bkids?\b|children|toddler|teen|cancel+ed|postponed|private|rental|meeting$|board meeting|zoom|online|virtual")
+        r"\bkids?\b|children|toddler|teen|tween|baby|preschool|storytime|grades? \d|ages? \d|family|cancel+ed|postponed|private|rental|meeting$|board meeting|zoom|online|virtual")
 
 def get_json(url):
     return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60).read())
