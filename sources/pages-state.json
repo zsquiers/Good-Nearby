@@ -1,23 +1,23 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "2db72c762f12",
-   "lastmod": "2026-12-25",
+   "hash": "14c3c8eeede1",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/franklin-area/": {
-   "hash": "fc4ead74af63",
-   "lastmod": "2026-12-25",
+   "hash": "a843d77d2551",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/boston-area/": {
-   "hash": "328bc727d199",
-   "lastmod": "2026-12-25",
+   "hash": "bfaab6d67f3b",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/south-shore/": {
-   "hash": "a481cca380e2",
-   "lastmod": "2026-12-25",
+   "hash": "2de0ab4ae1c3",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/towns/franklin-ma/": {
@@ -41,8 +41,8 @@
    "index": true
   },
   "/towns/natick-ma/": {
-   "hash": "641fa54f4e1d",
-   "lastmod": "2026-12-25",
+   "hash": "9eac5829af1d",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/towns/jamaica-plain-ma/": {
@@ -51,8 +51,8 @@
    "index": true
   },
   "/towns/boston-ma/": {
-   "hash": "3781fb1f529c",
-   "lastmod": "2026-12-25",
+   "hash": "c2b2429c3c5a",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/towns/cambridge-ma/": {
@@ -96,13 +96,13 @@
    "index": true
   },
   "/yoga/": {
-   "hash": "24100e15a907",
-   "lastmod": "2026-12-25",
+   "hash": "e7c2799cfa08",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/meditation/": {
-   "hash": "f624ffc45b31",
-   "lastmod": "2026-12-25",
+   "hash": "0d6a43814452",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/reiki-massage-acupuncture/": {
@@ -126,8 +126,8 @@
    "index": true
   },
   "/trails-and-walks/": {
-   "hash": "4061eda5206d",
-   "lastmod": "2026-12-25",
+   "hash": "41026966e213",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/cafes-and-bakeries/": {
@@ -146,8 +146,8 @@
    "index": true
   },
   "/towns/taunton-ma/": {
-   "hash": "2736db5816d6",
-   "lastmod": "2026-12-25",
+   "hash": "896016151f8b",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/towns/sudbury-ma/": {
@@ -166,8 +166,8 @@
    "index": true
   },
   "/towns/north-easton-ma/": {
-   "hash": "fa63471706ee",
-   "lastmod": "2026-12-25",
+   "hash": "72e98500c2fd",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/towns/plymouth-ma/": {
@@ -206,8 +206,8 @@
    "index": true
   },
   "/towns/norwood-ma/": {
-   "hash": "f9f8b89bfe25",
-   "lastmod": "2026-12-25",
+   "hash": "a6bb3a4e67c3",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/towns/milford-ma/": {
@@ -216,8 +216,8 @@
    "index": true
   },
   "/towns/quincy-ma/": {
-   "hash": "3f1531738d8f",
-   "lastmod": "2026-12-25",
+   "hash": "fa63f97ddd12",
+   "lastmod": "2026-12-26",
    "index": true
   },
   "/towns/mansfield-ma/": {
@@ -236,5 +236,5 @@
   "hash": "147",
   "lastmod": "2026-12-23"
  },
- "built": "2026-12-25"
+ "built": "2026-12-26"
 }
