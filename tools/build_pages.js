@@ -550,7 +550,7 @@ function updateHome() {
   ].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n  ");
   const head = `<!-- seo:start (written by tools/build_pages.js) -->
   <title>Good Nearby: For Fun Nights, Calm Days & Everything In Between</title>
-  <meta name="description" content="Live music, trivia, comedy, reiki, meditation, cozy cafés, trails and more near Franklin, MetroWest, Boston and the South Shore. Local and often free." />
+  <meta name="description" content="Live music, trivia, comedy, reiki, meditation, cozy cafés, trails and more, all near you. Pick your town and find what makes you feel good." />
   <link rel="canonical" href="${SITE}/" />
   ${ld}
   <!-- seo:end -->`;
