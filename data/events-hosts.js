@@ -4,6 +4,24 @@
 
 window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
 
+  // ---------- Laurie Nealon Energy Healing, Medfield (laurienealon.com; dates sent by the host) ----------
+  {
+    id: "laurie-nealon-group-healing-2027-01-08", title: "Group Energy Healing",
+    category: "reiki", start: "2027-01-08T10:30", end: "2027-01-08T12:30",
+    venue: "MDA Studios", address: "45 West St", city: "Medfield, MA", lat: 42.1945, lng: -71.3199,
+    price: 140, priceNote: "one-hour session · book ahead", host: "Laurie Nealon Energy Healing",
+    description: "A group energy healing: each person is paired with a trained healer from the team, all in one big studio.",
+    url: "https://laurienealon.zohobookings.com/#/groups", tags: ["come-alone"]
+  },
+  {
+    id: "laurie-nealon-group-healing-2027-01-20", title: "Group Energy Healing",
+    category: "reiki", start: "2027-01-20T12:00", end: "2027-01-20T13:00",
+    venue: "MDA Studios", address: "45 West St", city: "Medfield, MA", lat: 42.1945, lng: -71.3199,
+    price: 140, priceNote: "one-hour session · book ahead", host: "Laurie Nealon Energy Healing",
+    description: "A group energy healing: each person is paired with a trained healer from the team, all in one big studio.",
+    url: "https://laurienealon.zohobookings.com/#/groups", tags: ["come-alone"]
+  },
+
   // ---------- Joyful Kitchen Cooking School, Wellesley (joyfulkitchen.com/classes) ----------
   {
     id: "joyful-tuscany-2026-10-27", title: "Autumn in Tuscany: Rustic Flavors of the Italian Countryside",
