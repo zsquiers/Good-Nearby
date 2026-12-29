@@ -660,8 +660,10 @@
     $("progress").textContent = `${state.deck.length} things`;
     card.innerHTML = `<div class="pick-body pick-list">
       <h2 id="pickTitle" tabindex="-1" class="visually-hidden">All of them</h2>
-      <ul class="rows">${state.deck.map((id, i) => {
-        const e = byId.get(id);
+      <ul class="rows">${state.deck.map((id, i) => ({ e: byId.get(id), i }))
+        // The list reads top to bottom by date (soonest first); open-anytime places go last.
+        .sort((a, b) => (a.e.next || b.e.next ? bySoonest(a.e, b.e) : 0) || a.i - b.i)
+        .map(({ e, i }) => {
         const meta = [e.venue && e.venue !== e.title ? e.venue : "", e.city.replace(/, MA$/, ""), milesText(e), e.price === 0 ? "Free" : ""].filter(Boolean).map(escapeHtml).join(" · ");
         return `<li><button type="button" class="row" data-pickopen="${i}">
           <span class="row-time small">${whenBig(e)}</span>
@@ -1851,6 +1853,11 @@
   if (signupStep === "thanks" || signupStep === "confirmed") {
     history.replaceState(null, "", `${location.pathname}#/weekend/${signupStep}`);
   }
+  // A tab left open overnight would still say "Tomorrow" about yesterday's date —
+  // so when someone comes back on a different day, quietly reload with today's dates.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && bostonNow().toDateString() !== now.toDateString()) location.reload();
+  });
   window.addEventListener("hashchange", route);
   route();
 })();
