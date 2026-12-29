@@ -315,7 +315,7 @@ function page({ path: p, title, description, h1, eyebrow, crumbs, body, jsonld =
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${url}" />
-  <meta property="og:image" content="${SITE}/assets/brand/good-nearby-share-site.jpg" />
+  <meta property="og:image" content="${SITE}/assets/brand/good-nearby-share-sunrise.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/sunflower.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -549,8 +549,8 @@ function updateHome() {
     { "@context": "https://schema.org", "@type": "Organization", name: "Good Nearby", url: `${SITE}/`, logo: `${SITE}/assets/icon-512.png`, sameAs: ["https://www.instagram.com/findgoodnearby/"] },
   ].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n  ");
   const head = `<!-- seo:start (written by tools/build_pages.js) -->
-  <title>Good Nearby: Feel-Good Things to Do near Franklin & Boston</title>
-  <meta name="description" content="Live music, trivia, cozy cafés, trails, creative classes and calm moments near Franklin, MetroWest, Boston and the South Shore. Local and often free." />
+  <title>Good Nearby: For Fun Nights, Calm Days & Everything In Between</title>
+  <meta name="description" content="Live music, trivia, comedy, reiki, meditation, cozy cafés, trails and more, all near you. Pick your town and find what makes you feel good." />
   <link rel="canonical" href="${SITE}/" />
   ${ld}
   <!-- seo:end -->`;
