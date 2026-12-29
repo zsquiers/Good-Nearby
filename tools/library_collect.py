@@ -29,6 +29,7 @@ LIBRARIES = {
     "raynhampubliclibrary": ("Raynham Public Library",     "Raynham",     41.9310, -71.0580),
     # Somerset moved its calendar off this system in Nov 2026 (now somerset-ma.whofi.com), so it's left out for now.
     "amesfreelibrary":    ("Ames Free Library",            "Easton",      42.0640, -71.0990),
+    "rocklandmemoriallibrary": ("Rockland Memorial Library", "Rockland",   42.1323, -70.9169),
 }
 
 # What we list, checked against the title first, then the description. First match wins.
@@ -44,7 +45,7 @@ RULES = [
     ("sound",      r"sound bath|sound healing"),
     ("breathwork", r"breathwork"),
 ]
-SKIP = r"\bkids?\b|children|toddler|preschool|storytime|tween|teen|grades? \d|ages? \d|baby|family|virtual|zoom|online|cancel+ed|postponed|book sale|homeschool|hang show|reception|exhibit|gallery|opening|sensory-friendly|bighelp"
+SKIP = r"\bkids?\b|children|toddler|preschool|storytime|tween|teen|grades? \d|ages? \d|baby|family|virtual|zoom|online|cancel+ed|postponed|book sale|homeschool|hang show|reception|exhibit|gallery|opening|sensory-friendly|bighelp|at the senior center"
 
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40).read().decode("utf-8", "ignore")

@@ -2,174 +2,6 @@
 // Made by tools/library_collect.py; re-run it rather than editing by hand.
 window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
  {
-  "id": "lib-bellinghamlibrary-slow-down-warm-up-kripalu-yoga-for-winter-2026-3-2026-12-22",
-  "title": "Slow Down & Warm Up - Kripalu Yoga for Winter 2026",
-  "category": "yoga",
-  "start": "2026-12-22T08:30",
-  "end": "2026-12-22T09:45",
-  "venue": "Bellingham Public Library",
-  "address": "100 Blackstone Street",
-  "city": "Bellingham, MA",
-  "lat": 42.087,
-  "lng": -71.474,
-  "price": 0,
-  "host": "Bellingham Public Library",
-  "description": "Are you feeling spacey, revved-up and a bit stressed?",
-  "url": "https://bellinghamlibrary.assabetinteractive.com/calendar/slow-down-warm-up-kripalu-yoga-for-winter-2026-3/",
-  "source": "Library",
-  "tags": [
-   "free",
-   "come-alone"
-  ]
- },
- {
-  "id": "lib-norfolkpl-watercolor-meet-up-358-2026-12-22",
-  "title": "Watercolor Meet Up",
-  "category": "craft",
-  "start": "2026-12-22T13:00",
-  "end": "2026-12-22T15:00",
-  "venue": "Norfolk Public Library",
-  "address": "2 Liberty Lane",
-  "city": "Norfolk, MA",
-  "lat": 42.119,
-  "lng": -71.325,
-  "price": 0,
-  "host": "Norfolk Public Library",
-  "description": "Do you enjoy painting with watercolors?",
-  "url": "https://norfolkpl.assabetinteractive.com/calendar/watercolor-meet-up-358/",
-  "source": "Library",
-  "tags": [
-   "free",
-   "come-alone"
-  ]
- },
- {
-  "id": "lib-tauntonlibrary-adult-yoga-40-2026-12-22",
-  "title": "Adult Yoga",
-  "category": "yoga",
-  "start": "2026-12-22T18:00",
-  "end": "2026-12-22T19:00",
-  "venue": "Taunton Public Library",
-  "address": "12 Pleasant St.",
-  "city": "Taunton, MA",
-  "lat": 41.9005,
-  "lng": -71.0905,
-  "price": 0,
-  "host": "Taunton Public Library",
-  "description": "Come and join us, and experience the transformative power of yoga.",
-  "url": "https://tauntonlibrary.assabetinteractive.com/calendar/adult-yoga-40/",
-  "source": "Library",
-  "tags": [
-   "free",
-   "come-alone"
-  ]
- },
- {
-  "id": "lib-framinghamlibrary-main-yarn-social-hour-12-2026-12-23",
-  "title": "Yarn Social Hour",
-  "category": "craft",
-  "start": "2026-12-23T10:00",
-  "end": "2026-12-23T11:00",
-  "venue": "Framingham Public Library",
-  "address": "49 Lexington Street ",
-  "city": "Framingham, MA",
-  "lat": 42.279,
-  "lng": -71.416,
-  "price": 0,
-  "host": "Framingham Public Library",
-  "description": "Join us for a yarn social hour for knitting, crocheting, and yarn crafting!",
-  "url": "https://framinghamlibrary.assabetinteractive.com/calendar/main-yarn-social-hour-12/",
-  "source": "Library",
-  "tags": [
-   "free",
-   "come-alone"
-  ]
- },
- {
-  "id": "lib-fiskelib-learn-to-sew-ii-5-2026-12-23",
-  "title": "Learn to Sew II",
-  "category": "craft",
-  "start": "2026-12-23T18:00",
-  "end": "2026-12-23T20:00",
-  "venue": "Fiske Public Library",
-  "address": "110 Randall Road",
-  "city": "Wrentham, MA",
-  "lat": 42.0655,
-  "lng": -71.329,
-  "price": 0,
-  "host": "Fiske Public Library",
-  "description": "After taking the Learn to Sew class, or if you have basic sewing skills, how about a sew-on-your-own session.",
-  "url": "https://fiskelib.assabetinteractive.com/calendar/learn-to-sew-ii-5/",
-  "source": "Library",
-  "tags": [
-   "free",
-   "come-alone"
-  ]
- },
- {
-  "id": "lib-bellinghamlibrary-needlecraft-night-119-2026-12-23",
-  "title": "Needlecraft Night",
-  "category": "craft",
-  "start": "2026-12-23T18:00",
-  "end": "2026-12-23T20:00",
-  "venue": "Bellingham Public Library",
-  "address": "100 Blackstone Street",
-  "city": "Bellingham, MA",
-  "lat": 42.087,
-  "lng": -71.474,
-  "price": 0,
-  "host": "Bellingham Public Library",
-  "description": "Do you enjoy knitting, crocheting, or any of the other fiber arts?",
-  "url": "https://bellinghamlibrary.assabetinteractive.com/calendar/needlecraft-night-119/",
-  "source": "Library",
-  "tags": [
-   "free",
-   "come-alone"
-  ]
- },
- {
-  "id": "lib-framinghamlibrary-mcauliffe-yarn-social-26-2026-12-23",
-  "title": "Yarn Social",
-  "category": "craft",
-  "start": "2026-12-23T18:00",
-  "end": "2026-12-23T19:00",
-  "venue": "Framingham Public Library (McAuliffe Branch)",
-  "address": "746 Water Street",
-  "city": "Framingham, MA",
-  "lat": 42.279,
-  "lng": -71.416,
-  "price": 0,
-  "host": "Framingham Public Library",
-  "description": "Join us for a yarn social hour for knitting, crocheting, and yarn crafting!At the McAuliffe Branch, meet Wednesday evenings at 6 PM.",
-  "url": "https://framinghamlibrary.assabetinteractive.com/calendar/mcauliffe-yarn-social-26/",
-  "source": "Library",
-  "tags": [
-   "free",
-   "come-alone"
-  ]
- },
- {
-  "id": "lib-goodnowlibrary-sudbury-yarn-enthusiasts-171-2026-12-23",
-  "title": "Sudbury Yarn Enthusiasts",
-  "category": "craft",
-  "start": "2026-12-23T19:00",
-  "end": "2026-12-23T20:30",
-  "venue": "Goodnow Library",
-  "address": "21 Concord Rd",
-  "city": "Sudbury, MA",
-  "lat": 42.3835,
-  "lng": -71.416,
-  "price": 0,
-  "host": "Goodnow Library",
-  "description": "Welcome to Sudbury Yarn Enthusiasts!",
-  "url": "https://goodnowlibrary.assabetinteractive.com/calendar/sudbury-yarn-enthusiasts-171/",
-  "source": "Library",
-  "tags": [
-   "free",
-   "come-alone"
-  ]
- },
- {
   "id": "lib-framinghamlibrary-main-yarn-social-hour-123-2026-12-26",
   "title": "Yarn Social Hour",
   "category": "craft",
@@ -772,6 +604,27 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "host": "Medfield Public Library",
   "description": "Join us for a little lunch break meditation session with long-time practitioner, Eddie.",
   "url": "https://medfieldpubliclibrary.assabetinteractive.com/calendar/lunch-break-meditation-110/",
+  "source": "Library",
+  "tags": [
+   "free",
+   "come-alone"
+  ]
+ },
+ {
+  "id": "lib-medwaylib-medway-library-book-discussion-group-26-2027-01-07",
+  "title": "No Shelf Control Book Group",
+  "category": "book",
+  "start": "2027-01-07T13:00",
+  "end": "2027-01-07T14:00",
+  "venue": "Medway Public Library",
+  "address": "26 High Street",
+  "city": "Medway, MA",
+  "lat": 42.1395,
+  "lng": -71.396,
+  "price": 0,
+  "host": "Medway Public Library",
+  "description": "Medway Library's monthly book discussion held the first Thursday of each month.",
+  "url": "https://medwaylib.assabetinteractive.com/calendar/medway-library-book-discussion-group-26/",
   "source": "Library",
   "tags": [
    "free",
@@ -2081,6 +1934,27 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   ]
  },
  {
+  "id": "lib-rocklandmemoriallibrary-council-on-aging-book-discussion-group-at-the-senior-center-7-2027-01-25",
+  "title": "Council on Aging Book Discussion Group at the Senior Center",
+  "category": "book",
+  "start": "2027-01-25T10:00",
+  "end": "2027-01-25T11:00",
+  "venue": "Rockland Memorial Library",
+  "address": "317 Plain St",
+  "city": "Rockland, MA",
+  "lat": 42.1323,
+  "lng": -70.9169,
+  "price": 0,
+  "host": "Rockland Memorial Library",
+  "description": "The Council on Aging Book Discussion Group meets Monday, January 25, 2027 at the Rockland Senior CenterCopies of the book Where'd You Go, Bernadette by Maria…",
+  "url": "https://rocklandmemoriallibrary.assabetinteractive.com/calendar/council-on-aging-book-discussion-group-at-the-senior-center-7/",
+  "source": "Library",
+  "tags": [
+   "free",
+   "come-alone"
+  ]
+ },
+ {
   "id": "lib-boydenlibrary-make-and-mingle-for-artists-and-crafters-2027-01-25",
   "title": "Make and Mingle: For artists and crafters",
   "category": "craft",
@@ -2158,6 +2032,27 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "host": "Boyden Library",
   "description": "Join us to learn more about eating well for less.",
   "url": "https://boydenlibrary.assabetinteractive.com/calendar/eat-well-for-less/",
+  "source": "Library",
+  "tags": [
+   "free",
+   "come-alone"
+  ]
+ },
+ {
+  "id": "lib-rocklandmemoriallibrary-cookbook-club-31-2027-01-25",
+  "title": "Cookbook Club",
+  "category": "book",
+  "start": "2027-01-25T18:30",
+  "end": "2027-01-25T19:30",
+  "venue": "Rockland Memorial Library",
+  "address": "20 Belmont Street",
+  "city": "Rockland, MA",
+  "lat": 42.1323,
+  "lng": -70.9169,
+  "price": 0,
+  "host": "Rockland Memorial Library",
+  "description": "Cookbook Club",
+  "url": "https://rocklandmemoriallibrary.assabetinteractive.com/calendar/cookbook-club-31/",
   "source": "Library",
   "tags": [
    "free",
@@ -2452,6 +2347,27 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "host": "Framingham Public Library",
   "description": "Join us for a yarn social hour for knitting, crocheting, and yarn crafting!At the McAuliffe Branch, meet Wednesday evenings at 6 PM.",
   "url": "https://framinghamlibrary.assabetinteractive.com/calendar/mcauliffe-yarn-social-31/",
+  "source": "Library",
+  "tags": [
+   "free",
+   "come-alone"
+  ]
+ },
+ {
+  "id": "lib-rocklandmemoriallibrary-keepin-it-real-rml-adult-nonfiction-book-discussion-group-18-2027-01-27",
+  "title": "Keepin' It Real - RML Adult Nonfiction Book Discussion Group",
+  "category": "book",
+  "start": "2027-01-27T18:00",
+  "end": "2027-01-27T19:00",
+  "venue": "Rockland Memorial Library",
+  "address": "20 Belmont Street",
+  "city": "Rockland, MA",
+  "lat": 42.1323,
+  "lng": -70.9169,
+  "price": 0,
+  "host": "Rockland Memorial Library",
+  "description": "RML's Adult Nonfiction Book Discussion Group meets Wednesday, January 27 at 6:00 PM and new members are always welcome!Copies of the book 100 Rules for Living…",
+  "url": "https://rocklandmemoriallibrary.assabetinteractive.com/calendar/keepin-it-real-rml-adult-nonfiction-book-discussion-group-18/",
   "source": "Library",
   "tags": [
    "free",
