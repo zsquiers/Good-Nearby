@@ -315,7 +315,7 @@ function page({ path: p, title, description, h1, eyebrow, crumbs, body, jsonld =
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${url}" />
-  <meta property="og:image" content="${SITE}/assets/brand/good-nearby-share-site.jpg" />
+  <meta property="og:image" content="${SITE}/assets/brand/good-nearby-share-sunrise.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/sunflower.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
