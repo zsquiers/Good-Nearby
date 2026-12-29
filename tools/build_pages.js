@@ -549,8 +549,8 @@ function updateHome() {
     { "@context": "https://schema.org", "@type": "Organization", name: "Good Nearby", url: `${SITE}/`, logo: `${SITE}/assets/icon-512.png`, sameAs: ["https://www.instagram.com/findgoodnearby/"] },
   ].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n  ");
   const head = `<!-- seo:start (written by tools/build_pages.js) -->
-  <title>Good Nearby: Yoga, Meditation & Feel-Good Things to Do near Boston</title>
-  <meta name="description" content="Find yoga, sound baths, meditation, cozy cafés, trails and creative classes in Franklin, MetroWest, Boston and the South Shore. Calm, local and often free." />
+  <title>Good Nearby: Feel-Good Things to Do near Franklin & Boston</title>
+  <meta name="description" content="Live music, trivia, cozy cafés, trails, creative classes and calm moments near Franklin, MetroWest, Boston and the South Shore. Local and often free." />
   <link rel="canonical" href="${SITE}/" />
   ${ld}
   <!-- seo:end -->`;
