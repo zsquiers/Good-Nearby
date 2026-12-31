@@ -170,5 +170,19 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     url: "https://www.restoration-coffee.com/",
     confidence: "confirmed", source: "Café website (hours) + review descriptions",
     tags: ["come-alone"]
+  },
+  {
+    id: "bakery-butterdream-mansfield",
+    title: "Butter Dream Bakery & Wine Bar",
+    category: "bakery",
+    schedule: "Brand new: check it's open before you go",
+    venue: "Butter Dream", address: "291 North Main St", city: "Mansfield, MA",
+    lat: 42.0308, lng: -71.2185,
+    price: null,
+    host: "Butter Dream",
+    description: "A bakery and all-day café with a wine bar, inside Mansfield's 1930 brick fire station. Fresh pastries and bread by day, cocktails and small plates at night. Posted hours: Mon 6:30–5, Tue–Fri 6:30am–10pm, Sat 8am–10pm, Sun 8–5.",
+    url: "https://www.butterdream.com/",
+    confidence: "strong", source: "Bakery website (hours, address) + local news on the opening",
+    tags: ["come-alone"]
   }
 ]);
