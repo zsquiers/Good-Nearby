@@ -84,6 +84,34 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     tags: ["come-alone"]
   },
   {
+    id: "bakery-allys-cookies-foxborough",
+    title: "Ally's Cookies",
+    category: "bakery",
+    schedule: "Check hours before you go",
+    venue: "Ally's Cookies", address: "6 Mechanic St", city: "Foxborough, MA",
+    lat: 42.0656, lng: -71.2493,
+    price: null,
+    host: "Ally's Cookies",
+    description: "A little cookie shop just off Foxborough center, with fresh-baked cookies, cookie cakes and gift baskets. You can pre-order platters for a party.",
+    url: "https://allyscookies.com/location-%26-hours",
+    confidence: "confirmed", source: "Shop website (hours not readable — check before you go)",
+    tags: ["come-alone"]
+  },
+  {
+    id: "bakery-allys-cookies-north-attleborough",
+    title: "Ally's Cookies & Doglio Coffee",
+    category: "bakery",
+    schedule: "Check hours before you go",
+    venue: "Ally's Cookies & Doglio Coffee", address: "19 S Washington St", city: "North Attleborough, MA",
+    lat: 41.9818, lng: -71.3328,
+    price: null,
+    host: "Ally's Cookies",
+    description: "Ally's second shop pairs fresh-baked cookies with its own Doglio Coffee: lattes, cold brew and specialty drinks. A sweet stop for a cookie and a coffee.",
+    url: "https://allyscookies.com/location-%26-hours",
+    confidence: "confirmed", source: "Shop website (hours not readable — check before you go)",
+    tags: ["come-alone"]
+  },
+  {
     id: "cafe-intermission-franklin",
     title: "Intermission Cafe",
     category: "cafe",
