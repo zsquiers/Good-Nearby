@@ -68,6 +68,22 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   },
   // ---------- Cafés ----------
   {
+    id: "cafe-lawadessa-mansfield",
+    title: "Lawadessa Cafe",
+    category: "cafe",
+    schedule: "Mon–Fri 7–3:30 · Sat–Sun 8–2",
+    hours: { mon: "07:00-15:30", tue: "07:00-15:30", wed: "07:00-15:30", thu: "07:00-15:30", fri: "07:00-15:30", sat: "08:00-14:00", sun: "08:00-14:00" },
+    venue: "Lawadessa Cafe", address: "300 N Main St", city: "Mansfield, MA",
+    lat: 42.0313, lng: -71.2187,
+    price: null,
+    host: "Lawadessa Cafe",
+    description: "A family-run Syrian coffee house. Try the cardamom coffee brewed the old way, warm za'atar flatbread, fresh pastries and homemade baklava, or stay for a sandwich or mezze bowl.",
+    url: "https://www.lawadessacafe.com/",
+    phone: "(617) 344-0100",
+    confidence: "confirmed", source: "Café website",
+    tags: ["come-alone"]
+  },
+  {
     id: "cafe-intermission-franklin",
     title: "Intermission Cafe",
     category: "cafe",
