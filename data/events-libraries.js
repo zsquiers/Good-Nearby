@@ -716,27 +716,6 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   ]
  },
  {
-  "id": "lib-medfieldpubliclibrary-science-fiction-book-club-27-2027-01-07",
-  "title": "Science Fiction Book Club",
-  "category": "book",
-  "start": "2027-01-07T19:00",
-  "end": "2027-01-07T20:00",
-  "venue": "Medfield Public Library",
-  "address": "120 N Meadows Rd",
-  "city": "Medfield, MA",
-  "lat": 42.187,
-  "lng": -71.306,
-  "price": 0,
-  "host": "Medfield Public Library",
-  "description": "Join us at Farthest Star Sake Brewery in Medfield on the first Thursday of every month to discuss a different Science Fiction novel!This month's book is The…",
-  "url": "https://medfieldpubliclibrary.assabetinteractive.com/calendar/science-fiction-book-club-27/",
-  "source": "Library",
-  "tags": [
-   "free",
-   "come-alone"
-  ]
- },
- {
   "id": "lib-norfolkpl-fiber-art-group-170-2027-01-08",
   "title": "Fiber Art Group",
   "category": "craft",

@@ -63,6 +63,7 @@
     trivia:     { label: "Trivia & game night" },
     comedy:     { label: "Comedy" },
     karaoke:    { label: "Karaoke" },
+    special:    { label: "Special event" },
     bakery:     { label: "Cozy bakery",        photo: "https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=1100" },
   };
   const catLabel = (k) => (CATEGORY[k] ? CATEGORY[k].label : k);

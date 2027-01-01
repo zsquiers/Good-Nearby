@@ -45,7 +45,7 @@ RULES = [
     ("sound",      r"sound bath|sound healing"),
     ("breathwork", r"breathwork"),
 ]
-SKIP = r"\bkids?\b|children|toddler|preschool|storytime|tween|teen|grades? \d|ages? \d|baby|family|virtual|zoom|online|cancel+ed|postponed|book sale|homeschool|hang show|reception|exhibit|gallery|opening|sensory-friendly|bighelp|at the senior center"
+SKIP = r"\bkids?\b|children|toddler|preschool|storytime|tween|teen|grades? \d|ages? \d|baby|family|virtual|zoom|online|cancel+ed|postponed|book sale|homeschool|hang show|reception|exhibit|gallery|opening|sensory-friendly|bighelp|at the senior center|farthest star"
 
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40).read().decode("utf-8", "ignore")
