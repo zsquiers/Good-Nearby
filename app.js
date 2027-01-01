@@ -717,7 +717,7 @@
     if (!list.length) return "";
     return `<section class="regulars" aria-labelledby="regularsTitle">
       <h2 id="regularsTitle">Become a regular</h2>
-      <p class="regulars-tip">Groups that meet again and again and welcome newcomers. Pick one and go twice: by the second time, someone says “you came back!”</p>
+      <p class="regulars-tip">Groups that meet every week or month and welcome newcomers.</p>
       <ul class="rows">${list.map((e) => `<li><a class="row" href="#/e/${encodeURIComponent(e.id)}">
         <span class="row-time small">${regularWhen(e)}</span>
         <span class="row-main">
