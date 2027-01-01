@@ -84,6 +84,21 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     tags: ["come-alone"]
   },
   {
+    id: "bakery-sweetness-honey-foxborough",
+    title: "Sweetness & Honey Bakery",
+    category: "bakery",
+    schedule: "Thu–Fri 9–5:30 · Sat 9–2 (other days by appointment)",
+    hours: { mon: null, tue: null, wed: null, thu: "09:00-17:30", fri: "09:00-17:30", sat: "09:00-14:00", sun: null },
+    venue: "Sweetness & Honey Bakery", address: "46 Central St", city: "Foxborough, MA",
+    lat: 42.0634, lng: -71.2488,
+    price: null,
+    host: "Sweetness & Honey Bakery",
+    description: "A small, woman-owned bakery in downtown Foxborough. Its case is stocked Thursday to Saturday with fresh macarons, cupcakes, cookies and pastries. It also runs cake-decorating classes.",
+    url: "https://www.sweetnessandhoneybakery.com/",
+    confidence: "confirmed", source: "Bakery website",
+    tags: ["come-alone"]
+  },
+  {
     id: "bakery-allys-cookies-foxborough",
     title: "Ally's Cookies",
     category: "bakery",
