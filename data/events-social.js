@@ -1,7 +1,8 @@
 // Karaoke nights and live music at bars, plus a few concerts.
 // Karaoke: found through FindKaraoke (findkaraoke.net), which re-verifies each venue (dates in "source").
 // Only nights that start by 9pm in our areas are included. 22 Bar & Lounge and the Narrows Center
-// were checked on their own websites (Dec 2026).
+// were checked on their own websites (Dec 2026). Tailwind Tavern, Not Just Another Coffeehouse (Sharon)
+// and Black Hat Brew Works were added from their own event pages (Jan 2027).
 window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
  {
   "id": "fk-cara-boston-thursday",
@@ -526,5 +527,198 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   "description": "Funk and soul band at the Narrows, a listening room in an old mill on the Taunton River.",
   "url": "https://narrowscenter.showare.com/eventperformances.asp?evt=403",
   "source": "Venue website"
+ },
+ {
+  "id": "social-tailwind-hopedale-music-thu",
+  "title": "Thursday Live Music at Tailwind Tavern",
+  "category": "music",
+  "weekly": {
+   "day": "Thursday",
+   "time": "18:00",
+   "endTime": "21:00",
+   "from": "2027-01-07",
+   "until": "2027-02-18"
+  },
+  "venue": "Tailwind Tavern",
+  "address": "1 Menfi Way",
+  "city": "Hopedale, MA",
+  "lat": 42.1024,
+  "lng": -71.5077,
+  "price": 0,
+  "priceNote": "No cover listed · check with the venue",
+  "host": "Tailwind Tavern",
+  "url": "https://www.tailwindtavernma.com/events/",
+  "source": "Venue website",
+  "confidence": "confirmed",
+  "description": "A local singer or guitarist every Thursday evening at Hopedale's neighborhood tavern. The lineup changes each week and is posted on their events page."
+ },
+ {
+  "id": "social-tailwind-hopedale-music-fri",
+  "title": "Friday Live Music at Tailwind Tavern",
+  "category": "music",
+  "weekly": {
+   "day": "Friday",
+   "time": "19:00",
+   "endTime": "22:00",
+   "from": "2027-01-08",
+   "until": "2027-02-12"
+  },
+  "venue": "Tailwind Tavern",
+  "address": "1 Menfi Way",
+  "city": "Hopedale, MA",
+  "lat": 42.1024,
+  "lng": -71.5077,
+  "price": 0,
+  "priceNote": "No cover listed · check with the venue",
+  "host": "Tailwind Tavern",
+  "url": "https://www.tailwindtavernma.com/events/",
+  "source": "Venue website",
+  "confidence": "confirmed",
+  "description": "Live music every Friday night, from acoustic sets to cover bands. Come for dinner and stay for the music. The lineup is on their events page."
+ },
+ {
+  "id": "social-tailwind-hopedale-music-sat",
+  "title": "Saturday Live Music at Tailwind Tavern",
+  "category": "music",
+  "weekly": {
+   "day": "Saturday",
+   "time": "19:00",
+   "endTime": "22:00",
+   "from": "2027-01-02",
+   "until": "2027-02-13"
+  },
+  "venue": "Tailwind Tavern",
+  "address": "1 Menfi Way",
+  "city": "Hopedale, MA",
+  "lat": 42.1024,
+  "lng": -71.5077,
+  "price": 0,
+  "priceNote": "No cover listed · check with the venue",
+  "host": "Tailwind Tavern",
+  "url": "https://www.tailwindtavernma.com/events/",
+  "source": "Venue website",
+  "confidence": "confirmed",
+  "description": "Live music every Saturday night, from piano to acoustic guitar to party bands. The lineup is on their events page."
+ },
+ {
+  "id": "njac-sharon-2027-01-16",
+  "title": "Phil and the Flying Leap at Not Just Another Coffeehouse",
+  "start": "2027-01-16T19:00",
+  "category": "music",
+  "venue": "Not Just Another Coffeehouse (UU Meetinghouse)",
+  "address": "4 Main St",
+  "city": "Sharon, MA",
+  "lat": 42.1241,
+  "lng": -71.1795,
+  "price": 20,
+  "priceNote": "Suggested donation $20 · children free",
+  "host": "Not Just Another Coffeehouse",
+  "url": "https://notjustanothercoffeehouse.org/",
+  "source": "Venue website",
+  "confidence": "confirmed",
+  "tags": [
+   "come-alone"
+  ],
+  "description": "A small, friendly folk concert series in Sharon's Unitarian meetinghouse. Doors open at 6:30 and the music starts at 7."
+ },
+ {
+  "id": "njac-sharon-2027-02-20",
+  "title": "The Bottom Dollars at Not Just Another Coffeehouse",
+  "start": "2027-02-20T19:00",
+  "category": "music",
+  "venue": "Not Just Another Coffeehouse (UU Meetinghouse)",
+  "address": "4 Main St",
+  "city": "Sharon, MA",
+  "lat": 42.1241,
+  "lng": -71.1795,
+  "price": 20,
+  "priceNote": "Suggested donation $20 · children free",
+  "host": "Not Just Another Coffeehouse",
+  "url": "https://notjustanothercoffeehouse.org/",
+  "source": "Venue website",
+  "confidence": "confirmed",
+  "tags": [
+   "come-alone"
+  ],
+  "description": "A New England trio with harmonies and fiddle tunes. A small, friendly folk concert series in Sharon's Unitarian meetinghouse. Doors open at 6:30 and the music starts at 7."
+ },
+ {
+  "id": "njac-sharon-2027-03-21",
+  "title": "Rakish at Not Just Another Coffeehouse",
+  "start": "2027-03-21T19:00",
+  "category": "music",
+  "venue": "Not Just Another Coffeehouse (UU Meetinghouse)",
+  "address": "4 Main St",
+  "city": "Sharon, MA",
+  "lat": 42.1241,
+  "lng": -71.1795,
+  "price": 25,
+  "priceNote": "Suggested donation $25 · children free",
+  "host": "Not Just Another Coffeehouse",
+  "url": "https://notjustanothercoffeehouse.org/",
+  "source": "Venue website",
+  "confidence": "confirmed",
+  "tags": [
+   "come-alone"
+  ],
+  "description": "A contemporary folk duo rooted in tradition. A small, friendly folk concert series in Sharon's Unitarian meetinghouse. Doors open at 6:30 and the music starts at 7."
+ },
+ {
+  "id": "njac-sharon-2027-04-17",
+  "title": "Mike Agranoff at Not Just Another Coffeehouse",
+  "start": "2027-04-17T19:00",
+  "category": "music",
+  "venue": "Not Just Another Coffeehouse (UU Meetinghouse)",
+  "address": "4 Main St",
+  "city": "Sharon, MA",
+  "lat": 42.1241,
+  "lng": -71.1795,
+  "price": 20,
+  "priceNote": "Suggested donation $20 · children free",
+  "host": "Not Just Another Coffeehouse",
+  "url": "https://notjustanothercoffeehouse.org/",
+  "source": "Venue website",
+  "confidence": "confirmed",
+  "tags": [
+   "come-alone"
+  ],
+  "description": "A longtime favorite of the folk scene returns. A small, friendly folk concert series in Sharon's Unitarian meetinghouse. Doors open at 6:30 and the music starts at 7."
+ },
+ {
+  "id": "blackhat-bridgewater-music-2027-01-09",
+  "title": "Live Music with Kaitlin Rancourt at Black Hat Brew Works",
+  "category": "music",
+  "start": "2027-01-09T17:00",
+  "end": "2027-01-09T20:00",
+  "venue": "Black Hat Brew Works",
+  "address": "25 Scotland Blvd #1",
+  "city": "Bridgewater, MA",
+  "lat": 41.9733,
+  "lng": -71.0037,
+  "host": "Black Hat Brew Works",
+  "url": "https://www.blackhatbrewworks.com/",
+  "source": "Venue website",
+  "confidence": "confirmed",
+  "price": 0,
+  "priceNote": "No cover listed · check with the venue",
+  "description": "An early-evening set of live music in a Bridgewater brewery taproom."
+ },
+ {
+  "id": "blackhat-bridgewater-bookish-bingo-2027-01-12",
+  "title": "Bookish Bingo at Black Hat Brew Works",
+  "category": "trivia",
+  "start": "2027-01-12T18:30",
+  "venue": "Black Hat Brew Works",
+  "address": "25 Scotland Blvd #1",
+  "city": "Bridgewater, MA",
+  "lat": 41.9733,
+  "lng": -71.0037,
+  "host": "Black Hat Brew Works",
+  "url": "https://www.blackhatbrewworks.com/",
+  "source": "Venue website",
+  "confidence": "confirmed",
+  "price": null,
+  "priceNote": "Ticket required · link on the brewery's Facebook page",
+  "description": "Bingo where the prizes are books. Grab your friends and bring some snacks."
  }
 ]);
