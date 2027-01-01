@@ -281,6 +281,7 @@ h3.ask { display: flex; align-items: baseline; gap: 10px; }
 
 /* Area filters: section tabs, underlined when chosen */
 .chips { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 18px 0 4px; }
+.near-head { margin: 18px 0 4px; }
 .chip { padding: 6px 0; border: 0; border-bottom: 2px solid transparent; background: none; font-weight: 600; font-size: .95rem; color: var(--ink-soft); }
 .chip:hover { color: var(--ink); }
 .chip.on { color: var(--ink); border-bottom-color: var(--clay); }
@@ -558,7 +559,7 @@ h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .su
 
 /* Headline on one line on computers; the tagline in the logo's thin spaced capitals */
 @media (min-width: 900px) {
-  .start h1 { max-width: none; white-space: nowrap; font-size: clamp(2.6rem, 3.6vw, 3.6rem); }
+  .start h1 { max-width: none; white-space: nowrap; font-size: clamp(3rem, 4.6vw, 4.8rem); }
   .start h1 em { font-size: 1.15em; }
 }
 .tagline { margin: 16px 0 0; font-family: "Jost", var(--sans); font-weight: 300; font-size: 1rem; letter-spacing: .2em; text-transform: uppercase; line-height: 1.6; color: var(--ink); }

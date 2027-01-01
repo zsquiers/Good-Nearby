@@ -210,7 +210,7 @@ const TOWN_NOTES = {
 // Seasonal guides: built only while in season (month-day window), then removed again.
 // Every place named in an intro must be a current listing (checked by tools/check_pages.js).
 const SEASONS = [
-  { slug: "calm-holidays", name: "Calm holidays", from: "11-15", to: "01-06", named: ["La Salette"],
+  { slug: "calm-holidays", name: "Calm holidays", from: "11-15", to: "12-31", named: ["La Salette"],
     home: { label: "Calm holidays guide", hint: "Light walks, solstice yoga & cozy crafts" },
     title: "Calm Holiday Things to Do near Boston & the South Shore",
     h1: "A calm holiday season, nearby",
