@@ -244,6 +244,19 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
   },
 
 
+  {
+    id: "trail-great-woods-mansfield",
+    title: "Great Woods Conservation Area",
+    category: "walk", trail: "woods", surface: "Woods trails, color-marked",
+    schedule: "Open year-round — daylight hours",
+    venue: "Great Woods Conservation Area (Oak Street entrance)", address: "Oak St, at the big bend", city: "Mansfield, MA",
+    lat: 41.9978, lng: -71.2322,
+    price: 0,
+    host: "Natural Resources Trust of Mansfield",
+    description: "Mansfield's big town woods, with five main trails. From the Oak Street lot, the red Schoolmaster Bridle Trail (0.77 mi) runs to Great Brook, and the orange Scott/Goyea Trail makes a 0.93-mile loop back to the lot. A second entrance on Judy's Lane leads to trails along the Rumford River and up Taylor's Hill.",
+    url: "https://nrtma.org/trails/great-woods/",
+    tags: ["free", "come-alone", "outdoors"]
+  },
   // ---------- Rhode Island (close to Franklin & Bellingham) ----------
   {
     id: "trail-blackstone-river-bikeway",
@@ -509,6 +522,19 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     host: "Mass. DCR",
     description: "An easy 3-mile Five Pond Loop past ponds, pines and scarlet cranberry bogs. Especially lovely in the fall.",
     url: "https://www.mass.gov/locations/massasoit-state-park",
+    tags: ["free", "come-alone", "beginner", "outdoors"]
+  },
+  {
+    id: "trail-watson-pond-taunton",
+    title: "Watson Pond State Park",
+    category: "walk", trail: "loop", surface: "Beach & picnic grounds",
+    schedule: "Seasonal, day use — see the park page for hours",
+    venue: "Watson Pond State Park", address: "Watson Pond State Park", city: "Taunton, MA",
+    lat: 41.9501, lng: -71.1142,
+    price: 0,
+    host: "Mass. DCR",
+    description: "A small state park on Watson Pond with a swimming beach and picnic spots. It's more of a summer swim-and-picnic place than a long walk. Check the park page for the season and lifeguards.",
+    url: "https://www.mass.gov/locations/watson-pond-state-park",
     tags: ["free", "come-alone", "beginner", "outdoors"]
   },
   {
