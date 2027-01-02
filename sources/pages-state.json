@@ -1,7 +1,7 @@
 {
  "pages": {
   "/metrowest/": {
-   "hash": "58f2a15f1dc0",
+   "hash": "d02b4df869c4",
    "lastmod": "2027-01-02",
    "index": true
   },
@@ -11,7 +11,7 @@
    "index": true
   },
   "/boston-area/": {
-   "hash": "95dcd7aa14c4",
+   "hash": "41dd139ba933",
    "lastmod": "2027-01-02",
    "index": true
   },
@@ -41,7 +41,7 @@
    "index": true
   },
   "/towns/natick-ma/": {
-   "hash": "d58eea694e46",
+   "hash": "e180f40b99be",
    "lastmod": "2027-01-02",
    "index": true
   },
@@ -96,12 +96,12 @@
    "index": true
   },
   "/yoga/": {
-   "hash": "6549d4be58b5",
+   "hash": "94b4453693c6",
    "lastmod": "2027-01-02",
    "index": true
   },
   "/meditation/": {
-   "hash": "e44337ce5091",
+   "hash": "536b1dc02575",
    "lastmod": "2027-01-02",
    "index": true
   },
@@ -126,7 +126,7 @@
    "index": true
   },
   "/trails-and-walks/": {
-   "hash": "812df70975bc",
+   "hash": "c1187c96a7ee",
    "lastmod": "2027-01-02",
    "index": true
   },
