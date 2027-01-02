@@ -750,3 +750,16 @@ html, body { overflow-x: clip; }   /* 100vw includes the scrollbar; never let it
 .start #whereBox > .hint { flex-basis: 100%; }
 .start .drive-choice { margin: 0; }
 @media (max-width: 559px) { .start #whereBox { padding: 10px 0 4px; } }
+/* Phones: the drive question and its choices share one line (Jan 2027) */
+@media (max-width: 559px) {
+  .start .drive-choice { flex-wrap: nowrap; gap: 0 12px; }
+  .start .drive-choice .drive-q { flex-basis: auto; margin: 0 2px 0 0; white-space: nowrap; font-size: .85rem; }
+  .start .drive-choice .chip { white-space: nowrap; padding-left: 0; padding-right: 0; }
+}
+@media (max-width: 389px) {
+  .start .drive-choice { gap: 0 8px; }
+  .start .drive-choice .drive-q { font-size: .78rem; }
+  .start .drive-choice .chip { font-size: .86rem; }
+}
+/* Very narrow phones: the question gets its own line rather than cutting off "1 hr" */
+@media (max-width: 339px) { .start .drive-choice { flex-wrap: wrap; } .start .drive-choice .drive-q { flex-basis: 100%; } }
