@@ -281,6 +281,7 @@ h3.ask { display: flex; align-items: baseline; gap: 10px; }
 
 /* Area filters: section tabs, underlined when chosen */
 .chips { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 18px 0 4px; }
+.near-head { margin: 18px 0 4px; }
 .chip { padding: 6px 0; border: 0; border-bottom: 2px solid transparent; background: none; font-weight: 600; font-size: .95rem; color: var(--ink-soft); }
 .chip:hover { color: var(--ink); }
 .chip.on { color: var(--ink); border-bottom-color: var(--clay); }
@@ -558,7 +559,7 @@ h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .su
 
 /* Headline on one line on computers; the tagline in the logo's thin spaced capitals */
 @media (min-width: 900px) {
-  .start h1 { max-width: none; white-space: nowrap; font-size: clamp(2.6rem, 3.6vw, 3.6rem); }
+  .start h1 { max-width: none; white-space: nowrap; font-size: clamp(3rem, 4.6vw, 4.8rem); }
   .start h1 em { font-size: 1.15em; }
 }
 .tagline { margin: 16px 0 0; font-family: "Jost", var(--sans); font-weight: 300; font-size: 1rem; letter-spacing: .2em; text-transform: uppercase; line-height: 1.6; color: var(--ink); }
@@ -583,6 +584,14 @@ h1, h2, .ask, .slot h3, .news-title, .preview-title, .go-title, .done-title, .su
 /* "Within 30 minutes of Franklin · change" above a feeling, and the "Show farther away" button */
 .near-note { margin: 0 0 12px; font-size: .95rem; color: var(--ink-soft); }
 .near-note .inline-link { font-size: inherit; }
+/* "Become a regular" — top of Be with good people, plus a quiet link under the home tiles */
+.regulars { margin: 0 0 26px; padding: 16px 18px 6px; background: var(--paper-2); border-left: 3px solid var(--clay); border-radius: 0 var(--r) var(--r) 0; }
+.regulars h2 { margin: 0; font-family: var(--serif); font-size: 2rem; line-height: 1.1; }
+.regulars-tip { margin: 6px 0 8px; color: var(--ink-soft); font-size: .98rem; max-width: 38em; }
+.regulars .row { background: transparent; }
+.regular-link { margin: 14px 0 0; font-size: .95rem; }
+.regular-link a { color: var(--clay); }
+.nowrap { white-space: nowrap; }
 .farther { margin: 18px 0 4px; text-align: center; }
 
 /* Computers: the photo sits in its own rounded frame beside the text (not cut off at the edges),

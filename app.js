@@ -59,10 +59,10 @@
     craft:      { label: "Creative class",     photo: "https://images.pexels.com/photos/3094218/pexels-photo-3094218.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     herbal:     { label: "Herbal & plant class", photo: "https://images.pexels.com/photos/1638280/pexels-photo-1638280.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     book:       { label: "Book group",         photo: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg?auto=compress&cs=tinysrgb&w=1100" },
-    music:      { label: "Live music" },
-    trivia:     { label: "Trivia & game night" },
-    comedy:     { label: "Comedy" },
-    karaoke:    { label: "Karaoke" },
+    music:      { label: "Live music",           photo: "https://images.pexels.com/photos/33731251/pexels-photo-33731251.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    trivia:     { label: "Trivia & game night",  photo: "https://images.pexels.com/photos/8111365/pexels-photo-8111365.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    comedy:     { label: "Comedy",               photo: "https://images.pexels.com/photos/2101487/pexels-photo-2101487.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    karaoke:    { label: "Karaoke",              photo: "https://images.pexels.com/photos/6762300/pexels-photo-6762300.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     bakery:     { label: "Cozy bakery",        photo: "https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=1100" },
   };
   const catLabel = (k) => (CATEGORY[k] ? CATEGORY[k].label : k);
@@ -251,7 +251,27 @@
     return best && bestMi <= AREA_CAP_MILES ? best.areaId : null;
   }
   events.forEach((e) => { e.area = areaOf(e); });
-  const inArea = (e, areaId) => areaId === "all" || e.area === areaId;
+  // "near" = within the chosen drive of the picked town; "nearall" = the same list plus everything farther.
+  const inArea = (e, areaId) => areaId === "all" || areaId === "nearall" || (areaId === "near" ? isNear(e) : e.area === areaId);
+  const NEAR_IDS = ["near", "nearall"];
+  const okArea = (a) => areaById.has(a) || (Boolean(origin) && NEAR_IDS.includes(a));
+  const defaultArea = () => (origin ? "near" : (browseArea || "all"));
+  // Top of the cozy / outside / collection lists: with a town picked, where you are and how far you'll drive
+  // (instead of region tabs), so the list only shows what's near that town.
+  function areaHead(el, areaId, attr, count, href) {
+    if (origin && NEAR_IDS.includes(areaId)) {
+      el.className = "near-head";
+      const far = areaId === "nearall";
+      el.innerHTML = `<p class="where-set">📍 ${far ? "Near" : `Within ${driveLabel()} of`} <strong>${nearPlace()}</strong>${far ? ", plus farther away" : ""} · <a href="#/" class="inline-link">change</a></p>${far ? "" : driveChoice()}`;
+      return;
+    }
+    el.className = "chips";
+    el.innerHTML = AREAS.map((a) =>
+      `<button type="button" class="chip${a.id === areaId ? " on" : ""}" data-${attr}="${a.id}" aria-pressed="${a.id === areaId}">${escapeHtml(a.id === "all" ? "Everywhere" : a.area)}</button>`).join("");
+  }
+  // Below a "near" list: how many more are a bit farther, as a button that opens the wider list.
+  const fartherLink = (areaId, count, href) => areaId === "near" && count
+    ? `<p class="farther"><a class="btn btn-soft" href="${href}">Show farther away (${count} more)</a></p>` : "";
 
   // The session of `e` that falls on `day` (midnight), if any.
   function sessionOn(e, day) {
@@ -660,8 +680,10 @@
     $("progress").textContent = `${state.deck.length} things`;
     card.innerHTML = `<div class="pick-body pick-list">
       <h2 id="pickTitle" tabindex="-1" class="visually-hidden">All of them</h2>
-      <ul class="rows">${state.deck.map((id, i) => {
-        const e = byId.get(id);
+      <ul class="rows">${state.deck.map((id, i) => ({ e: byId.get(id), i }))
+        // The list reads top to bottom by date (soonest first); open-anytime places go last.
+        .sort((a, b) => (a.e.next || b.e.next ? bySoonest(a.e, b.e) : 0) || a.i - b.i)
+        .map(({ e, i }) => {
         const meta = [e.venue && e.venue !== e.title ? e.venue : "", e.city.replace(/, MA$/, ""), milesText(e), e.price === 0 ? "Free" : ""].filter(Boolean).map(escapeHtml).join(" · ");
         return `<li><button type="button" class="row" data-pickopen="${i}">
           <span class="row-time small">${whenBig(e)}</span>
@@ -677,11 +699,49 @@
     afterRender(focusTitle);
   }
 
+  // "Become a regular": groups that meet every week or month and are easy to walk into alone.
+  // Shown at the top of "Be with good people" — a gentle answer for anyone wanting more people in their week.
+  const REGULAR_CATS = ["run", "walk", "book", "meditation", "craft", "knit", "tai-chi", "qigong"];
+  const REGULAR_WORDS = /open mic|song circle|run club|running club|book (club|group)|sangha|knit|stitch|fiber|meet-?up|jam session|walking group|silent book/i;
+  const isRegular = (e) => (e.weekly || e.weeklyMany || e.monthly) && e.next
+    && (REGULAR_CATS.includes(e.category) || REGULAR_WORDS.test(e.title) || ((e.tags || []).includes("come-alone") && !["trivia", "karaoke"].includes(e.category)));
+  // "Thursdays · 6:00 PM" or "1st Wed · 7:00 PM"
+  const regularWhen = (e) => {
+    const t = e.next ? shortTime(e.next.start) : "";
+    if (e.monthly) return `${["", "1st", "2nd", "3rd", "4th"][e.monthly.week] || "Last"} ${e.monthly.day.slice(0, 3)}<br>${t}`;
+    return `${e.weekly ? `${e.weekly.day}s` : "Weekly"}<br>${t}`;
+  };
+  function regularsHtml() {
+    const list = events.filter((e) => isRegular(e) && isNear(e))
+      .sort((a, b) => (origin && a.lat != null && b.lat != null ? driveMin(a) - driveMin(b) : 0) || bySoonest(a, b)).slice(0, 3);
+    if (!list.length) return "";
+    return `<section class="regulars" aria-labelledby="regularsTitle">
+      <h2 id="regularsTitle">Become a regular</h2>
+      <p class="regulars-tip">Groups that meet every week or month and welcome newcomers.</p>
+      <ul class="rows">${list.map((e) => `<li><a class="row" href="#/e/${encodeURIComponent(e.id)}">
+        <span class="row-time small">${regularWhen(e)}</span>
+        <span class="row-main">
+          <span class="row-title">${escapeHtml(e.title)}</span>
+          <span class="row-meta">${[e.venue && !e.title.includes(e.venue) ? e.venue : "", e.city.replace(/, MA$/, ""), milesText(e), e.price === 0 ? "Free" : ""].filter(Boolean).map(escapeHtml).join(" · ")}</span>
+          <span class="row-cat">${escapeHtml(catLabel(e.category))} · ${e.monthly ? "monthly" : "weekly"}</span>
+        </span>
+        <span class="row-arrow" aria-hidden="true">›</span>
+      </a></li>`).join("")}</ul>
+    </section>`;
+  }
+  function showRegulars() {
+    const box = $("regulars");
+    const on = state.mood === "people" && (showList || state.index === 0);
+    box.innerHTML = on ? regularsHtml() : "";
+    box.hidden = !box.innerHTML;
+  }
+
   function renderPick(focusTitle) {
     const card = $("pickCard");
     const total = state.deck.length;
     const toggle = $("viewToggle");
     nearNote();
+    showRegulars();
     toggle.hidden = !listable();
     if (listable()) {
       toggle.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.view === "list") === showList)));
@@ -1024,9 +1084,9 @@
     $("wanderLede").textContent = origin
       ? "Independent cafés, bakeries and little shops, closest to you first."
       : "Independent cafés, bakeries and little shops. What's open right now is at the top.";
-    $("wanderAreas").innerHTML = AREAS.map((a) =>
-      `<button type="button" class="chip${a.id === areaId ? " on" : ""}" data-wanderarea="${a.id}" aria-pressed="${a.id === areaId}">${escapeHtml(a.id === "all" ? "Everywhere" : a.area)}</button>`).join("");
+    areaHead($("wanderAreas"), areaId, "wanderarea");
     const groups = wanderList(areaId);
+    const fartherN = areaId === "near" ? wanderDeck("nearall").length - wanderDeck("near").length : 0;
     let i = 0;
     $("wanderList").innerHTML = groups.map((g, gi) => `<section class="slot"><h3>${escapeHtml(g.title)}${g.note ? ` <span>${escapeHtml(g.note)}</span>` : ""}</h3><ul class="rows">${
       g.items.map((e, k) => {
@@ -1043,7 +1103,9 @@
           </span>
           <span class="row-arrow" aria-hidden="true">›</span>
         </button></li>`;
-      }).join("")}</ul>${g.items.length > 5 ? `<button type="button" class="show-more" data-showmore>Show ${g.items.length - 5} more</button>` : ""}</section>`).join("") || `<div class="nothing"><p class="nothing-title">No cozy spots listed here yet.</p><p><a class="inline-link" href="#/wander/all">See everywhere →</a></p></div>`;
+      }).join("")}</ul>${g.items.length > 5 ? `<button type="button" class="show-more" data-showmore>Show ${g.items.length - 5} more</button>` : ""}</section>`).join("") + (groups.length ? fartherLink(areaId, fartherN, "#/wander/nearall") : "") || (areaId === "near"
+      ? `<div class="nothing"><p class="nothing-title">No cozy spots within ${driveLabel()} of ${nearPlace()} yet.</p>${fartherLink(areaId, fartherN, "#/wander/nearall")}</div>`
+      : `<div class="nothing"><p class="nothing-title">No cozy spots listed here yet.</p><p><a class="inline-link" href="#/wander/all">See everywhere →</a></p></div>`);
   }
 
   // ---------- Collections: every upcoming thing about a theme, e.g. #/find/halloween ----------
@@ -1086,8 +1148,8 @@
     $("findLede").textContent = items.length
       ? `${items.length} upcoming thing${items.length === 1 ? "" : "s"}${c.blurb ? ` — ${c.blurb}` : ""}. Soonest first.`
       : "";
-    $("findAreas").innerHTML = AREAS.map((a) =>
-      `<button type="button" class="chip${a.id === areaId ? " on" : ""}" data-findarea="${a.id}" aria-pressed="${a.id === areaId}">${escapeHtml(a.id === "all" ? "Everywhere" : a.area)}</button>`).join("");
+    areaHead($("findAreas"), areaId, "findarea");
+    const fartherN = c && areaId === "near" ? collectionItems(c, "nearall").length - items.length : 0;
     const days = new Map();
     items.forEach((x, i) => {
       const d = startOfDay(x.s.start < now ? now : x.s.start), k = ymd(d);
@@ -1108,7 +1170,9 @@
           <span class="row-arrow" aria-hidden="true">›</span>
         </button></li>`;
       }).join("")}</ul></section>`;
-    }).join("") || `<div class="nothing"><p class="nothing-title">Nothing coming up${areaId !== "all" ? " in this area" : ""} — yet.</p>${areaId !== "all" ? `<p><a class="inline-link" href="#/find/${encodeURIComponent(key)}/all">See everywhere →</a></p>` : `<p><a class="inline-link" href="#/browse">Browse the full calendar →</a></p>`}</div>`;
+    }).join("") + (items.length ? fartherLink(areaId, fartherN, `#/find/${encodeURIComponent(key)}/nearall`) : "") || (areaId === "near"
+      ? `<div class="nothing"><p class="nothing-title">Nothing coming up within ${driveLabel()} of ${nearPlace()} — yet.</p>${fartherLink(areaId, fartherN, `#/find/${encodeURIComponent(key)}/nearall`)}</div>`
+      : "") || `<div class="nothing"><p class="nothing-title">Nothing coming up${areaId !== "all" ? " in this area" : ""} — yet.</p>${areaId !== "all" ? `<p><a class="inline-link" href="#/find/${encodeURIComponent(key)}/all">See everywhere →</a></p>` : `<p><a class="inline-link" href="#/browse">Browse the full calendar →</a></p>`}</div>`;
   }
   // ---------- Get outside: trails, rail trails & bike paths (listings with a `trail` field) ----------
   let outsideArea = "all";
@@ -1125,10 +1189,11 @@
   const outsideDeck = (areaId) => outsideList(areaId).flatMap((g) => g.items.map((e) => e.id));
   function renderOutside(areaId) {
     outsideArea = areaId;
-    $("outsideAreas").innerHTML = AREAS.map((a) =>
-      `<button type="button" class="chip${a.id === areaId ? " on" : ""}" data-outsidearea="${a.id}" aria-pressed="${a.id === areaId}">${escapeHtml(a.id === "all" ? "Everywhere" : a.area)}</button>`).join("");
+    areaHead($("outsideAreas"), areaId, "outsidearea");
+    const fartherN = areaId === "near" ? outsideDeck("nearall").length - outsideDeck("near").length : 0;
     let i = 0;
-    $("outsideList").innerHTML = outsideList(areaId).map((g) => `<section class="slot"><h3>${escapeHtml(g.title)}${g.note ? ` <span>${escapeHtml(g.note)}</span>` : ""}</h3><ul class="rows">${
+    const oGroups = outsideList(areaId);
+    $("outsideList").innerHTML = oGroups.map((g) => `<section class="slot"><h3>${escapeHtml(g.title)}${g.note ? ` <span>${escapeHtml(g.note)}</span>` : ""}</h3><ul class="rows">${
       g.items.map((e, k) => {
         const meta = [e.city.replace(/, MA$/, ""), milesText(e), e.price === 0 ? "Free" : ""].filter(Boolean).map(escapeHtml).join(" · ");
         return `<li${k >= 6 ? ' class="more" hidden' : ""}><button type="button" class="row" data-outsideopen="${i++}">
@@ -1139,8 +1204,10 @@
           </span>
           <span class="row-arrow" aria-hidden="true">›</span>
         </button></li>`;
-      }).join("")}</ul>${g.items.length > 6 ? `<button type="button" class="show-more" data-showmore>Show ${g.items.length - 6} more</button>` : ""}</section>`).join("")
-      || `<div class="nothing"><p class="nothing-title">Nothing listed in this area yet.</p><p><a class="inline-link" href="#/outside/all">See everywhere →</a></p></div>`;
+      }).join("")}</ul>${g.items.length > 6 ? `<button type="button" class="show-more" data-showmore>Show ${g.items.length - 6} more</button>` : ""}</section>`).join("") + (oGroups.length ? fartherLink(areaId, fartherN, "#/outside/nearall") : "")
+      || (areaId === "near"
+        ? `<div class="nothing"><p class="nothing-title">No trails listed within ${driveLabel()} of ${nearPlace()} yet.</p>${fartherLink(areaId, fartherN, "#/outside/nearall")}</div>`
+        : `<div class="nothing"><p class="nothing-title">Nothing listed in this area yet.</p><p><a class="inline-link" href="#/outside/all">See everywhere →</a></p></div>`);
   }
 
   const dayDeck = (areaId, day) => [...eventsOn(areaId, day).map((x) => x.e.id), ...ongoingIn(areaId).map((e) => e.id)];
@@ -1335,7 +1402,7 @@
       state.index = 0; showScreen("pick"); renderPick(true);
       return;
     }
-    if (kind === "fp" && arg && areaById.has(parts[2])) {
+    if (kind === "fp" && arg && okArea(parts[2])) {
       const key = decodeURIComponent(arg), deckKey = `fp:${key}:${parts[2]}`;
       if (state.mood !== deckKey || !state.deck.length) { state.mood = deckKey; state.deck = findDeck(key, parts[2]); }
       state.day = null;
@@ -1347,7 +1414,7 @@
       renderPick(true);
       return;
     }
-    if (kind === "op" && areaById.has(arg)) {
+    if (kind === "op" && okArea(arg)) {
       const key = `op:${arg}`;
       if (state.mood !== key || !state.deck.length) { state.mood = key; state.deck = outsideDeck(arg); }
       state.day = null;
@@ -1359,7 +1426,7 @@
       renderPick(true);
       return;
     }
-    if (kind === "p" && areaById.has(arg)) {
+    if (kind === "p" && okArea(arg)) {
       const key = `p:${arg}`;
       if (state.mood !== key || !state.deck.length) { state.mood = key; state.deck = wanderDeck(arg); }
       state.day = null;
@@ -1373,7 +1440,7 @@
     }
     state.day = null;
     if (kind === "wander") {
-      const areaId = areaById.has(arg) ? arg : (browseArea || "all");
+      const areaId = okArea(arg) ? arg : defaultArea();
       renderWander(areaId);
       showScreen("wander");
       $("wanderTitle").focus({ preventScroll: true });
@@ -1381,14 +1448,14 @@
       return;
     }
     if (kind === "outside") {
-      renderOutside(areaById.has(arg) ? arg : (browseArea || "all"));
+      renderOutside(okArea(arg) ? arg : defaultArea());
       showScreen("outside");
       $("outsideTitle").focus({ preventScroll: true });
       updateSavedPill();
       return;
     }
     if (kind === "find" && arg) {
-      renderFind(decodeURIComponent(arg), areaById.has(parts[2]) ? parts[2] : "all");
+      renderFind(decodeURIComponent(arg), okArea(parts[2]) ? parts[2] : (origin ? "near" : "all"));
       showScreen("find");
       $("findTitle").focus({ preventScroll: true });
       updateSavedPill();
@@ -1851,6 +1918,11 @@
   if (signupStep === "thanks" || signupStep === "confirmed") {
     history.replaceState(null, "", `${location.pathname}#/weekend/${signupStep}`);
   }
+  // A tab left open overnight would still say "Tomorrow" about yesterday's date —
+  // so when someone comes back on a different day, quietly reload with today's dates.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && bostonNow().toDateString() !== now.toDateString()) location.reload();
+  });
   window.addEventListener("hashchange", route);
   route();
 })();
