@@ -725,3 +725,41 @@ body[data-screen="start"] .backdrop { display: none !important; }
 .start .town-pick { text-align: left; }
 @media (max-width: 559px) { .drive-choice .drive-q { flex-basis: 100%; margin: 0; } .drive-choice { gap: 0 18px; } .start .drive-choice .drive-q { text-align: center; } }
 .town-zip-btn { margin: 10px 0 4px; text-align: left; white-space: normal; }
+
+/* ---------- Edge to edge (Jan 2027): the hills drawing and the line under the top bar span the whole window ---------- */
+html, body { overflow-x: clip; }   /* 100vw includes the scrollbar; never let it cause sideways scrolling */
+.topbar { position: relative; border-bottom: 0; }
+.topbar::after { content: ""; position: absolute; left: calc(50% - 50vw); width: 100vw; bottom: 0; border-bottom: 1px solid var(--rule); }
+@media (max-width: 640px) { body[data-screen="start"] .topbar::after { display: none; } }
+@media (min-width: 641px) and (max-width: 899px) { .landscape { width: 100vw; } }
+.landscape { width: 100vw; margin-left: calc(50% - 50vw) !important; }
+
+/* ---------- Where-box lines up with the left edge of the feeling tiles, right above them (Jan 2027) ---------- */
+.start #whereBox { max-width: none; margin-left: 0; margin-right: 0; }
+.start #whereBox .where-set, .start #whereBox .hint { text-align: left; }
+.start .drive-choice { justify-content: flex-start; }
+/* Tighter spacing between the location line, the drive choices and the tiles (Jan 2027) */
+.start .where-box { margin-top: 34px; }
+.start .drive-choice { margin-top: 0; }
+.start .drive-choice .chip { min-height: 40px; }
+.start h2.ask.visually-hidden + .moods { margin-top: 14px; }
+@media (max-width: 559px) { .start .drive-choice .drive-q { text-align: left; margin-top: 6px; } }
+.where-set .pin { display: inline-block; margin-left: -5px; }
+/* Option C (Jan 2027): location and drive time share one tidy row between two thin lines (stacks on phones) */
+.start #whereBox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.start #whereBox > .hint { flex-basis: 100%; }
+.start .drive-choice { margin: 0; }
+@media (max-width: 559px) { .start #whereBox { padding: 10px 0 4px; } }
+/* Phones: the drive question and its choices share one line (Jan 2027) */
+@media (max-width: 559px) {
+  .start .drive-choice { flex-wrap: nowrap; gap: 0 12px; }
+  .start .drive-choice .drive-q { flex-basis: auto; margin: 0 2px 0 0; white-space: nowrap; font-size: .85rem; }
+  .start .drive-choice .chip { white-space: nowrap; padding-left: 0; padding-right: 0; }
+}
+@media (max-width: 389px) {
+  .start .drive-choice { gap: 0 8px; }
+  .start .drive-choice .drive-q { font-size: .78rem; }
+  .start .drive-choice .chip { font-size: .86rem; }
+}
+/* Very narrow phones: the question gets its own line rather than cutting off "1 hr" */
+@media (max-width: 339px) { .start .drive-choice { flex-wrap: wrap; } .start .drive-choice .drive-q { flex-basis: 100%; } }

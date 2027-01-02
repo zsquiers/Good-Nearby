@@ -1858,7 +1858,7 @@
   function renderWhere(note) {
     const box = $("whereBox");
     if (origin) {
-      box.innerHTML = `<p class="where-set">📍 Near <strong>${escapeHtml(origin.name || "you")}</strong> · within ${driveLabel()}
+      box.innerHTML = `<p class="where-set"><span class="pin" aria-hidden="true">📍</span> Near <strong>${escapeHtml(origin.name || "you")}</strong> · within ${driveLabel()}
         <button type="button" class="inline-link" id="whereChange">change</button></p>${driveChoice()}${
         allTowns.every((t) => distanceMiles(origin, t) * 1.7 + 4 > NEAR_MIN)
           ? `<p class="hint">We don't reach your area yet. Good Nearby covers Franklin, MetroWest, Boston and the South Shore for now, and we're growing. You'll see the closest things we have.</p>` : ""}`;
