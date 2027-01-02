@@ -738,3 +738,8 @@ html, body { overflow-x: clip; }   /* 100vw includes the scrollbar; never let it
 .start #whereBox { max-width: none; margin-left: 0; margin-right: 0; }
 .start #whereBox .where-set, .start #whereBox .hint { text-align: left; }
 .start .drive-choice { justify-content: flex-start; }
+/* Tighter spacing between the location line, the drive choices and the tiles (Jan 2027) */
+.start .where-box { margin-top: 16px; }
+.start .drive-choice { margin-top: 0; }
+.start .drive-choice .chip { min-height: 40px; }
+.start h2.ask.visually-hidden + .moods { margin-top: 14px; }
