@@ -234,14 +234,15 @@ window.GOOD_NEARBY_EVENTS = (window.GOOD_NEARBY_EVENTS || []).concat([
     id: "bakery-butterdream-mansfield",
     title: "Butter Dream Bakery & Wine Bar",
     category: "bakery",
-    schedule: "Brand new: check it's open before you go",
+    schedule: "Mon 6:30–5 · Tue–Fri 6:30am–10pm · Sat 8am–10pm · Sun 8–5",
+    hours: { mon: "06:30-17:00", tue: "06:30-22:00", wed: "06:30-22:00", thu: "06:30-22:00", fri: "06:30-22:00", sat: "08:00-22:00", sun: "08:00-17:00" },
     venue: "Butter Dream", address: "291 North Main St", city: "Mansfield, MA",
     lat: 42.0308, lng: -71.2185,
     price: null,
     host: "Butter Dream",
-    description: "A bakery and all-day café with a wine bar, inside Mansfield's 1930 brick fire station. Fresh pastries and bread by day, cocktails and small plates at night. Posted hours: Mon 6:30–5, Tue–Fri 6:30am–10pm, Sat 8am–10pm, Sun 8–5.",
+    description: "A bakery and all-day café with a wine bar, inside Mansfield's 1930 brick fire station. Fresh pastries and bread by day, cocktails and small plates at night.",
     url: "https://www.butterdream.com/",
-    confidence: "strong", source: "Bakery website (hours, address) + local news on the opening",
+    confidence: "confirmed", source: "Bakery website (hours, address) · confirmed open Jan 2027",
     tags: ["come-alone"]
   }
 ]);
