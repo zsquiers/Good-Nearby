@@ -59,10 +59,10 @@
     craft:      { label: "Creative class",     photo: "https://images.pexels.com/photos/3094218/pexels-photo-3094218.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     herbal:     { label: "Herbal & plant class", photo: "https://images.pexels.com/photos/1638280/pexels-photo-1638280.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     book:       { label: "Book group",         photo: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg?auto=compress&cs=tinysrgb&w=1100" },
-    music:      { label: "Live music" },
-    trivia:     { label: "Trivia & game night" },
-    comedy:     { label: "Comedy" },
-    karaoke:    { label: "Karaoke" },
+    music:      { label: "Live music",           photo: "https://images.pexels.com/photos/33731251/pexels-photo-33731251.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    trivia:     { label: "Trivia & game night",  photo: "https://images.pexels.com/photos/8111365/pexels-photo-8111365.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    comedy:     { label: "Comedy",               photo: "https://images.pexels.com/photos/2101487/pexels-photo-2101487.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    karaoke:    { label: "Karaoke",              photo: "https://images.pexels.com/photos/6762300/pexels-photo-6762300.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     bakery:     { label: "Cozy bakery",        photo: "https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=1100" },
   };
   const catLabel = (k) => (CATEGORY[k] ? CATEGORY[k].label : k);
@@ -699,11 +699,49 @@
     afterRender(focusTitle);
   }
 
+  // "Become a regular": groups that meet every week or month and are easy to walk into alone.
+  // Shown at the top of "Be with good people" — a gentle answer for anyone wanting more people in their week.
+  const REGULAR_CATS = ["run", "walk", "book", "meditation", "craft", "knit", "tai-chi", "qigong"];
+  const REGULAR_WORDS = /open mic|song circle|run club|running club|book (club|group)|sangha|knit|stitch|fiber|meet-?up|jam session|walking group|silent book/i;
+  const isRegular = (e) => (e.weekly || e.weeklyMany || e.monthly) && e.next
+    && (REGULAR_CATS.includes(e.category) || REGULAR_WORDS.test(e.title) || ((e.tags || []).includes("come-alone") && !["trivia", "karaoke"].includes(e.category)));
+  // "Thursdays · 6:00 PM" or "1st Wed · 7:00 PM"
+  const regularWhen = (e) => {
+    const t = e.next ? shortTime(e.next.start) : "";
+    if (e.monthly) return `${["", "1st", "2nd", "3rd", "4th"][e.monthly.week] || "Last"} ${e.monthly.day.slice(0, 3)}<br>${t}`;
+    return `${e.weekly ? `${e.weekly.day}s` : "Weekly"}<br>${t}`;
+  };
+  function regularsHtml() {
+    const list = events.filter((e) => isRegular(e) && isNear(e))
+      .sort((a, b) => (origin && a.lat != null && b.lat != null ? driveMin(a) - driveMin(b) : 0) || bySoonest(a, b)).slice(0, 3);
+    if (!list.length) return "";
+    return `<section class="regulars" aria-labelledby="regularsTitle">
+      <h2 id="regularsTitle">Become a regular</h2>
+      <p class="regulars-tip">Groups that meet every week or month and welcome newcomers.</p>
+      <ul class="rows">${list.map((e) => `<li><a class="row" href="#/e/${encodeURIComponent(e.id)}">
+        <span class="row-time small">${regularWhen(e)}</span>
+        <span class="row-main">
+          <span class="row-title">${escapeHtml(e.title)}</span>
+          <span class="row-meta">${[e.venue && !e.title.includes(e.venue) ? e.venue : "", e.city.replace(/, MA$/, ""), milesText(e), e.price === 0 ? "Free" : ""].filter(Boolean).map(escapeHtml).join(" · ")}</span>
+          <span class="row-cat">${escapeHtml(catLabel(e.category))} · ${e.monthly ? "monthly" : "weekly"}</span>
+        </span>
+        <span class="row-arrow" aria-hidden="true">›</span>
+      </a></li>`).join("")}</ul>
+    </section>`;
+  }
+  function showRegulars() {
+    const box = $("regulars");
+    const on = state.mood === "people" && (showList || state.index === 0);
+    box.innerHTML = on ? regularsHtml() : "";
+    box.hidden = !box.innerHTML;
+  }
+
   function renderPick(focusTitle) {
     const card = $("pickCard");
     const total = state.deck.length;
     const toggle = $("viewToggle");
     nearNote();
+    showRegulars();
     toggle.hidden = !listable();
     if (listable()) {
       toggle.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.view === "list") === showList)));
