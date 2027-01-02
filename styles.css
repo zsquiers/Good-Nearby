@@ -733,3 +733,8 @@ html, body { overflow-x: clip; }   /* 100vw includes the scrollbar; never let it
 @media (max-width: 640px) { body[data-screen="start"] .topbar::after { display: none; } }
 @media (min-width: 641px) and (max-width: 899px) { .landscape { width: 100vw; } }
 .landscape { width: 100vw; margin-left: calc(50% - 50vw) !important; }
+
+/* ---------- Where-box lines up with the left edge of the feeling tiles, right above them (Jan 2027) ---------- */
+.start #whereBox { max-width: none; margin-left: 0; margin-right: 0; }
+.start #whereBox .where-set, .start #whereBox .hint { text-align: left; }
+.start .drive-choice { justify-content: flex-start; }
