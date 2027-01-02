@@ -59,10 +59,10 @@
     craft:      { label: "Creative class",     photo: "https://images.pexels.com/photos/3094218/pexels-photo-3094218.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     herbal:     { label: "Herbal & plant class", photo: "https://images.pexels.com/photos/1638280/pexels-photo-1638280.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     book:       { label: "Book group",         photo: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg?auto=compress&cs=tinysrgb&w=1100" },
-    music:      { label: "Live music" },
-    trivia:     { label: "Trivia & game night" },
-    comedy:     { label: "Comedy" },
-    karaoke:    { label: "Karaoke" },
+    music:      { label: "Live music",           photo: "https://images.pexels.com/photos/33731251/pexels-photo-33731251.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    trivia:     { label: "Trivia & game night",  photo: "https://images.pexels.com/photos/8111365/pexels-photo-8111365.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    comedy:     { label: "Comedy",               photo: "https://images.pexels.com/photos/2101487/pexels-photo-2101487.jpeg?auto=compress&cs=tinysrgb&w=1100" },
+    karaoke:    { label: "Karaoke",              photo: "https://images.pexels.com/photos/6762300/pexels-photo-6762300.jpeg?auto=compress&cs=tinysrgb&w=1100" },
     bakery:     { label: "Cozy bakery",        photo: "https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=1100" },
   };
   const catLabel = (k) => (CATEGORY[k] ? CATEGORY[k].label : k);
