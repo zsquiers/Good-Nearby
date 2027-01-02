@@ -744,3 +744,4 @@ html, body { overflow-x: clip; }   /* 100vw includes the scrollbar; never let it
 .start .drive-choice .chip { min-height: 40px; }
 .start h2.ask.visually-hidden + .moods { margin-top: 14px; }
 @media (max-width: 559px) { .start .drive-choice .drive-q { text-align: left; margin-top: 6px; } }
+.where-set .pin { display: inline-block; margin-left: -5px; }
