@@ -745,3 +745,8 @@ html, body { overflow-x: clip; }   /* 100vw includes the scrollbar; never let it
 .start h2.ask.visually-hidden + .moods { margin-top: 14px; }
 @media (max-width: 559px) { .start .drive-choice .drive-q { text-align: left; margin-top: 6px; } }
 .where-set .pin { display: inline-block; margin-left: -5px; }
+/* Option C (Jan 2027): location and drive time share one tidy row between two thin lines (stacks on phones) */
+.start #whereBox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.start #whereBox > .hint { flex-basis: 100%; }
+.start .drive-choice { margin: 0; }
+@media (max-width: 559px) { .start #whereBox { padding: 10px 0 4px; } }
